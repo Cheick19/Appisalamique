@@ -2,18 +2,23 @@ package app.rafiq.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -37,6 +42,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.rafiq.R
 import app.rafiq.data.PrayerStatus
@@ -67,6 +74,7 @@ fun TodayScreen(
     onAct: (Act, Boolean) -> Unit,
     onSettings: () -> Unit,
     onGuide: () -> Unit,
+    onInvocations: (Act) -> Unit,
 ) {
     val resources = LocalContext.current.resources
     val civilDate = now.atZone(settings.place.zone).toLocalDate()
@@ -113,7 +121,9 @@ fun TodayScreen(
                     stringResource(moment.label), Modifier.padding(start = 18.dp, top = 12.dp, bottom = 2.dp),
                     style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary,
                 )
-                acts.forEach { act -> ActRow(act, act in actsDone) { onAct(act, it) } }
+                acts.forEach { act ->
+                    ActRow(act, act in actsDone, if (act.hasInvocations) ({ onInvocations(act) }) else null) { onAct(act, it) }
+                }
             }
         }
         Text(
@@ -125,20 +135,41 @@ fun TodayScreen(
     editing?.let { p -> StatusDialog(p, day, logs[day.toEpochDay() to p], onStatus) { editing = null } }
 }
 
+/** Avec [onOpen], la ligne ouvre un contenu et seule la case se coche. */
 @Composable
-private fun ActRow(act: Act, done: Boolean, onChange: (Boolean) -> Unit) = Row(
-    Modifier.fillMaxWidth().toggleable(done, role = Role.Checkbox, onValueChange = onChange)
-        .heightIn(min = 56.dp).padding(horizontal = 18.dp, vertical = 6.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(14.dp),
-) {
-    Checkbox(done, onCheckedChange = null)
-    Column {
-        Text(stringResource(act.title), style = MaterialTheme.typography.bodyLarge)
-        Text(
-            stringResource(act.source), style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun ActRow(act: Act, done: Boolean, onOpen: (() -> Unit)?, onChange: (Boolean) -> Unit) {
+    val title = stringResource(act.title)
+    Row(
+        Modifier.fillMaxWidth()
+            .then(
+                if (onOpen != null) Modifier.clickable(onClick = onOpen)
+                else Modifier.toggleable(done, role = Role.Checkbox, onValueChange = onChange),
+            )
+            .heightIn(min = 56.dp).padding(horizontal = 18.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        if (onOpen != null) {
+            // Zone tactile de 48 dp sans décaler la case par rapport aux autres lignes.
+            Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+                Checkbox(
+                    done, onChange,
+                    Modifier.requiredSize(48.dp).semantics { contentDescription = title },
+                )
+            }
+        } else {
+            Checkbox(done, onCheckedChange = null)
+        }
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            Text(
+                stringResource(act.source), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (onOpen != null) {
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
 

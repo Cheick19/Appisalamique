@@ -1,6 +1,6 @@
 # Contenus religieux à faire relire
 
-Deux ensembles : le programme quotidien et le guide de prière malikite (plus bas).
+Trois ensembles : le programme quotidien, le guide de prière malikite et les invocations (plus bas).
 
 **Aucun de ces contenus n'a encore été validé.** Les références Bukhari, Muslim, Tirmidhi et Abou Daoud du tableau ont été comparées à une base de hadiths (numérotation de sunnah.com) : chaque numéro correspond bien au sujet. Restent à vérifier : al-Hakim et al-Bayhaqi pour Al-Kahf, les renvois au Coran, et la pertinence de chaque usage.
 Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règles d'affichage dans `domain/DailyProgram.kt`.
@@ -37,7 +37,7 @@ Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règle
 
 ## Guide de prière malikite
 
-Tout le contenu est dans `app/src/main/assets/guide_malikite.json`. Une fois relu, passer `"reviewed"` à `true` pour retirer l'avertissement.
+Les étapes sont dans `app/src/main/assets/guide_malikite.json`, les textes arabes, phonétiques et traductions dans `textes.json`. Une fois relu, passer `"reviewed"` à `true` pour retirer l'avertissement.
 
 Sources lues :
 
@@ -69,3 +69,43 @@ Relu par / date :
 - La lecture affichée est celle de Hafs. Faut-il proposer Warsh ?
 - Les silhouettes des positions, volontairement sans visage.
 - Les droits de la traduction de Muhammad Hamidullah avant toute publication.
+
+## Invocations du matin, du soir et du coucher
+
+Ordre et répétitions dans `app/src/main/assets/invocations.json`, textes dans `textes.json`. Une fois relu, passer `"reviewed"` à `true`.
+
+Les textes arabes ont été comparés, sans les voyelles, à une base de hadiths et à la Risala. Relu par / date :
+
+| Moment | Texte | Fois | Source |
+|---|---|---|---|
+| Matin | Au réveil | 1 | Bukhari 6312 |
+| Matin, soir | Al-Ikhlas, Al-Falaq, An-Nas | 3 | Abou Daoud 5082, Tirmidhi 3575 |
+| Matin, soir | « Allâhumma bika nusbihu… » | 1 | Risala 43.05 |
+| Matin, soir | « La royauté appartient à Allah » | 1 | Muslim 2723 |
+| Matin, soir | La meilleure demande de pardon | 1 | Bukhari 6306 |
+| Matin, soir | « Bismi llâhi lladhî lâ yadurru… » | 3 | Abou Daoud 5088, Tirmidhi 3388 |
+| Matin, soir | « Allâhumma fâtira s-samâwâti… » | 1 | Abou Daoud 5067 |
+| Matin, soir | Demander la préservation | 1 | Abou Daoud 5074 |
+| Matin | « ʿAdada khalqih… » | 3 | Muslim 2726 |
+| Soir | « Aʿûdhu bi-kalimâti llâh… » | 1 | Muwatta 1743, Muslim 2709 |
+| Matin, soir | « Subhâna llâhi wa bi-hamdih » | 100 | Muslim 2692 |
+| Coucher | Ayat al-Kursi | 1 | Bukhari 2311 |
+| Coucher | Al-Baqara 285-286 | 1 | Bukhari 5009 |
+| Coucher | Les trois sourates, dans les mains | 3 | Bukhari 5017 |
+| Coucher | Subhâna llâh, al-hamdu lillâh, Allâhu akbar | 33, 33, 34 | Bukhari 5362 |
+| Coucher | « Bismika rabbi wadaʿtu janbî… » | 1 | Bukhari 6320 |
+| Coucher | « Allâhumma qinî ʿadhâbak… » | 1 | Abou Daoud 5045, Tirmidhi 3398 |
+| Coucher | « Bismika llâhumma amûtu wa ahyâ » | 1 | Bukhari 6324 |
+| Coucher | Al-Kafirun | 1 | Abou Daoud 5055 |
+| Coucher | « Allâhumma aslamtu wajhî… » | 1 | Bukhari 6311 |
+
+Questions pour le relecteur :
+
+1. **« Bika nusbihu… »** : la fin suit la Risala (« an-nushûr » le matin, « al-masîr » le soir). Abou Daoud 5068 et Tirmidhi 3391 donnent d'autres variantes. Convient-il ?
+2. **Version du matin de « La royauté… »** : Muslim ne détaille que celle du soir ; celle du matin vient de Hisn al-Muslim 77.
+3. **« Radîtu billâhi rabban… »** : écartée, car la base classe Abou Daoud 5072 comme faible ; Tirmidhi 3389 en donne une version pour le soir. Faut-il l'ajouter ?
+4. **« Allâhumma qinî… »** : dite une fois, car la base juge faible la mention « trois fois ».
+5. **Ayat al-Kursi matin et soir** : proposée seulement au coucher. Faut-il l'ajouter ?
+6. **Quand commence « le soir »** : après Asr ou après Maghrib ? L'application écrit « en fin de journée ».
+7. **Version courte** : le choix des textes est le nôtre. Convient-il à un débutant ?
+8. **Ordre du coucher** : Al-Kafirun en avant-dernier, « Allâhumma aslamtu… » en dernier.

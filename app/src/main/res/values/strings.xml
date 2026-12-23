@@ -73,7 +73,7 @@
     <string name="src_tarawih">Bukhari 37</string>
     <string name="act_witr">Terminer la nuit par le Witr</string>
     <string name="src_witr">Bukhari 998</string>
-    <string name="act_sleep">Ayat al-Kursi et les trois dernières sourates avant de dormir</string>
+    <string name="act_sleep">Invocations du coucher</string>
     <string name="src_sleep">Bukhari 2311 et 5017</string>
 
     <string name="status_on_time">À l\'heure</string>
@@ -203,6 +203,14 @@
     <string name="guide_previous">Précédent</string>
     <string name="guide_next">Suivant</string>
     <string name="guide_done">Terminer</string>
+    <string name="invocations">Invocations</string>
+    <string name="invocations_card">Le matin, le soir et avant de dormir</string>
+    <string name="invocations_unreviewed">Version d\'essai : les textes viennent des recueils de hadiths et de la Risala. La phonétique et la traduction n\'ont pas encore été relues par une personne qualifiée.</string>
+    <string name="invocations_short">Version courte</string>
+    <string name="invocations_full">Version complète</string>
+    <string name="invocation_number">%1$d sur %2$d</string>
+    <string name="invocation_count">%1$d / %2$d</string>
+    <string name="invocation_skip">Passer</string>
     <string name="rank_obligatory">Obligatoire</string>
     <string name="rank_sunna">Sunna</string>
     <string name="rank_recommended">Recommandé</string>

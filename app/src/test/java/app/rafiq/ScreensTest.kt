@@ -3,6 +3,8 @@ package app.rafiq
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isOn
@@ -73,10 +75,18 @@ class ScreensTest {
         ui.onNodeWithText("Lire un peu de Coran").performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(hasText("Lire un peu de Coran") and isOn()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-5-programme")
+        invocations(theme)
 
         ui.onNodeWithText("Prière").performClick()
         shot("$theme-6-horaires")
         guide(theme)
+        ui.onNodeWithText("Invocations").performScrollTo().performClick()
+        shot("$theme-60-invocations")
+        ui.onNodeWithText("Le soir").performClick()
+        ui.onNodeWithText("Version courte").performClick()
+        waitFor("1 sur 6")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        waitFor("Horaires")
 
         ui.onNodeWithText("Suivi").performClick()
         // Hier : les cinq prières sont passées.
@@ -101,8 +111,33 @@ class ScreensTest {
         waitFor("Maroc (19°/17°)")
     }
 
+    /** Ouvre la série du coucher depuis le programme, la suit jusqu'au bout et vérifie que l'acte est coché. */
+    private fun invocations(theme: String) {
+        val title = "Invocations du coucher"
+        ui.onNodeWithText(title).performScrollTo().performClick()
+        for (page in 1..13) {
+            waitFor("$page sur 13")
+            ui.waitForIdle()
+            if (page in listOf(1, 2, 5, 13)) shot("$theme-${40 + page}-coucher")
+            val repeat = mapOf(6 to 33, 7 to 33, 8 to 34)[page] ?: 1
+            if (repeat == 1) {
+                ui.onNodeWithText(if (page == 13) "Terminer" else "Suivant").performClick()
+            } else {
+                for (n in 0 until repeat) {
+                    ui.onNodeWithText("$n / $repeat").performClick()
+                    if (n == 11) shot("$theme-${40 + page}-coucher")
+                }
+            }
+        }
+        val box = hasContentDescription(title)
+        ui.waitUntil(10_000) { ui.onAllNodes(box and isOn()).fetchSemanticsNodes().isNotEmpty() }
+        ui.onNode(box).performScrollTo().performClick()
+        ui.waitUntil(10_000) { ui.onAllNodes(box and isOff()).fetchSemanticsNodes().isNotEmpty() }
+        shot("$theme-59-programme")
+    }
+
     private fun guide(theme: String) {
-        ui.onNodeWithText("Apprendre à prier").performClick()
+        ui.onNodeWithText("Apprendre à prier").performScrollTo().performClick()
         shot("$theme-20-guide")
         ui.onNodeWithText("La prière pas à pas").performScrollTo().performClick()
         for (page in 1..15) {

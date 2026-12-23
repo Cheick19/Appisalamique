@@ -1,0 +1,215 @@
+{
+  "reviewed": false,
+  "sources": [
+    "Hadiths : Muwatta, Bukhari, Muslim, Abou Daoud, Tirmidhi (numérotation de sunnah.com)",
+    "Ibn Abi Zayd al-Qayrawani, La Risala, 43.05 et 43.06",
+    "Texte coranique : QuranEnc.com. Traduction : Muhammad Hamidullah (Tanzil.net)"
+  ],
+  "sets": [
+    {
+      "id": "morning",
+      "title": "Le matin",
+      "summary": "Au réveil, puis après l'entrée du Fajr",
+      "items": [
+        {
+          "recite": "reveil",
+          "repeat": 1,
+          "hint": "Dès que vous vous réveillez.",
+          "essential": true
+        },
+        {
+          "recite": "ikhlas",
+          "repeat": 3,
+          "source": "Abou Daoud 5082 ; Tirmidhi 3575",
+          "essential": true
+        },
+        {
+          "recite": "falaq",
+          "repeat": 3,
+          "source": "Abou Daoud 5082 ; Tirmidhi 3575",
+          "essential": true
+        },
+        {
+          "recite": "nas",
+          "repeat": 3,
+          "source": "Abou Daoud 5082 ; Tirmidhi 3575",
+          "essential": true
+        },
+        {
+          "recite": "bika_matin",
+          "repeat": 1,
+          "essential": true
+        },
+        {
+          "recite": "mulk_matin",
+          "repeat": 1
+        },
+        {
+          "recite": "istighfar",
+          "repeat": 1,
+          "essential": true
+        },
+        {
+          "recite": "bismillah_protege",
+          "repeat": 3,
+          "essential": true
+        },
+        {
+          "recite": "ghayb",
+          "repeat": 1
+        },
+        {
+          "recite": "afiya",
+          "repeat": 1
+        },
+        {
+          "recite": "adada",
+          "repeat": 3
+        },
+        {
+          "recite": "tasbih",
+          "repeat": 100,
+          "hint": "Cent fois, ou plus si vous le souhaitez."
+        }
+      ]
+    },
+    {
+      "id": "evening",
+      "title": "Le soir",
+      "summary": "En fin de journée",
+      "items": [
+        {
+          "recite": "ikhlas",
+          "repeat": 3,
+          "source": "Abou Daoud 5082 ; Tirmidhi 3575",
+          "essential": true
+        },
+        {
+          "recite": "falaq",
+          "repeat": 3,
+          "source": "Abou Daoud 5082 ; Tirmidhi 3575",
+          "essential": true
+        },
+        {
+          "recite": "nas",
+          "repeat": 3,
+          "source": "Abou Daoud 5082 ; Tirmidhi 3575",
+          "essential": true
+        },
+        {
+          "recite": "bika_soir",
+          "repeat": 1,
+          "essential": true
+        },
+        {
+          "recite": "mulk_soir",
+          "repeat": 1
+        },
+        {
+          "recite": "istighfar",
+          "repeat": 1,
+          "essential": true
+        },
+        {
+          "recite": "bismillah_protege",
+          "repeat": 3,
+          "essential": true
+        },
+        {
+          "recite": "ghayb",
+          "repeat": 1
+        },
+        {
+          "recite": "afiya",
+          "repeat": 1
+        },
+        {
+          "recite": "kalimat",
+          "repeat": 1
+        },
+        {
+          "recite": "tasbih",
+          "repeat": 100,
+          "hint": "Cent fois, ou plus si vous le souhaitez."
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "title": "Avant de dormir",
+      "summary": "Une fois au lit",
+      "items": [
+        {
+          "recite": "kursi",
+          "repeat": 1,
+          "hint": "Il est recommandé de faire ses ablutions, de secouer son lit et de s'allonger sur le côté droit (Bukhari 6311 et 6320).",
+          "source": "Bukhari 2311",
+          "essential": true
+        },
+        {
+          "recite": "baqara_fin",
+          "repeat": 1,
+          "hint": "Ces deux versets, lus la nuit, suffisent à celui qui les lit.",
+          "source": "Bukhari 5009"
+        },
+        {
+          "recite": "ikhlas",
+          "repeat": 1,
+          "hint": "Joignez les mains et lisez les trois sourates qui suivent, en y soufflant.",
+          "source": "Bukhari 5017",
+          "essential": true
+        },
+        {
+          "recite": "falaq",
+          "repeat": 1,
+          "source": "Bukhari 5017",
+          "essential": true
+        },
+        {
+          "recite": "nas",
+          "repeat": 1,
+          "hint": "Passez les mains sur la tête, le visage et le devant du corps. Refaites les trois sourates et ce geste trois fois en tout.",
+          "source": "Bukhari 5017",
+          "essential": true
+        },
+        {
+          "recite": "subhan",
+          "repeat": 33
+        },
+        {
+          "recite": "hamd",
+          "repeat": 33
+        },
+        {
+          "recite": "akbar",
+          "repeat": 34
+        },
+        {
+          "recite": "janbi",
+          "repeat": 1
+        },
+        {
+          "recite": "qini",
+          "repeat": 1,
+          "hint": "La main droite sous la joue."
+        },
+        {
+          "recite": "amutu",
+          "repeat": 1,
+          "essential": true
+        },
+        {
+          "recite": "kafirun",
+          "repeat": 1,
+          "hint": "Pour s'endormir sur une parole qui rejette toute association à Allah.",
+          "source": "Abou Daoud 5055"
+        },
+        {
+          "recite": "aslamtu",
+          "repeat": 1,
+          "hint": "Faites-en vos dernières paroles avant de dormir."
+        }
+      ]
+    }
+  ]
+}

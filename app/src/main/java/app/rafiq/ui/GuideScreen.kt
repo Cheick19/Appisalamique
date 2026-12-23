@@ -43,6 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -70,19 +71,24 @@ private val arabic = TextStyle(
     textDirection = TextDirection.Rtl, textAlign = TextAlign.Start, localeList = LocaleList("ar"),
 )
 
-/** Carte d'entrée vers le guide, depuis les autres écrans. */
+/** Carte d'entrée vers le guide. */
 @Composable
-fun GuideCard(onClick: () -> Unit) = Surface(
+fun GuideCard(onClick: () -> Unit) = EntryCard(
+    painterResource(R.drawable.ic_mosque), stringResource(R.string.guide_title), stringResource(R.string.guide_card), onClick,
+)
+
+@Composable
+fun EntryCard(icon: Painter, title: String, summary: String, onClick: () -> Unit) = Surface(
     onClick, Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.primaryContainer,
 ) {
     Row(
         Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Icon(painterResource(R.drawable.ic_mosque), null)
+        Icon(icon, null)
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.guide_title), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(R.string.guide_card), style = MaterialTheme.typography.bodyMedium)
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(summary, style = MaterialTheme.typography.bodyMedium)
         }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null)
     }
@@ -127,23 +133,7 @@ private fun LessonList(guide: Guide, school: School, padding: PaddingValues, onO
         Modifier.padding(horizontal = 4.dp),
     )
     if (!guide.reviewed) Notice(stringResource(R.string.guide_unreviewed))
-    Panel {
-        guide.lessons.forEach { lesson ->
-            Row(
-                Modifier.fillMaxWidth().clickable { onOpen(lesson) }.heightIn(min = 64.dp).padding(horizontal = 18.dp, vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(lesson.title, style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        lesson.summary, style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-    }
+    Panel { guide.lessons.forEach { NavRow(it.title, it.summary) { onOpen(it) } } }
     Small(stringResource(R.string.guide_sources) + "\n" + guide.sources.joinToString("\n"), Modifier.padding(horizontal = 4.dp))
 }
 
@@ -164,12 +154,7 @@ private fun GuidedLesson(lesson: Lesson, padding: PaddingValues, onDone: () -> U
     val pager = rememberPagerState { pages }
     val scope = rememberCoroutineScope()
 
-    // On suit les étapes les mains mouillées ou en priant : l'écran doit rester allumé.
-    val view = LocalView.current
-    DisposableEffect(view) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
-    }
+    KeepScreenOn()
 
     Column(Modifier.padding(padding).fillMaxSize()) {
         LinearProgressIndicator(
@@ -203,6 +188,28 @@ private fun GuidedLesson(lesson: Lesson, padding: PaddingValues, onDone: () -> U
     }
 }
 
+/** On suit ces pages les mains mouillées ou en priant : l'écran doit rester allumé. */
+@Composable
+fun KeepScreenOn() {
+    val view = LocalView.current
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+}
+
+@Composable
+fun NavRow(title: String, summary: String, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 64.dp).padding(horizontal = 18.dp, vertical = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    Column(Modifier.weight(1f)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
 @Composable
 private fun StepContent(step: Step) {
     SectionTitle(step.title)
@@ -218,7 +225,7 @@ private fun StepContent(step: Step) {
 }
 
 @Composable
-private fun RecitationBlock(r: Recitation) = Column(
+fun RecitationBlock(r: Recitation, source: String = r.source) = Column(
     Modifier.padding(top = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
         .background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(16.dp),
     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -228,7 +235,7 @@ private fun RecitationBlock(r: Recitation) = Column(
     Text(r.phonetic, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))
     Text(r.meaning, style = MaterialTheme.typography.bodyMedium)
     r.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-    Small(r.source)
+    Small(source)
 }
 
 private val Rank.label
@@ -239,13 +246,13 @@ private val Rank.label
     }
 
 @Composable
-private fun Notice(text: String) = Text(
+fun Notice(text: String) = Text(
     text,
     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primaryContainer).padding(16.dp),
     color = MaterialTheme.colorScheme.onPrimaryContainer,
 )
 
 @Composable
-private fun Small(text: String, modifier: Modifier = Modifier) = Text(
+fun Small(text: String, modifier: Modifier = Modifier) = Text(
     text, modifier, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
 )

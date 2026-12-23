@@ -31,6 +31,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.rafiq.R
+import app.rafiq.domain.Act
 import app.rafiq.domain.PrayerCalculator
 import kotlinx.coroutines.delay
 import java.time.Instant
@@ -82,6 +83,11 @@ fun RafiqRoot(model: MainViewModel) {
         var showSettings by rememberSaveable { mutableStateOf(false) }
         var showGuide by rememberSaveable { mutableStateOf(false) }
 
+        // Écran des invocations : fermé, ouvert sur la liste, ou ouvert sur un acte du programme.
+        var showInvocations by rememberSaveable { mutableStateOf(false) }
+        var invocationsOf by rememberSaveable { mutableStateOf<Act?>(null) }
+        val openInvocations = { act: Act? -> invocationsOf = act; showInvocations = true }
+
         if (showSettings) {
             BackHandler { showSettings = false }
             SettingsScreen(settings, model::updateSettings, onBack = { showSettings = false })
@@ -89,6 +95,14 @@ fun RafiqRoot(model: MainViewModel) {
         }
         if (showGuide) {
             GuideScreen(settings.school, onBack = { showGuide = false })
+            return@Surface
+        }
+        if (showInvocations) {
+            InvocationsScreen(
+                invocationsOf, settings.profile,
+                onDone = { model.setAct(day, it, true) },
+                onBack = { showInvocations = false },
+            )
             return@Surface
         }
         BackHandler(tab != Tab.TODAY) { tab = Tab.TODAY }
@@ -115,8 +129,14 @@ fun RafiqRoot(model: MainViewModel) {
                         onAct = { act, done -> model.setAct(day, act, done) },
                         onSettings = { showSettings = true },
                         onGuide = { showGuide = true },
+                        onInvocations = openInvocations,
                     )
-                    Tab.PRAYER -> TimesScreen(now, settings, onSettings = { showSettings = true }, onGuide = { showGuide = true })
+                    Tab.PRAYER -> TimesScreen(
+                        now, settings,
+                        onSettings = { showSettings = true },
+                        onGuide = { showGuide = true },
+                        onInvocations = { openInvocations(null) },
+                    )
                     Tab.TRACKING -> TrackingScreen(
                         now, day, settings, logs, remaining,
                         onStatus = model::setStatus,
