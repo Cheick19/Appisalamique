@@ -196,3 +196,12 @@ Pratiques du jour dans `assets/pratiques.json` (28, une par jour). Points à vé
 ## Bilan de la semaine
 
 Le bilan cite Coran 59:18 (texte et traduction de l'onglet Coran). À vérifier : le choix du verset, et l'objectif « Prier N prières à l'heure », présenté comme un palier avec le rappel que les cinq prières restent obligatoires.
+
+## Tasbih
+
+Contenu dans `assets/tasbih.json`, textes dans `textes.json`. L'arabe a été comparé, sans les voyelles, à une base de hadiths et au Coran.
+
+1. **Après la prière** : trois demandes de pardon et « Allâhumma anta s-salâm… » (Muslim 591), puis 33, 33, 33 et le tahlil (Muslim 597).
+2. **Demande de pardon** : le nombre cent vient de Muslim 2702, la formule de Bukhari 6307.
+3. **Nombre libre** : 33 est proposé au départ sans être présenté comme une sunna.
+4. **« Subhâna llâhi l-ʿazîmi wa bi-hamdih »** (Tirmidhi 3464) : écarté, la version consultée est jugée faible.

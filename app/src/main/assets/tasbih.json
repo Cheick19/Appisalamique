@@ -1,0 +1,223 @@
+{
+ "reviewed": false,
+ "groups": [
+  {
+   "title": "Des séries à suivre",
+   "items": [
+    {
+     "id": "apres_priere",
+     "title": "Après chaque prière",
+     "merit": "Celui qui dit 33 fois chacune des trois formules, puis complète à cent par « Lâ ilâha illa llâhu wahdah… », ses fautes sont pardonnées, même si elles étaient comme l'écume de la mer.",
+     "source": "Muslim 591 et 597",
+     "steps": [
+      {
+       "recite": "astaghfirullah",
+       "count": 3
+      },
+      {
+       "recite": "anta_salam",
+       "count": 1
+      },
+      {
+       "recite": "subhan",
+       "count": 33
+      },
+      {
+       "recite": "hamd",
+       "count": 33
+      },
+      {
+       "recite": "akbar",
+       "count": 33
+      },
+      {
+       "recite": "tahlil",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "id": "coucher",
+     "title": "Avant de dormir",
+     "merit": "Le Prophète ﷺ l'a conseillé à sa fille Fatima, fatiguée par son travail, et lui a dit que c'était mieux qu'un serviteur.",
+     "source": "Bukhari 5362",
+     "steps": [
+      {
+       "recite": "subhan",
+       "count": 33
+      },
+      {
+       "recite": "hamd",
+       "count": 33
+      },
+      {
+       "recite": "akbar",
+       "count": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cent fois",
+   "items": [
+    {
+     "id": "tasbih",
+     "title": "Gloire et louange",
+     "merit": "Celui qui le dit cent fois dans la journée, ses fautes sont effacées, même si elles étaient comme l'écume de la mer.",
+     "source": "Bukhari 6405",
+     "steps": [
+      {
+       "recite": "tasbih",
+       "count": 100
+      }
+     ]
+    },
+    {
+     "id": "tahlil",
+     "title": "L'unicité et la louange",
+     "merit": "Cent fois dans la journée : la récompense de dix esclaves libérés, cent bonnes actions inscrites, cent fautes effacées, et une protection contre le diable jusqu'au soir.",
+     "source": "Bukhari 6403",
+     "steps": [
+      {
+       "recite": "tahlil",
+       "count": 100
+      }
+     ]
+    },
+    {
+     "id": "istighfar",
+     "title": "Demander pardon",
+     "merit": "Le Prophète ﷺ demandait pardon à Allah cent fois par jour. Cette formule vient d'un hadith proche, qui dit « plus de soixante-dix fois ».",
+     "source": "Muslim 2702 ; Bukhari 6307",
+     "steps": [
+      {
+       "recite": "istighfar_court",
+       "count": 100
+      }
+     ]
+    },
+    {
+     "id": "rabbi_ghfir",
+     "title": "Pardonne-moi, accepte mon repentir",
+     "merit": "On comptait que le Prophète ﷺ le disait cent fois dans une même assise.",
+     "source": "Tirmidhi 3434 ; Abou Daoud 1516",
+     "steps": [
+      {
+       "recite": "rabbi_ghfir",
+       "count": 100
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "À tout moment",
+   "items": [
+    {
+     "id": "deux_paroles",
+     "title": "Deux paroles légères",
+     "merit": "Légères sur la langue, lourdes dans la balance, et aimées du Tout Miséricordieux.",
+     "source": "Bukhari 6406",
+     "steps": [
+      {
+       "recite": "deux_paroles",
+       "count": 33
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "quatre_paroles",
+     "title": "Les quatre paroles",
+     "merit": "Les paroles les plus aimées d'Allah. Le Prophète ﷺ les préférait à tout ce sur quoi le soleil se lève.",
+     "source": "Muslim 2137 et 2695",
+     "steps": [
+      {
+       "recite": "quatre_paroles",
+       "count": 33
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "la_ilaha",
+     "title": "Lâ ilâha illa llâh",
+     "merit": "Le meilleur rappel d'Allah.",
+     "source": "Tirmidhi 3383",
+     "steps": [
+      {
+       "recite": "la_ilaha",
+       "count": 100
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "salat_nabi",
+     "title": "Prier sur le Prophète ﷺ",
+     "merit": "Celui qui prie une fois sur lui, Allah prie dix fois sur lui.",
+     "source": "Muslim 408",
+     "steps": [
+      {
+       "recite": "salat_courte",
+       "count": 33
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "hawla",
+     "title": "Un trésor du Paradis",
+     "merit": "Le Prophète ﷺ a dit que cette parole est un des trésors du Paradis.",
+     "source": "Bukhari 6384",
+     "steps": [
+      {
+       "recite": "hawla",
+       "count": 33
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "adada",
+     "title": "Autant que Ses créatures",
+     "merit": "Dites trois fois, ces paroles pèsent plus lourd qu'une longue matinée de rappel.",
+     "source": "Muslim 2726",
+     "steps": [
+      {
+       "recite": "adada",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "id": "yunus",
+     "title": "L'invocation de Younous",
+     "merit": "Les mots de Younous dans le ventre du poisson. Allah répond au musulman qui L'invoque ainsi.",
+     "source": "Tirmidhi 3505",
+     "steps": [
+      {
+       "recite": "yunus",
+       "count": 33
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "hasbuna",
+     "title": "Allah nous suffit",
+     "merit": "Ibrahim l'a dit quand on l'a jeté dans le feu, et le Prophète ﷺ quand on a voulu lui faire peur.",
+     "source": "Bukhari 4563",
+     "steps": [
+      {
+       "recite": "hasbuna",
+       "count": 33
+      }
+     ],
+     "free": true
+    }
+   ]
+  }
+ ]
+}

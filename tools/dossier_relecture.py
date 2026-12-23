@@ -180,7 +180,15 @@ phrases(L, [
 ])
 L.item('Verset du bilan de la semaine', extra=verse('59:18'))
 
-PARTS = [A, B, C, D, E, F, G, H, K, L]
+M = Part('M', 'Tasbih', "Zikr proposés avec un compteur : mérite affiché, source et nombre. Les textes complets sont dans la partie B.")
+for group in load('tasbih.json')['groups']:
+    M.head(group['title'])
+    for d in group['items']:
+        steps = ', '.join(f'{esc(TEXTS[s["recite"]]["title"])} ({TEXT_CODES[s["recite"]]})' + ('' if d.get('free') else f' × {s["count"]}') for s in d['steps'])
+        M.item(d['title'], d['merit'], d['source'], None, f'<p class="see">{steps}' + (' · nombre libre' if d.get('free') else '') + '</p>')
+phrases(M, [('Présentation du compteur', 'tasbih_fingers')])
+
+PARTS = [A, B, C, D, E, F, G, H, K, L, M]
 LETTERS = {p.letter: p for p in PARTS}
 themes = json.loads((ROOT / 'tools/questions.json').read_text())
 number, asked = 0, ''
@@ -251,7 +259,7 @@ def build(out, name, full):
         subprocess.run(['node', '-e', PRINT, str(page_file), str(pdf), f'Rafiq {VERSION} · relecture'], check=True)
         reader = PdfReader(pdf)
         flat = [e for e in reader.outline if not isinstance(e, list)] + [e for l in reader.outline if isinstance(l, list) for e in l if not isinstance(e, list)]
-        pages = {re.sub(r'^[A-L]\. ', '', e.title): reader.get_destination_page_number(e) + 1 for e in flat}
+        pages = {re.sub(r'^[A-M]\. ', '', e.title): reader.get_destination_page_number(e) + 1 for e in flat}
     page_file.unlink()
     print(pdf, len(reader.pages), 'pages', total, 'textes', number, 'questions', f'{pdf.stat().st_size // 1024} Ko')
 

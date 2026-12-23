@@ -98,6 +98,7 @@ fun RafiqRoot(model: MainViewModel) {
         // Leçon ouverte directement depuis le chemin du jour.
         var lesson by rememberSaveable { mutableStateOf<String?>(null) }
         var showPractice by rememberSaveable { mutableStateOf(false) }
+        var showTasbih by rememberSaveable { mutableStateOf(false) }
         // Bilan de la semaine ouvert : son vendredi, en jours.
         var week by rememberSaveable { mutableStateOf<Long?>(null) }
         val openWeek = { start: LocalDate -> week = start.toEpochDay() }
@@ -150,6 +151,7 @@ fun RafiqRoot(model: MainViewModel) {
             surah = null
             tab = Tab.TODAY
             showPractice = false
+            showTasbih = false
             week = null
             showRamadan = act == Act.FAST_RAMADAN
             showInvocations = false
@@ -182,6 +184,10 @@ fun RafiqRoot(model: MainViewModel) {
         }
         if (showPractice) {
             PracticeScreen(day, Act.PRACTICE in acts, { model.setAct(day, Act.PRACTICE, it) }, onBack = { showPractice = false })
+            return@Surface
+        }
+        if (showTasbih) {
+            TasbihScreen(day, onBack = { showTasbih = false })
             return@Surface
         }
         week?.let {
@@ -269,6 +275,7 @@ fun RafiqRoot(model: MainViewModel) {
                                 val current by model.currentWeek.collectAsStateWithLifecycle()
                                 WeekCard(day, current, openWeek)
                             },
+                            onTasbih = { showTasbih = true },
                             onKahf = { openSurah(18, 1) },
                         )
                         Tab.PRAYER -> TimesScreen(
@@ -276,6 +283,7 @@ fun RafiqRoot(model: MainViewModel) {
                             onSettings = { showSettings = true },
                             onGuide = { showGuide = true },
                             onInvocations = { openInvocations(null) },
+                            onTasbih = { showTasbih = true },
                             onHajj = { showHajj = true },
                         )
                         Tab.QURAN -> {

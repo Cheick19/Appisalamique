@@ -390,5 +390,101 @@
     "phonetic": "Âyibûna tâ'ibûna ʿâbidûna sâjidûna li-rabbinâ hâmidûn. Sadaqa llâhu waʿdah, wa nasara ʿabdah, wa hazama l-ahzâba wahdah.",
     "meaning": "Nous revenons, repentants, adorateurs, prosternés, et nous louons notre Seigneur. Allah a tenu Sa promesse, secouru Son serviteur et vaincu seul les coalisés.",
     "source": "Bukhari 1797, Risala 28.21"
+  },
+  {
+    "id": "astaghfirullah",
+    "title": "Astaghfiru llâh",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ",
+    "phonetic": "Astaghfiru llâh.",
+    "meaning": "Je demande pardon à Allah.",
+    "source": "Muslim 591"
+  },
+  {
+    "id": "anta_salam",
+    "title": "Tu es la Paix",
+    "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ ذَا الْجَلَالِ وَالْإِكْرَامِ",
+    "phonetic": "Allâhumma anta s-salâmu wa minka s-salâm, tabârakta dhâ l-jalâli wa l-ikrâm.",
+    "meaning": "Ô Allah, Tu es la Paix et de Toi vient la paix. Béni sois-Tu, Toi qui possèdes la majesté et la générosité.",
+    "source": "Muslim 591"
+  },
+  {
+    "id": "tahlil",
+    "title": "L'unicité et la louange",
+    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+    "phonetic": "Lâ ilâha illa llâhu wahdahû lâ sharîka lah, lahu l-mulku wa lahu l-hamdu wa huwa ʿalâ kulli shay'in qadîr.",
+    "meaning": "Il n'y a de divinité qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
+    "source": "Bukhari 6403"
+  },
+  {
+    "id": "istighfar_court",
+    "title": "Demander pardon et revenir à Allah",
+    "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+    "phonetic": "Astaghfiru llâha wa atûbu ilayh.",
+    "meaning": "Je demande pardon à Allah et je me repens à Lui.",
+    "source": "Bukhari 6307"
+  },
+  {
+    "id": "rabbi_ghfir",
+    "title": "Pardonne-moi, accepte mon repentir",
+    "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ",
+    "phonetic": "Rabbi ghfir lî wa tub ʿalayya, innaka anta t-tawwâbu l-ghafûr.",
+    "meaning": "Seigneur, pardonne-moi et accepte mon repentir. Tu es Celui qui accueille le repentir, le Pardonneur.",
+    "source": "Tirmidhi 3434"
+  },
+  {
+    "id": "deux_paroles",
+    "title": "Deux paroles légères",
+    "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",
+    "phonetic": "Subhâna llâhi wa bi-hamdih, subhâna llâhi l-ʿazîm.",
+    "meaning": "Gloire et louange à Allah, gloire à Allah le Très Grand.",
+    "source": "Bukhari 6406 et 7563"
+  },
+  {
+    "id": "quatre_paroles",
+    "title": "Les quatre paroles",
+    "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+    "phonetic": "Subhâna llâh, wa l-hamdu lillâh, wa lâ ilâha illa llâh, wa llâhu akbar.",
+    "meaning": "Gloire à Allah, louange à Allah, il n'y a de divinité qu'Allah, Allah est le plus grand.",
+    "source": "Muslim 2695"
+  },
+  {
+    "id": "hawla",
+    "title": "Un trésor du Paradis",
+    "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+    "phonetic": "Lâ hawla wa lâ quwwata illâ bi-llâh.",
+    "meaning": "Il n'y a de force ni de puissance qu'en Allah.",
+    "source": "Bukhari 6384"
+  },
+  {
+    "id": "la_ilaha",
+    "title": "Lâ ilâha illa llâh",
+    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ",
+    "phonetic": "Lâ ilâha illa llâh.",
+    "meaning": "Il n'y a de divinité qu'Allah.",
+    "source": "Tirmidhi 3383"
+  },
+  {
+    "id": "salat_courte",
+    "title": "Prier sur le Prophète ﷺ",
+    "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+    "phonetic": "Allâhumma salli ʿalâ Muhammadin wa ʿalâ âli Muhammad.",
+    "meaning": "Ô Allah, prie sur Muhammad et sur la famille de Muhammad.",
+    "source": "an-Nasa'i 1292"
+  },
+  {
+    "id": "yunus",
+    "title": "L'invocation de Younous",
+    "arabic": "لَّآ إِلَـٰهَ إِلَّآ أَنتَ سُبْحَـٰنَكَ إِنِّى كُنتُ مِنَ ٱلظَّـٰلِمِينَ",
+    "phonetic": "Lâ ilâha illâ anta subhânaka innî kuntu mina z-zâlimîn.",
+    "meaning": "Il n'y a de divinité que Toi. Gloire à Toi ! J'étais parmi les injustes.",
+    "source": "Coran 21:87"
+  },
+  {
+    "id": "hasbuna",
+    "title": "Allah nous suffit",
+    "arabic": "حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ",
+    "phonetic": "Hasbuna llâhu wa niʿma l-wakîl.",
+    "meaning": "Allah nous suffit, Il est le meilleur protecteur.",
+    "source": "Coran 3:173"
   }
 ]

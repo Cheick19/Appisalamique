@@ -120,6 +120,7 @@ class ScreensTest {
         // DataStore reste en mémoire d'un test à l'autre.
         runBlocking {
             ui.activity.dataStore.edit { it.clear() }
+            ui.activity.getSharedPreferences("tasbih", 0).edit().clear().commit()
             ui.activity.rafiq.settings.update { Settings() }
         }
         waitFor("Continuer")
@@ -141,6 +142,7 @@ class ScreensTest {
         ui.onNode(read).performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(read and isOn()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-5-programme")
+        tasbih(theme)
         invocations(theme)
         course(theme)
         names(theme)
@@ -187,6 +189,34 @@ class ScreensTest {
         shot("$theme-162-reglages")
         reminders(theme)
         duringRamadan(theme)
+    }
+
+    private fun tasbih(theme: String) {
+        fun tap(times: Int) = repeat(times) { ui.onNode(hasContentDescription("Touchez pour ajouter un", substring = true)).performClick() }
+        ui.onNodeWithText("Tasbih").performScrollTo().performClick()
+        waitFor("Compteur libre")
+        shot("$theme-180-tasbih")
+        ui.onNodeWithText("Après chaque prière").performScrollTo().performClick()
+        tap(4)
+        waitFor("Étape 3 sur 6")
+        tap(12)
+        shot("$theme-181-serie")
+        tap(21 + 33 + 33 + 1)
+        waitFor("Vous avez terminé")
+        shot("$theme-182-fin")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Un trésor du Paradis").performScrollTo().performClick()
+        tap(40)
+        ui.onNode(hasContentDescription("Tasbih : 7 sur 33", substring = true)).assertExists()
+        shot("$theme-183-tours")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Aujourd'hui : 40")
+        ui.onNodeWithText("Compteur libre").performScrollTo().performClick()
+        ui.onNodeWithText("Sans fin").performClick()
+        tap(5)
+        shot("$theme-184-libre")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        waitFor("Prochaine prière")
     }
 
     /** Ouvre la série du coucher depuis le programme, la suit jusqu'au bout et vérifie que l'acte est coché. */

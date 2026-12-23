@@ -176,5 +176,5 @@ private fun Pages(items: List<Invocation>, reviewed: Boolean, onDone: () -> Unit
 /** Carte d'entrée vers les invocations. */
 @Composable
 fun InvocationsCard(onClick: () -> Unit) = EntryCard(
-    painterResource(R.drawable.ic_beads), stringResource(R.string.invocations), stringResource(R.string.invocations_card), onClick,
+    painterResource(R.drawable.ic_dua), stringResource(R.string.invocations), stringResource(R.string.invocations_card), onClick,
 )

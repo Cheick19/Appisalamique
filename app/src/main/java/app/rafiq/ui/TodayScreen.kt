@@ -83,6 +83,7 @@ fun TodayScreen(
     onRamadan: () -> Unit,
     onHajj: () -> Unit,
     path: @Composable () -> Unit,
+    onTasbih: () -> Unit,
     onKahf: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
@@ -116,6 +117,7 @@ fun TodayScreen(
         }
 
         path()
+        TasbihCard(onTasbih)
         RamadanCard(now, settings, fastsToMakeUp, onRamadan)
         // Du début de dhou al-qi'da aux derniers jours de Mina.
         val hijri = Hijri.of(civilDate, settings.hijriOffset)
