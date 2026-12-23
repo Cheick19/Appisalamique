@@ -10,8 +10,10 @@ import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.Upsert
 import app.rafiq.domain.Act
+import app.rafiq.domain.Memo
 import app.rafiq.domain.Prayer
 import kotlinx.coroutines.flow.Flow
+import java.time.LocalDate
 
 /** MISSED = reste à rattraper ; passe à MADE_UP une fois rattrapée. */
 enum class PrayerStatus { ON_TIME, CONGREGATION, LATE, MISSED, MADE_UP, EXCUSED }
@@ -38,7 +40,9 @@ data class FastBacklog(val count: Int, @PrimaryKey val id: Int = 0)
 
 /** Sourate apprise par cœur, voir [app.rafiq.domain.Memo]. [review] : jour de la prochaine révision. */
 @Entity
-data class MemoRow(@PrimaryKey val surah: Int, val verses: Int, val level: Int, val review: Long?)
+data class MemoRow(@PrimaryKey val surah: Int, val verses: Int, val level: Int, val review: Long?) {
+    fun toMemo() = Memo(surah, verses, level, review?.let(LocalDate::ofEpochDay))
+}
 
 data class MissedCount(val prayer: Prayer, val count: Int)
 
@@ -55,6 +59,9 @@ abstract class JournalDao {
 
     @Query("SELECT * FROM ActDone WHERE epochDay = :day")
     abstract fun actsOn(day: Long): Flow<List<ActDone>>
+
+    @Query("SELECT * FROM ActDone WHERE epochDay >= :from AND act IN (:acts)")
+    abstract fun actsSince(from: Long, acts: List<Act>): Flow<List<ActDone>>
 
     @Upsert
     abstract suspend fun addAct(done: ActDone)

@@ -1,0 +1,247 @@
+{
+ "reviewed": false,
+ "practices": [
+  {
+   "id": "salam",
+   "title": "Saluer en premier",
+   "body": "Dites « As-salâmou ʿalaykoum » aux musulmans que vous croisez aujourd'hui, même à ceux que vous connaissez peu. Le Prophète ﷺ a dit que répandre ce salut fait grandir l'amour entre les croyants.",
+   "source": "Muslim 54",
+   "image": "handshake",
+   "recite": []
+  },
+  {
+   "id": "bismillah",
+   "title": "Manger comme le Prophète ﷺ",
+   "body": "Dites « Bismillâh » avant de manger, mangez de la main droite et prenez ce qui est devant vous. À la fin, remerciez Allah.",
+   "source": "Bukhari 5376",
+   "image": "plate",
+   "recite": []
+  },
+  {
+   "id": "siwak",
+   "title": "Se brosser les dents avant la prière",
+   "body": "Utilisez un siwak ou une brosse à dents avant au moins une prière. Le Prophète ﷺ l'aurait ordonné à chaque prière s'il n'avait pas craint que ce soit difficile.",
+   "source": "Bukhari 887",
+   "image": "clean",
+   "recite": []
+  },
+  {
+   "id": "sourire",
+   "title": "Sourire",
+   "body": "Souriez à chaque personne que vous rencontrez aujourd'hui. Sourire à son frère est une aumône.",
+   "source": "Tirmidhi 1956",
+   "image": "heart",
+   "recite": []
+  },
+  {
+   "id": "parents",
+   "title": "Prendre soin de sa mère et de son père",
+   "body": "Appelez-les ou passez les voir, et demandez-leur ce qui leur ferait plaisir. S'ils sont décédés, invoquez Allah pour eux.",
+   "source": "Bukhari 5971",
+   "image": "family",
+   "recite": []
+  },
+  {
+   "id": "aumone",
+   "title": "Donner, même un peu",
+   "body": "Donnez quelque chose aujourd'hui : une pièce, un repas, un vêtement. Le Prophète ﷺ encourageait à donner, même la moitié d'une datte.",
+   "source": "Bukhari 1417",
+   "image": "coins",
+   "recite": []
+  },
+  {
+   "id": "parole",
+   "title": "Dire du bien ou se taire",
+   "body": "Avant de parler, demandez-vous : est-ce vrai, est-ce utile ? Sinon, gardez le silence.",
+   "source": "Bukhari 6018",
+   "image": "voice",
+   "recite": []
+  },
+  {
+   "id": "mosquee",
+   "title": "Deux rakaas en entrant à la mosquée",
+   "body": "Si vous allez à la mosquée, priez deux rakaas avant de vous asseoir. Si la prière commence, rejoignez-la directement.",
+   "source": "Bukhari 444",
+   "image": "mosque",
+   "recite": []
+  },
+  {
+   "id": "adhan",
+   "title": "Répondre à l'adhan",
+   "body": "Quand vous entendez l'appel, arrêtez-vous et répétez les paroles du mouadhin. Ensuite, priez sur le Prophète ﷺ.",
+   "source": "Muslim 384",
+   "image": "voice",
+   "recite": [
+    "salat_nabi"
+   ]
+  },
+  {
+   "id": "istighfar",
+   "title": "Demander pardon",
+   "body": "Dites « Astaghfirou llâh » plusieurs fois dans la journée, avec sincérité. Le Prophète ﷺ demandait pardon plus de soixante-dix fois par jour. Voici la meilleure formule à apprendre.",
+   "source": "Bukhari 6307",
+   "image": "dua",
+   "recite": [
+    "istighfar"
+   ]
+  },
+  {
+   "id": "tasbih",
+   "title": "Cent fois « Gloire et louange »",
+   "body": "Répétez cette parole cent fois, en une ou plusieurs fois : en marchant, dans les transports, en attendant.",
+   "source": "Bukhari 6405",
+   "image": "beads",
+   "recite": [
+    "tasbih"
+   ]
+  },
+  {
+   "id": "dormir",
+   "title": "Dormir avec ses ablutions",
+   "body": "Faites vos ablutions avant de vous coucher, puis allongez-vous sur le côté droit et dites cette invocation.",
+   "source": "Bukhari 247",
+   "image": "sleep",
+   "recite": [
+    "aslamtu"
+   ]
+  },
+  {
+   "id": "voisin",
+   "title": "Penser à ses voisins",
+   "body": "Saluez un voisin, prenez de ses nouvelles ou offrez-lui quelque chose. L'ange Jibril a tant insisté sur le voisin que le Prophète ﷺ a cru qu'il deviendrait un héritier.",
+   "source": "Muslim 2625",
+   "image": "house",
+   "recite": []
+  },
+  {
+   "id": "absent",
+   "title": "Invoquer pour quelqu'un en son absence",
+   "body": "Choisissez une personne et demandez du bien pour elle, sans le lui dire. Un ange répond : « Et à toi pareillement. »",
+   "source": "Muslim 2732",
+   "image": "dua",
+   "recite": []
+  },
+  {
+   "id": "kursi",
+   "title": "Ayat al-Kursi avant de dormir",
+   "body": "Récitez ce verset au moment de vous coucher : Allah vous protège jusqu'au matin. Lisez-le aujourd'hui, et apprenez-le petit à petit.",
+   "source": "Bukhari 2311",
+   "image": "book",
+   "recite": [
+    "kursi"
+   ]
+  },
+  {
+   "id": "douha",
+   "title": "Deux rakaas de Douha",
+   "body": "Dans la matinée, une fois le soleil bien levé et avant midi, priez deux rakaas. Elles remplacent l'aumône due chaque jour pour chaque articulation du corps.",
+   "source": "Muslim 720",
+   "image": "dhuhr",
+   "recite": []
+  },
+  {
+   "id": "eternuer",
+   "title": "Quand on éternue",
+   "body": "Dites « Al-hamdou lillâh ». Celui qui l'entend répond « Yarhamouka llâh », et on lui répond « Yahdîkoumou llâh wa youslihou bâlakoum ».",
+   "source": "Bukhari 6224",
+   "image": "voice",
+   "recite": []
+  },
+  {
+   "id": "boire",
+   "title": "Boire en trois fois",
+   "body": "Buvez calmement, en trois fois, en reprenant votre souffle hors du verre.",
+   "source": "Muslim 2028",
+   "image": "well",
+   "recite": []
+  },
+  {
+   "id": "maison",
+   "title": "Nommer Allah en rentrant chez soi",
+   "body": "Dites « Bismillâh » en entrant, puis saluez votre famille.",
+   "source": "Muslim 2018",
+   "image": "house",
+   "recite": []
+  },
+  {
+   "id": "ablutions",
+   "title": "Soigner ses ablutions",
+   "body": "Faites une fois vos ablutions sans vous presser, membre par membre. À la fin, dites cette attestation.",
+   "source": "Muslim 234",
+   "image": "wash_hands",
+   "recite": [
+    "dua_wudu"
+   ]
+  },
+  {
+   "id": "apres_priere",
+   "title": "Le rappel après la prière",
+   "body": "Après une prière obligatoire, restez assis un instant. Dites 33 fois « Soubhâna llâh », 33 fois « Al-hamdou lillâh » et 33 fois « Allâhou akbar ».",
+   "source": "Muslim 597",
+   "image": "sit",
+   "recite": [
+    "subhan",
+    "hamd",
+    "akbar"
+   ]
+  },
+  {
+   "id": "prophete",
+   "title": "Prier sur le Prophète ﷺ",
+   "body": "Celui qui prie une fois sur lui, Allah prie dix fois sur lui. Dites-le souvent aujourd'hui.",
+   "source": "Muslim 408",
+   "image": "heart",
+   "recite": [
+    "salat_nabi"
+   ]
+  },
+  {
+   "id": "colere",
+   "title": "Ne pas se mettre en colère",
+   "body": "« Ne te mets pas en colère » : c'est le conseil que le Prophète ﷺ a répété à un homme. Si la colère monte aujourd'hui, taisez-vous un moment avant de répondre.",
+   "source": "Bukhari 6116",
+   "image": "thought",
+   "recite": []
+  },
+  {
+   "id": "famille",
+   "title": "Renouer avec un proche",
+   "body": "Écrivez ou téléphonez à un membre de la famille que vous n'avez pas contacté depuis longtemps. Entretenir ces liens apporte du bien dans la vie et les ressources.",
+   "source": "Bukhari 5986",
+   "image": "family",
+   "recite": []
+  },
+  {
+   "id": "merci",
+   "title": "Remercier les gens",
+   "body": "Remerciez clairement une personne qui vous a aidé. Celui qui ne remercie pas les gens ne remercie pas Allah.",
+   "source": "Abou Daoud 4811",
+   "image": "gift",
+   "recite": []
+  },
+  {
+   "id": "medisance",
+   "title": "Une journée sans médisance",
+   "body": "Ne dites rien d'un absent qu'il n'aimerait pas entendre, même si c'est vrai. Si la discussion y va, changez de sujet.",
+   "source": "Muslim 2589",
+   "image": "nope",
+   "recite": []
+  },
+  {
+   "id": "service",
+   "title": "Aider à la maison",
+   "body": "Rendez un service chez vous sans qu'on vous le demande. Le Prophète ﷺ aidait sa famille, puis sortait quand venait l'heure de la prière.",
+   "source": "Bukhari 676",
+   "image": "tools",
+   "recite": []
+  },
+  {
+   "id": "nuit",
+   "title": "Invoquer à la fin de la nuit",
+   "body": "Levez-vous quelques minutes avant le Fajr et demandez à Allah ce que vous voulez, dans votre langue. L'heure du dernier tiers de la nuit est dans l'onglet Prière.",
+   "source": "Bukhari 1145",
+   "image": "night",
+   "recite": []
+  }
+ ]
+}

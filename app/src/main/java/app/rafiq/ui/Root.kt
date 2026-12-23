@@ -27,6 +27,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
@@ -34,9 +35,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.rafiq.R
+import app.rafiq.data.DayStep
 import app.rafiq.data.Guide
+import app.rafiq.data.daySteps
 import app.rafiq.domain.Act
 import app.rafiq.domain.PrayerCalculator
+import app.rafiq.domain.Reminders
 import kotlinx.coroutines.delay
 import java.time.Instant
 
@@ -89,17 +93,29 @@ fun RafiqRoot(model: MainViewModel) {
         var showGuide by rememberSaveable { mutableStateOf(false) }
         var showHajj by rememberSaveable { mutableStateOf(false) }
         var showCourse by rememberSaveable { mutableStateOf(false) }
+        // Leçon ouverte directement depuis le chemin du jour.
+        var lesson by rememberSaveable { mutableStateOf<String?>(null) }
+        var showPractice by rememberSaveable { mutableStateOf(false) }
         var showRamadan by rememberSaveable { mutableStateOf(false) }
         // Mémorisation : fermée, ouverte sur la liste, ou sur une sourate à réviser.
         var showMemorize by rememberSaveable { mutableStateOf(false) }
         var memorizeSurah by rememberSaveable { mutableStateOf<Int?>(null) }
         val openMemorize = { id: Int? -> memorizeSurah = id; showMemorize = true }
+        val openStep = { step: DayStep ->
+            when (step.act) {
+                Act.LEARN_SURAH -> openMemorize(step.surah)
+                Act.LEARN_LESSON -> { lesson = step.lesson; showCourse = true }
+                else -> showPractice = true
+            }
+        }
         val memos by model.memos.collectAsStateWithLifecycle()
         val today = now.atZone(settings.place.zone).toLocalDate()
         val fastsToMakeUp by model.fastsToMakeUp.collectAsStateWithLifecycle()
         // Nom d'Allah ouvert depuis la carte du jour.
         var name by rememberSaveable { mutableStateOf<Int?>(null) }
         val lessonsDone by model.lessonsDone.collectAsStateWithLifecycle()
+        // Gardées ici pour ne pas être relues à chaque retour sur l'accueil.
+        val steps = rememberDaySteps(memos, lessonsDone, day, today)
 
         // Sourate ouverte, et verset où commencer.
         var surah by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -116,6 +132,7 @@ fun RafiqRoot(model: MainViewModel) {
         var invocationsOf by rememberSaveable { mutableStateOf<Act?>(null) }
         val openInvocations = { act: Act? -> invocationsOf = act; showInvocations = true }
 
+        val context = LocalContext.current
         val requested by model.requested.collectAsStateWithLifecycle()
         LaunchedEffect(requested) {
             val act = requested ?: return@LaunchedEffect
@@ -127,8 +144,12 @@ fun RafiqRoot(model: MainViewModel) {
             name = null
             surah = null
             tab = Tab.TODAY
+            showPractice = false
             showRamadan = act == Act.FAST_RAMADAN
-            if (showRamadan) showInvocations = false else openInvocations(act)
+            showInvocations = false
+            // Le contenu est relu au moment d'ouvrir : il a pu changer depuis la notification.
+            if (act in Reminders.path) context.daySteps().firstOrNull { it.act == act }?.let(openStep)
+            else if (!showRamadan) openInvocations(act)
             model.requested.value = null
         }
 
@@ -149,11 +170,17 @@ fun RafiqRoot(model: MainViewModel) {
             return@Surface
         }
         if (showCourse) {
-            CourseScreen(lessonsDone, model::finishLesson, onBack = { showCourse = false })
+            key(lesson) { CourseScreen(lesson, lessonsDone, model::finishLesson, onBack = { showCourse = false }) }
+            return@Surface
+        }
+        if (showPractice) {
+            PracticeScreen(day, Act.PRACTICE in acts, { model.setAct(day, Act.PRACTICE, it) }, onBack = { showPractice = false })
             return@Surface
         }
         if (showMemorize) {
-            MemorizeScreen(memorizeSurah, memos, today, { model.saveMemo(it) }, { model.removeMemo(it) }, onBack = { showMemorize = false })
+            key(memorizeSurah) {
+                MemorizeScreen(memorizeSurah, memos, today, { model.saveMemo(it) }, { model.removeMemo(it) }, onBack = { showMemorize = false })
+            }
             return@Surface
         }
         name?.let {
@@ -218,12 +245,15 @@ fun RafiqRoot(model: MainViewModel) {
                             onInvocations = openInvocations,
                             onQuran = { tab = Tab.QURAN },
                             lessonsDone = lessonsDone,
-                            onCourse = { showCourse = true },
+                            onCourse = { lesson = null; showCourse = true },
                             onName = { name = it },
                             fastsToMakeUp = fastsToMakeUp.total,
                             onRamadan = { showRamadan = true },
                             onHajj = { showHajj = true },
-                            review = { ReviewCard(memos, today, openMemorize) },
+                            path = {
+                                val week by model.pathWeek.collectAsStateWithLifecycle()
+                                DayPathPanel(steps, acts, day, week, openStep)
+                            },
                             onKahf = { openSurah(18, 1) },
                         )
                         Tab.PRAYER -> TimesScreen(

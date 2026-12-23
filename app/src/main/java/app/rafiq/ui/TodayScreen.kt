@@ -82,7 +82,7 @@ fun TodayScreen(
     fastsToMakeUp: Int,
     onRamadan: () -> Unit,
     onHajj: () -> Unit,
-    review: @Composable () -> Unit,
+    path: @Composable () -> Unit,
     onKahf: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
@@ -115,11 +115,11 @@ fun TodayScreen(
             NextPrayerCard(now, next, times, settings)
         }
 
+        path()
         RamadanCard(now, settings, fastsToMakeUp, onRamadan)
         // Du début de dhou al-qi'da aux derniers jours de Mina.
         val hijri = Hijri.of(civilDate, settings.hijriOffset)
         if (hijri.month == 11 || hijri.month == 12 && hijri.day <= 13) HajjCard(onHajj)
-        review()
         if (settings.profile == Profile.NEW_MUSLIM) GuideCard(onGuide)
         CourseCard(lessonsDone, onCourse)
         NameCard(civilDate, onName)

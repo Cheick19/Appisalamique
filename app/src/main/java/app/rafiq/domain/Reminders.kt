@@ -26,10 +26,28 @@ enum class ReminderTime(val act: Act, val prayer: Prayer?, val minutes: Int) {
     BED_2300(Act.SLEEP, null, 23 * 60),
     BED_2330(Act.SLEEP, null, 23 * 60 + 30),
     BED_0000(Act.SLEEP, null, 0),
+    PRACTICE_0700(Act.PRACTICE, null, 7 * 60),
+    PRACTICE_0800(Act.PRACTICE, null, 8 * 60),
+    PRACTICE_0900(Act.PRACTICE, null, 9 * 60),
+    PRACTICE_1000(Act.PRACTICE, null, 10 * 60),
+    SURAH_0700(Act.LEARN_SURAH, null, 7 * 60),
+    SURAH_1200(Act.LEARN_SURAH, null, 12 * 60),
+    SURAH_1700(Act.LEARN_SURAH, null, 17 * 60),
+    SURAH_1800(Act.LEARN_SURAH, null, 18 * 60),
+    SURAH_1900(Act.LEARN_SURAH, null, 19 * 60),
+    SURAH_2100(Act.LEARN_SURAH, null, 21 * 60),
+    LESSON_0700(Act.LEARN_LESSON, null, 7 * 60),
+    LESSON_1230(Act.LEARN_LESSON, null, 12 * 60 + 30),
+    LESSON_1900(Act.LEARN_LESSON, null, 19 * 60),
+    LESSON_2000(Act.LEARN_LESSON, null, 20 * 60),
+    LESSON_2100(Act.LEARN_LESSON, null, 21 * 60),
 }
 
 object Reminders {
-    val acts = listOf(Act.MORNING_ADHKAR, Act.EVENING_ADHKAR, Act.SLEEP, Act.FAST_RAMADAN)
+    /** Chemin du jour, dans l'ordre de la journée. */
+    val path = listOf(Act.PRACTICE, Act.LEARN_SURAH, Act.LEARN_LESSON)
+    val worship = listOf(Act.MORNING_ADHKAR, Act.EVENING_ADHKAR, Act.SLEEP, Act.FAST_RAMADAN)
+    val acts = worship + path
 
     /** Un nouveau musulman n'a que les invocations du coucher dans son programme. */
     fun default(act: Act, profile: Profile): ReminderTime? = when (act) {
@@ -37,6 +55,9 @@ object Reminders {
         Act.EVENING_ADHKAR -> ReminderTime.ASR_30.takeIf { profile != Profile.NEW_MUSLIM }
         Act.SLEEP -> ReminderTime.BED_2200
         Act.FAST_RAMADAN -> ReminderTime.SUHUR_45
+        Act.PRACTICE -> ReminderTime.PRACTICE_0800
+        Act.LEARN_SURAH -> ReminderTime.SURAH_1700
+        Act.LEARN_LESSON -> ReminderTime.LESSON_2000
         else -> null
     }
 

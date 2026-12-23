@@ -72,26 +72,13 @@ import app.rafiq.data.Quran
 import app.rafiq.data.Surah
 import app.rafiq.domain.Memo
 import app.rafiq.domain.Recall
+import app.rafiq.domain.memorizable
 import app.rafiq.rafiq
 import java.time.LocalDate
 
 typealias Memos = Map<Int, Memo>
 
-/** La Fatiha, puis de la fin vers le début : les sourates courtes d'abord. */
-val memorizable = listOf(1) + (114 downTo 78)
-
 fun Memos.due(today: LocalDate) = values.filter { it.isDue(today) }.sortedBy { it.review }
-
-/** Carte d'accueil, seulement quand une révision attend. */
-@Composable
-fun ReviewCard(memos: Memos, today: LocalDate, onOpen: (Int) -> Unit) {
-    val due = memos.due(today).ifEmpty { return }
-    val quran = rememberQuran() ?: return
-    EntryCard(
-        painterResource(R.drawable.ic_book), stringResource(R.string.memo_review_card, quran.surah(due.first().surah).name),
-        if (due.size == 1) stringResource(R.string.memo_review_card_d) else stringResource(R.string.memo_due_count, due.size),
-    ) { onOpen(due.first().surah) }
-}
 
 /** [start] : sourate à ouvrir directement, null pour la liste. */
 @Composable

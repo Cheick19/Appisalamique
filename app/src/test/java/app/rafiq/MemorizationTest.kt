@@ -8,7 +8,7 @@ import app.rafiq.data.Quran
 import app.rafiq.data.RafiqDatabase
 import app.rafiq.domain.Memo
 import app.rafiq.domain.Recall
-import app.rafiq.ui.memorizable
+import app.rafiq.domain.memorizable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

@@ -77,11 +77,12 @@ fun CourseCard(done: Set<String>, onClick: () -> Unit) {
     )
 }
 
+/** [start] : leçon à ouvrir directement, null pour le parcours. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CourseScreen(done: Set<String>, onDone: (String) -> Unit, onBack: () -> Unit) {
+fun CourseScreen(start: String?, done: Set<String>, onDone: (String) -> Unit, onBack: () -> Unit) {
     var moduleId by rememberSaveable { mutableStateOf<String?>(null) }
-    var lessonId by rememberSaveable { mutableStateOf<String?>(null) }
+    var lessonId by rememberSaveable { mutableStateOf(start) }
     val back = {
         when {
             lessonId != null -> lessonId = null

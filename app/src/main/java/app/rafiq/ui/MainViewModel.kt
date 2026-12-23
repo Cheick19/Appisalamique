@@ -15,6 +15,7 @@ import app.rafiq.data.ReadingPlan
 import app.rafiq.domain.Act
 import app.rafiq.domain.Memo
 import app.rafiq.domain.Prayer
+import app.rafiq.domain.Reminders
 import app.rafiq.domain.Settings
 import app.rafiq.rafiq
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -74,7 +75,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     val lessonsDone = store.lessonsDone.stateIn(viewModelScope, whileVisible, emptySet())
 
-    fun finishLesson(id: String) = viewModelScope.launch { store.addLesson(id) }
+    fun finishLesson(id: String) = viewModelScope.launch {
+        store.addLesson(id)
+        stepDone(Act.LEARN_LESSON)
+    }
+
+    /** Avancer dans une leçon ou une sourate coche l'étape du jour. */
+    private fun stepDone(act: Act) { day.value?.let { setAct(it, act, true) } }
+
+    /** Étapes du chemin faites, par jour, sur les sept derniers jours. */
+    val pathWeek = day.filterNotNull()
+        .flatMapLatest { journal.actsSince(it.toEpochDay() - 6, Reminders.path) }
+        .map { list -> list.groupingBy { it.epochDay }.eachCount() }
+        .stateIn(viewModelScope, whileVisible, emptyMap())
 
     val namesKnown = store.namesKnown.stateIn(viewModelScope, whileVisible, emptySet())
 
@@ -97,10 +110,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun setFastsToMakeUp(total: Int) = viewModelScope.launch { fasts.setRemaining(total) }
 
     val memos = memoTable.all().map { rows ->
-        rows.associate { it.surah to Memo(it.surah, it.verses, it.level, it.review?.let(LocalDate::ofEpochDay)) }
+        rows.associate { it.surah to it.toMemo() }
     }.stateIn(viewModelScope, whileVisible, emptyMap())
 
-    fun saveMemo(m: Memo) = viewModelScope.launch { memoTable.save(MemoRow(m.surah, m.verses, m.level, m.review?.toEpochDay())) }
+    fun saveMemo(m: Memo) = viewModelScope.launch {
+        memoTable.save(MemoRow(m.surah, m.verses, m.level, m.review?.toEpochDay()))
+        stepDone(Act.LEARN_SURAH)
+    }
 
     fun removeMemo(surah: Int) = viewModelScope.launch { memoTable.remove(surah) }
 

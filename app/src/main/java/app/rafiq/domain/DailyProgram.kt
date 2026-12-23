@@ -38,6 +38,11 @@ enum class Act(val moment: Moment, @StringRes val title: Int, @StringRes val sou
     LAYLAT_QADR(Moment.NIGHT, R.string.act_qadr, R.string.src_qadr),
     WITR(Moment.NIGHT, R.string.act_witr, R.string.src_witr),
     SLEEP(Moment.NIGHT, R.string.act_sleep, R.string.src_sleep),
+
+    // Étapes du chemin du jour, affichées à part du programme.
+    LEARN_SURAH(Moment.DAY, R.string.act_learn_surah, R.string.src_learn_surah),
+    LEARN_LESSON(Moment.EVENING, R.string.act_learn_lesson, R.string.src_learn_lesson),
+    PRACTICE(Moment.MORNING, R.string.act_practice, R.string.src_practice),
 }
 
 object DailyProgram {

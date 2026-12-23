@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import app.rafiq.R
+import app.rafiq.data.daySteps
 import app.rafiq.domain.Act
 import app.rafiq.domain.FastTimes
 import app.rafiq.domain.Prayer
@@ -64,6 +65,8 @@ class ReminderReceiver : BroadcastReceiver() {
             if (act == Act.FAST_RAMADAN) {
                 // Après le Fajr, ce rappel n'a plus de sens.
                 FastTimes.next(time, s)?.takeIf { Instant.now() < it.suhurEnd }?.let { Notifications.remindSuhur(context, it, s) }
+            } else if (act in Reminders.path) {
+                context.daySteps(time).first { it.act == act }.let { Notifications.remindStep(context, it) }
             } else Notifications.remind(context, act)
         }
     }

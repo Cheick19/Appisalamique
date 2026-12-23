@@ -2,6 +2,18 @@ package app.rafiq.domain
 
 import java.time.LocalDate
 
+/** La Fatiha, puis de la fin vers le début : les sourates courtes d'abord. */
+val memorizable = listOf(1) + (114 downTo 78)
+
+/** Que faire aujourd'hui : réviser ce qui attend, sinon finir la sourate commencée, sinon en commencer une. */
+fun nextToMemorize(memos: List<Memo>, today: LocalDate): Memo {
+    val byId = memos.associateBy { it.surah }
+    return memos.filter { it.isDue(today) }.minByOrNull { it.review!! }
+        ?: memorizable.firstNotNullOfOrNull { id -> byId[id]?.takeIf { it.review == null && it.verses > 0 } }
+        ?: memorizable.firstOrNull { byId[it]?.review == null }?.let(::Memo)
+        ?: memos.minBy { it.review!! }
+}
+
 /** Comment s'est passée une récitation de mémoire. */
 enum class Recall { AGAIN, HESITANT, GOOD }
 

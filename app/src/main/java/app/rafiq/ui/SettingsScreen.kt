@@ -180,9 +180,18 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
                 }
             }
 
+            Label(R.string.path_title)
+            Panel {
+                Reminders.path.forEach { act -> Item(act.reminderTitle, reminderLabel(settings.reminder(act))) { reminding = act } }
+            }
+            Text(
+                stringResource(R.string.path_reminders_note), Modifier.padding(horizontal = 4.dp),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
             Label(R.string.section_reminders)
             Panel {
-                Reminders.acts.forEach { act -> Item(act.reminderTitle, reminderLabel(settings.reminder(act))) { reminding = act } }
+                Reminders.worship.forEach { act -> Item(act.reminderTitle, reminderLabel(settings.reminder(act))) { reminding = act } }
             }
             Text(
                 stringResource(R.string.reminders_note), Modifier.padding(horizontal = 4.dp),

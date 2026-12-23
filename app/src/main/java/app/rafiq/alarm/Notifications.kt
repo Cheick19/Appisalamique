@@ -11,6 +11,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import app.rafiq.MainActivity
 import app.rafiq.R
+import app.rafiq.data.DayStep
 import app.rafiq.domain.Act
 import app.rafiq.domain.FastTimes
 import app.rafiq.domain.NotificationMode
@@ -27,7 +28,9 @@ object Notifications {
     private const val SOUND = "prayer_sound"
     private const val ADHAN = "prayer_adhan"
     private const val REMINDER = "invocations"
+    private const val PATH = "chemin"
     private val REMINDER_LIFE = Duration.ofHours(4)
+    private val STEP_LIFE = Duration.ofHours(12)
 
     fun createChannels(c: Context) {
         val manager = c.getSystemService(NotificationManager::class.java)
@@ -38,6 +41,7 @@ object Notifications {
                 // Le son est joué par AdhanService, pas par le canal.
                 NotificationChannel(ADHAN, c.getString(R.string.channel_adhan), NotificationManager.IMPORTANCE_HIGH)
                     .apply { setSound(null, null) },
+                NotificationChannel(PATH, c.getString(R.string.path_title), NotificationManager.IMPORTANCE_DEFAULT),
                 NotificationChannel(REMINDER, c.getString(R.string.channel_reminder), NotificationManager.IMPORTANCE_DEFAULT),
             ),
         )
@@ -79,10 +83,20 @@ object Notifications {
         c.getString(R.string.suhur_body, formatTime(times.suhurEnd, s.place.zone)), Duration.between(Instant.now(), times.suhurEnd),
     )
 
-    private fun remind(c: Context, act: Act, title: String, body: String, life: Duration) = show(
+    /** Étape du chemin : dit précisément quoi apprendre ou faire. */
+    fun remindStep(c: Context, step: DayStep) = remind(
+        c, step.act, c.getString(R.string.step_notif, c.getString(step.act.title), step.title), step.detail, STEP_LIFE,
+        PATH, if (step.act == Act.LEARN_SURAH) R.drawable.ic_book else R.drawable.ic_school,
+    )
+
+    private fun remind(
+        c: Context, act: Act, title: String, body: String, life: Duration,
+        channel: String = REMINDER, icon: Int = R.drawable.ic_beads,
+    ) = show(
         c,
-        NotificationCompat.Builder(c, REMINDER)
-            .setSmallIcon(R.drawable.ic_beads)
+        NotificationCompat.Builder(c, channel)
+            .setSmallIcon(icon)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentTitle(title)
             .setContentText(body)
             .setContentIntent(open(c, act))

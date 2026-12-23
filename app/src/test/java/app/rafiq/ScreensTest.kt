@@ -133,6 +133,7 @@ class ScreensTest {
 
         waitFor("Prochaine prière")
         shot("$theme-4-aujourdhui")
+        path(theme)
         ui.onNodeWithText("Mon programme").performScrollTo()
         val read = hasContentDescription("Lire un peu de Coran")
         ui.onNode(read).performScrollTo().performClick()
@@ -178,6 +179,9 @@ class ScreensTest {
         ui.onNodeWithText("Méthode de calcul").performScrollTo().performClick()
         ui.onNodeWithText("Maroc (19°/17°)").performClick()
         waitFor("Maroc (19°/17°)")
+        ui.onNodeWithText("Mon chemin du jour").performScrollTo()
+        ui.onNodeWithText("Leçon du jour").performScrollTo()
+        shot("$theme-162-reglages")
         reminders(theme)
         duringRamadan(theme)
     }
@@ -205,6 +209,25 @@ class ScreensTest {
         ui.onNode(box).performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(box and isOff()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-59-programme")
+    }
+
+    private fun path(theme: String) {
+        waitFor("Commencer Al-Fatiha")
+        waitFor("0 sur 3")
+        ui.onNodeWithText("Pratique du jour").performScrollTo().performClick()
+        waitFor("Je l'ai fait")
+        shot("$theme-160-pratique")
+        ui.onNodeWithText("Je l'ai fait").performClick()
+        waitFor("1 sur 3")
+        ui.onNodeWithText("Mon chemin du jour").performScrollTo()
+        shot("$theme-161-chemin")
+        ui.runOnUiThread {
+            val notified = Intent().putExtra(MainActivity.OPEN_ACT, Act.LEARN_LESSON.name)
+            InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(ui.activity, notified)
+        }
+        waitFor("Une question que tout le monde se pose")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        waitFor("Prochaine prière")
     }
 
     private fun course(theme: String) {
@@ -453,9 +476,10 @@ class ScreensTest {
         waitFor("À réviser aujourd'hui")
         ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Aujourd'hui").performClick()
-        ui.onNodeWithText("À réviser : Al-Ikhlas").performScrollTo()
+        waitFor("Ensuite : Réviser Al-Ikhlas")
+        ui.onNodeWithText("Mon chemin du jour").performScrollTo()
         shot("$theme-136-carte")
-        ui.onNodeWithText("À réviser : Al-Ikhlas").performClick()
+        ui.onNodeWithText("Ensuite : Réviser Al-Ikhlas").performScrollTo().performClick()
         waitFor("Récitez toute la sourate")
         recital(theme)
         ui.onNodeWithText("Sans erreur").performClick()

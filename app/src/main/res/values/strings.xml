@@ -142,7 +142,7 @@
     <string name="search_city">Chercher une ville</string>
     <string name="no_city">Aucune ville trouvée. Essayez une grande ville proche ou votre position.</string>
     <string name="ask_notifications">Être prévenu à l\'heure</string>
-    <string name="ask_notifications_d">Rafiq peut vous avertir à chaque prière et vous rappeler les invocations. Vous réglez ensuite chaque rappel séparément.</string>
+    <string name="ask_notifications_d">Rafiq peut vous avertir à chaque prière, vous rappeler les invocations, et vous dire chaque jour quoi apprendre. Vous réglez ensuite chaque rappel séparément.</string>
     <string name="allow_notifications">Activer les notifications</string>
     <string name="later">Plus tard</string>
 
@@ -352,7 +352,6 @@
     <string name="memo_choose">Choisir une sourate</string>
     <plurals name="verses"><item quantity="one">%1$d verset</item><item quantity="other">%1$d versets</item></plurals>
     <string name="memo_with_clips">%1$s · écoute verset par verset</string>
-    <string name="memo_review_card">À réviser : %1$s</string>
     <string name="memo_review_card_d">Récitez-la de mémoire</string>
     <string name="memo_due_count">%1$d sourates vous attendent</string>
     <string name="memo_verse">Verset %1$d sur %2$d</string>
@@ -384,6 +383,29 @@
     <string name="verse_mark_hint">Touchez un verset pour marquer où vous en êtes. Pendant l\'écoute, l\'audio s\'y place aussi.</string>
     <string name="timing_searching">Préparation du suivi des versets…</string>
     <string name="timing_near">Suivi des versets approché, calculé par votre téléphone</string>
+    <string name="path_title">Mon chemin du jour</string>
+    <string name="path_intro">As-salâmou ʿalaykoum. Voici trois petites choses pour aujourd\'hui.</string>
+    <string name="path_all_done">Tout est fait pour aujourd\'hui. Qu\'Allah l\'accepte de vous.</string>
+    <string name="path_count">%1$d sur %2$d</string>
+    <string name="path_week">Jours avec au moins une étape, sur les sept derniers : %1$d</string>
+    <string name="path_reminders_note">Chaque notification nomme la sourate, la leçon ou la pratique du jour. Elle ne vient pas si l\'étape est déjà faite.</string>
+    <string name="act_learn_surah">Sourate du jour</string>
+    <string name="src_learn_surah">Bukhari 5027</string>
+    <string name="act_learn_lesson">Leçon du jour</string>
+    <string name="src_learn_lesson">Muslim 2699</string>
+    <string name="act_practice">Pratique du jour</string>
+    <string name="src_practice">Bukhari 6464</string>
+    <string name="step_review">Réviser %1$s</string>
+    <string name="step_verse">Apprendre %2$s, verset %1$d</string>
+    <string name="step_start">Commencer %1$s</string>
+    <string name="step_start_d">Apprenez aujourd\'hui le premier verset</string>
+    <string name="step_done">Fait aujourd\'hui</string>
+    <string name="step_to_do">À faire</string>
+    <string name="step_then">Ensuite : %1$s</string>
+    <string name="step_notif">%1$s : %2$s</string>
+    <string name="practice_do">Je l\'ai fait</string>
+    <string name="practice_undo">Fait aujourd\'hui. Annuler</string>
+    <string name="practice_unreviewed">Version d\'essai : ces pratiques citent leur source, mais n\'ont pas encore été relues par une personne qualifiée.</string>
     <string name="voice_title">À vous de réciter</string>
     <string name="voice_word_hint">Récitez tout le verset, ou touchez un mot pour ne dire que lui.</string>
     <string name="voice_recite">Réciter au micro</string>
