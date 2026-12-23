@@ -144,17 +144,18 @@ interface MemoDao {
 
     @Upsert
     suspend fun save(row: MemoRow)
-
-    @Query("DELETE FROM MemoRow WHERE surah = :surah")
-    suspend fun remove(surah: Int)
 }
 
 @Database(
-    entities = [PrayerLog::class, ActDone::class, Backlog::class, FastLog::class, FastBacklog::class, MemoRow::class],
-    version = 3, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)],
+    entities = [
+        PrayerLog::class, ActDone::class, Backlog::class, FastLog::class, FastBacklog::class, MemoRow::class,
+        Learned::class, WeekGoal::class,
+    ],
+    version = 4, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3), AutoMigration(3, 4)],
 )
 abstract class RafiqDatabase : RoomDatabase() {
     abstract fun journal(): JournalDao
     abstract fun fasts(): FastDao
     abstract fun memos(): MemoDao
+    abstract fun weeks(): WeekDao
 }

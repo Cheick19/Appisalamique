@@ -11,6 +11,8 @@ import app.rafiq.ui.RafiqTheme
 import app.rafiq.ui.RamadanCard
 import app.rafiq.ui.RamadanScreen
 import app.rafiq.ui.Remaining
+import app.rafiq.ui.WeekCard
+import app.rafiq.data.WeekStats
 import java.time.LocalDate
 import android.content.ComponentName
 import android.content.Intent
@@ -170,6 +172,7 @@ class ScreensTest {
         ui.waitUntil(10_000) { ui.onAllNodes(hasText("J'en ai rattrapé une") and isEnabled()).fetchSemanticsNodes().size == 1 }
         shot("$theme-8-suivi")
 
+        week(theme)
         ui.onNodeWithText("Qibla").performClick()
         shot("$theme-9-qibla")
 
@@ -209,6 +212,35 @@ class ScreensTest {
         ui.onNode(box).performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(box and isOff()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-59-programme")
+    }
+
+    /** Le bilan reprend ce que le parcours a noté ; l'objectif choisi arrive sur l'accueil. */
+    private fun week(theme: String) {
+        ui.onNodeWithText("Bilan de la semaine").performScrollTo().performClick()
+        waitFor("La semaine dernière")
+        waitFor("Mon objectif cette semaine")
+        shot("$theme-170-passee")
+        ui.onNodeWithContentDescription("Semaine suivante").performClick()
+        waitFor("4 versets appris")
+        waitFor("1 leçon suivie")
+        ui.onNodeWithText("Al-Ikhlas (4)").assertExists()
+        shot("$theme-171-bilan")
+        ui.onNodeWithText("Apprendre 3 versets").performScrollTo().performClick()
+        waitFor("Objectif atteint")
+        shot("$theme-172-objectif")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Aujourd'hui").performClick()
+        waitFor("Apprendre 3 versets : objectif atteint")
+        ui.onNodeWithText("Apprendre 3 versets : objectif atteint").performScrollTo()
+        shot("$theme-173-accueil")
+        // La notification du vendredi ouvre la semaine qui vient de finir.
+        ui.runOnUiThread {
+            val notified = Intent().putExtra(MainActivity.OPEN_ACT, Act.WEEK_REVIEW.name)
+            InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(ui.activity, notified)
+        }
+        waitFor("La semaine dernière")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Suivi").performClick()
     }
 
     private fun path(theme: String) {
@@ -280,10 +312,12 @@ class ScreensTest {
         val fasts = month.days.take(11).withIndex().associate { (i, d) ->
             d.toEpochDay() to if (i in 4..5) FastStatus.TO_MAKE_UP else FastStatus.FASTED
         }
+        var opened: LocalDate? = null
         ui.activity.runOnUiThread {
             ui.activity.setContent {
                 RafiqTheme {
                     Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+                        WeekCard(LocalDate.of(2026, 12, 25), WeekStats()) { opened = it }
                         RamadanCard(now, settings, 2) {}
                         RamadanScreen(now, settings, fasts, Remaining(2, 2), { _, _ -> }, {}, {}, {}, {}) {}
                     }
@@ -291,6 +325,8 @@ class ScreensTest {
             }
         }
         waitFor("Ramadan, jour 12")
+        ui.onNodeWithText("Bilan de la semaine").performClick()
+        ui.runOnIdle { assertEquals(LocalDate.of(2026, 12, 18), opened) }
         ui.waitForIdle()
         shot("$theme-125-pendant")
         ui.onNodeWithText("Jours jeûnés notés : 9").performScrollTo()

@@ -8,15 +8,21 @@ import app.rafiq.alarm.PrayerScheduler
 import app.rafiq.data.ActDone
 import app.rafiq.data.FastLog
 import app.rafiq.data.FastStatus
+import app.rafiq.data.Learned
 import app.rafiq.data.MemoRow
 import app.rafiq.data.PrayerLog
 import app.rafiq.data.PrayerStatus
+import app.rafiq.data.Progress
 import app.rafiq.data.ReadingPlan
+import app.rafiq.data.WeekGoal
+import app.rafiq.data.WeekStats
 import app.rafiq.domain.Act
+import app.rafiq.domain.Goal
 import app.rafiq.domain.Memo
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.Reminders
 import app.rafiq.domain.Settings
+import app.rafiq.domain.weekOf
 import app.rafiq.rafiq
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,6 +45,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val journal = app.rafiq.journal
     private val fasts = app.rafiq.fasts
     private val memoTable = app.rafiq.memos
+    private val weeks = app.rafiq.weeks
     private val whileVisible = SharingStarted.WhileSubscribed(5_000)
 
     /** null tant que les réglages ne sont pas lus, pour ne pas afficher l'accueil à tort. */
@@ -77,6 +84,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun finishLesson(id: String) = viewModelScope.launch {
         store.addLesson(id)
+        day.value?.let { weeks.setLearned(Learned(it.toEpochDay(), Progress.LESSON, id, 1)) }
         stepDone(Act.LEARN_LESSON)
     }
 
@@ -114,11 +122,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }.stateIn(viewModelScope, whileVisible, emptyMap())
 
     fun saveMemo(m: Memo) = viewModelScope.launch {
-        memoTable.save(MemoRow(m.surah, m.verses, m.level, m.review?.toEpochDay()))
+        weeks.saveMemo(MemoRow(m.surah, m.verses, m.level, m.review?.toEpochDay()), (day.value ?: LocalDate.now()).toEpochDay())
         stepDone(Act.LEARN_SURAH)
     }
 
-    fun removeMemo(surah: Int) = viewModelScope.launch { memoTable.remove(surah) }
+    fun removeMemo(surah: Int) = viewModelScope.launch { weeks.forgetMemo(surah) }
+
+    fun week(start: LocalDate) = weeks.week(start)
+
+    /** Semaine en cours, pour l'objectif affiché à l'accueil. */
+    val currentWeek = day.filterNotNull().flatMapLatest { weeks.week(weekOf(it)) }.stateIn(viewModelScope, whileVisible, WeekStats())
+
+    fun setGoal(week: LocalDate, goal: Goal?) = viewModelScope.launch {
+        if (goal == null) weeks.removeGoal(week.toEpochDay()) else weeks.setGoal(WeekGoal(week.toEpochDay(), goal.kind, goal.target))
+    }
 
     val readingPlan = store.readingPlan.stateIn(viewModelScope, whileVisible, null)
 

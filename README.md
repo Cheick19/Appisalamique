@@ -12,6 +12,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Ramadan et jeûne** : souhour et iftar, réveil du souhour, jours jeûnés et à rattraper, plan de lecture du Coran, calcul de la zakat
 - **Mémoriser le Coran** : verset par verset, texte à cacher, récitation enchaînée, révisions espacées (1, 3, 7, 14 puis 30 jours)
 - **Mon chemin du jour** : sur l'accueil et en notification, une sourate, une leçon et une pratique, selon l'avancée
+- **Bilan de la semaine** : chaque vendredi, ce qui a été prié et appris, et un objectif simple pour la suite
 - **Hajj et Omra** : guide pas à pas avec dessins, compteur de tours, de trajets et de cailloux
 - **Récitation au micro** : dans la mémorisation, verset par verset ou sourate entière à texte caché, les mots reconnus et ceux à reprendre, ou s'enregistrer et se réécouter
 - **Lecture suivie** : le verset récité ou touché est surligné, vitesse de ×0,5 à ×2

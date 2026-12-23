@@ -182,7 +182,7 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
 
             Label(R.string.path_title)
             Panel {
-                Reminders.path.forEach { act -> Item(act.reminderTitle, reminderLabel(settings.reminder(act))) { reminding = act } }
+                (Reminders.path + Act.WEEK_REVIEW).forEach { act -> Item(act.reminderTitle, reminderLabel(settings.reminder(act))) { reminding = act } }
             }
             Text(
                 stringResource(R.string.path_reminders_note), Modifier.padding(horizontal = 4.dp),

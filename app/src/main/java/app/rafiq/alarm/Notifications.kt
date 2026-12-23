@@ -89,6 +89,9 @@ object Notifications {
         PATH, if (step.act == Act.LEARN_SURAH) R.drawable.ic_book else R.drawable.ic_school,
     )
 
+    fun remindWeek(c: Context, summary: String) =
+        remind(c, Act.WEEK_REVIEW, c.getString(R.string.act_week), summary, STEP_LIFE, PATH, R.drawable.ic_school)
+
     private fun remind(
         c: Context, act: Act, title: String, body: String, life: Duration,
         channel: String = REMINDER, icon: Int = R.drawable.ic_beads,

@@ -78,7 +78,7 @@ class MemorizationTest {
         memos.save(MemoRow(112, 2, 0, null))
         memos.save(MemoRow(112, 4, 1, 20000))
         memos.save(MemoRow(1, 1, 0, null))
-        memos.remove(1)
+        db.weeks().forgetMemo(1)
         assertEquals(listOf(MemoRow(112, 4, 1, 20000)), memos.all().first())
         db.close()
     }

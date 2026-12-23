@@ -190,3 +190,7 @@ Sourate entière (`audio/Recital.kt`) : l'écoute reprend après chaque pause et
 ## Chemin du jour
 
 Pratiques du jour dans `assets/pratiques.json` (28, une par jour). Points à vérifier : résumé fidèle de chaque hadith ; « Deux rakaas en entrant à la mosquée » et la Douha selon l'usage malikite ; « Répondre à l'adhan » demande de répéter les paroles, sans détailler « hayya ʿala ». Les hadiths ont été relus en traduction anglaise.
+
+## Bilan de la semaine
+
+Le bilan cite Coran 59:18 (texte et traduction de l'onglet Coran). À vérifier : le choix du verset, et l'objectif « Prier N prières à l'heure », présenté comme un palier avec le rappel que les cinq prières restent obligatoires.

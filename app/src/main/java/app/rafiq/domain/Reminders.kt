@@ -1,5 +1,6 @@
 package app.rafiq.domain
 
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 
@@ -41,13 +42,17 @@ enum class ReminderTime(val act: Act, val prayer: Prayer?, val minutes: Int) {
     LESSON_1900(Act.LEARN_LESSON, null, 19 * 60),
     LESSON_2000(Act.LEARN_LESSON, null, 20 * 60),
     LESSON_2100(Act.LEARN_LESSON, null, 21 * 60),
+    WEEK_0900(Act.WEEK_REVIEW, null, 9 * 60),
+    WEEK_1000(Act.WEEK_REVIEW, null, 10 * 60),
+    WEEK_1600(Act.WEEK_REVIEW, null, 16 * 60),
+    WEEK_2030(Act.WEEK_REVIEW, null, 20 * 60 + 30),
 }
 
 object Reminders {
     /** Chemin du jour, dans l'ordre de la journée. */
     val path = listOf(Act.PRACTICE, Act.LEARN_SURAH, Act.LEARN_LESSON)
     val worship = listOf(Act.MORNING_ADHKAR, Act.EVENING_ADHKAR, Act.SLEEP, Act.FAST_RAMADAN)
-    val acts = worship + path
+    val acts = worship + path + Act.WEEK_REVIEW
 
     /** Un nouveau musulman n'a que les invocations du coucher dans son programme. */
     fun default(act: Act, profile: Profile): ReminderTime? = when (act) {
@@ -58,6 +63,7 @@ object Reminders {
         Act.PRACTICE -> ReminderTime.PRACTICE_0800
         Act.LEARN_SURAH -> ReminderTime.SURAH_1700
         Act.LEARN_LESSON -> ReminderTime.LESSON_2000
+        Act.WEEK_REVIEW -> ReminderTime.WEEK_1000
         else -> null
     }
 
@@ -71,6 +77,8 @@ object Reminders {
             month.days.asSequence() + Ramadan.currentOrNext(month.days.last().plusDays(1), s.hijriOffset).days
         }
             .filter { it >= today }.mapNotNull { at(time, it, s) }.firstOrNull { it > now }
+        if (act == Act.WEEK_REVIEW) return (0L..7L).map(today::plusDays).filter { it.dayOfWeek == DayOfWeek.FRIDAY }
+            .mapNotNull { at(time, it, s) }.firstOrNull { it > now }
         return (-1L..1L).mapNotNull { at(time, today.plusDays(it), s) }.firstOrNull { it > now }
     }
 

@@ -16,6 +16,7 @@ class RafiqApp : Application() {
     val journal by lazy { database.journal() }
     val fasts by lazy { database.fasts() }
     val memos by lazy { database.memos() }
+    val weeks by lazy { database.weeks() }
 
     val playback by lazy { Playback(this) }
     val quranFiles by lazy { QuranFiles(this) }

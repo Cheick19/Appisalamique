@@ -33,6 +33,13 @@ class RemindersTest {
         assertEquals(at(0).plusSeconds(86_400), Reminders.next(Act.SLEEP, at(23), midnight))
     }
 
+    @Test fun `the week review comes on fridays only`() {
+        val friday = LocalDate.of(2026, 12, 25).atTime(10, 0).atZone(zone)
+        assertEquals(friday.toInstant(), Reminders.next(Act.WEEK_REVIEW, at(12), settings))
+        assertEquals(friday.toInstant(), Reminders.next(Act.WEEK_REVIEW, friday.minusSeconds(1).toInstant(), settings))
+        assertEquals(friday.plusWeeks(1).toInstant(), Reminders.next(Act.WEEK_REVIEW, friday.toInstant(), settings))
+    }
+
     @Test fun `profile sets the defaults, the user has the last word`() {
         val beginner = settings.copy(profile = Profile.NEW_MUSLIM)
         assertNull(beginner.reminder(Act.MORNING_ADHKAR))

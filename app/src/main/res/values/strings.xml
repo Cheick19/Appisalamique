@@ -388,7 +388,7 @@
     <string name="path_all_done">Tout est fait pour aujourd\'hui. Qu\'Allah l\'accepte de vous.</string>
     <string name="path_count">%1$d sur %2$d</string>
     <string name="path_week">Jours avec au moins une étape, sur les sept derniers : %1$d</string>
-    <string name="path_reminders_note">Chaque notification nomme la sourate, la leçon ou la pratique du jour. Elle ne vient pas si l\'étape est déjà faite.</string>
+    <string name="path_reminders_note">Chaque notification nomme la sourate, la leçon ou la pratique du jour. Elle ne vient pas si l\'étape est déjà faite. Le bilan de la semaine vient le vendredi.</string>
     <string name="act_learn_surah">Sourate du jour</string>
     <string name="src_learn_surah">Bukhari 5027</string>
     <string name="act_learn_lesson">Leçon du jour</string>
@@ -406,6 +406,40 @@
     <string name="practice_do">Je l\'ai fait</string>
     <string name="practice_undo">Fait aujourd\'hui. Annuler</string>
     <string name="practice_unreviewed">Version d\'essai : ces pratiques citent leur source, mais n\'ont pas encore été relues par une personne qualifiée.</string>
+    <string name="act_week">Bilan de la semaine</string>
+    <string name="src_week">Coran 59:18</string>
+    <string name="week_card">Vos prières, vos versets, vos leçons et votre objectif</string>
+    <string name="week_ready">Relisez votre semaine et choisissez un objectif</string>
+    <string name="week_current">Semaine en cours</string>
+    <string name="week_last">La semaine dernière</string>
+    <string name="week_past">Semaine passée</string>
+    <string name="week_dates">%1$s – %2$s</string>
+    <string name="previous_week">Semaine précédente</string>
+    <string name="next_week">Semaine suivante</string>
+    <string name="week_empty">Rien n\'est noté pour cette semaine. Choisissez ci-dessous un petit objectif pour avancer.</string>
+    <string name="week_empty_now">Rien n\'est encore noté cette semaine. Commencez par une petite chose.</string>
+    <plurals name="week_prayers"><item quantity="one">%1$d prière accomplie</item><item quantity="other">%1$d prières accomplies</item></plurals>
+    <plurals name="week_verses"><item quantity="one">%1$d verset appris</item><item quantity="other">%1$d versets appris</item></plurals>
+    <plurals name="week_reviews"><item quantity="one">%1$d sourate révisée</item><item quantity="other">%1$d sourates révisées</item></plurals>
+    <plurals name="week_lessons"><item quantity="one">%1$d leçon suivie</item><item quantity="other">%1$d leçons suivies</item></plurals>
+    <plurals name="week_practices"><item quantity="one">%1$d pratique du jour</item><item quantity="other">%1$d pratiques du jour</item></plurals>
+    <plurals name="week_invocations"><item quantity="one">%1$d série d\'invocations</item><item quantity="other">%1$d séries d\'invocations</item></plurals>
+    <plurals name="week_quran"><item quantity="one">Coran lu %1$d jour</item><item quantity="other">Coran lu %1$d jours</item></plurals>
+    <string name="week_notif">%1$s. Touchez pour relire votre semaine et choisir un objectif.</string>
+    <string name="week_notif_empty">Une nouvelle semaine commence. Touchez pour choisir un petit objectif.</string>
+    <string name="week_goal_reached">Objectif atteint : %1$s. Qu\'Allah l\'accepte de vous.</string>
+    <string name="week_goal_part">Objectif : %1$s. Vous avez fait %2$d sur %3$d, et chaque pas compte.</string>
+    <string name="goal_title">Mon objectif cette semaine</string>
+    <string name="goal_progress">%1$s : %2$d sur %3$d</string>
+    <string name="goal_reached">%1$s : objectif atteint</string>
+    <string name="goal_done">Objectif atteint</string>
+    <string name="goal_advised">Conseillé pour vous</string>
+    <string name="goal_on_time_note">Un palier pour progresser : les cinq prières de chaque jour restent obligatoires.</string>
+    <string name="goal_remove">Retirer l\'objectif</string>
+    <plurals name="goal_on_time"><item quantity="one">Prier %1$d prière à l\'heure</item><item quantity="other">Prier %1$d prières à l\'heure</item></plurals>
+    <plurals name="goal_verses"><item quantity="one">Apprendre %1$d verset</item><item quantity="other">Apprendre %1$d versets</item></plurals>
+    <plurals name="goal_lessons"><item quantity="one">Suivre %1$d leçon</item><item quantity="other">Suivre %1$d leçons</item></plurals>
+    <plurals name="goal_practice"><item quantity="one">Vivre %1$d pratique du jour</item><item quantity="other">Vivre %1$d pratiques du jour</item></plurals>
     <string name="voice_title">À vous de réciter</string>
     <string name="voice_word_hint">Récitez tout le verset, ou touchez un mot pour ne dire que lui.</string>
     <string name="voice_recite">Réciter au micro</string>

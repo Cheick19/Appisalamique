@@ -41,8 +41,10 @@ import app.rafiq.data.daySteps
 import app.rafiq.domain.Act
 import app.rafiq.domain.PrayerCalculator
 import app.rafiq.domain.Reminders
+import app.rafiq.domain.weekOf
 import kotlinx.coroutines.delay
 import java.time.Instant
+import java.time.LocalDate
 
 private enum class Tab(@StringRes val label: Int) {
     TODAY(R.string.tab_today), PRAYER(R.string.tab_prayer), QURAN(R.string.tab_quran), TRACKING(R.string.tab_tracking), QIBLA(R.string.tab_qibla)
@@ -96,6 +98,9 @@ fun RafiqRoot(model: MainViewModel) {
         // Leçon ouverte directement depuis le chemin du jour.
         var lesson by rememberSaveable { mutableStateOf<String?>(null) }
         var showPractice by rememberSaveable { mutableStateOf(false) }
+        // Bilan de la semaine ouvert : son vendredi, en jours.
+        var week by rememberSaveable { mutableStateOf<Long?>(null) }
+        val openWeek = { start: LocalDate -> week = start.toEpochDay() }
         var showRamadan by rememberSaveable { mutableStateOf(false) }
         // Mémorisation : fermée, ouverte sur la liste, ou sur une sourate à réviser.
         var showMemorize by rememberSaveable { mutableStateOf(false) }
@@ -145,10 +150,12 @@ fun RafiqRoot(model: MainViewModel) {
             surah = null
             tab = Tab.TODAY
             showPractice = false
+            week = null
             showRamadan = act == Act.FAST_RAMADAN
             showInvocations = false
             // Le contenu est relu au moment d'ouvrir : il a pu changer depuis la notification.
             if (act in Reminders.path) context.daySteps().firstOrNull { it.act == act }?.let(openStep)
+            else if (act == Act.WEEK_REVIEW) openWeek(weekOf(PrayerCalculator.worshipDate(Instant.now(), settings)).minusWeeks(1))
             else if (!showRamadan) openInvocations(act)
             model.requested.value = null
         }
@@ -175,6 +182,12 @@ fun RafiqRoot(model: MainViewModel) {
         }
         if (showPractice) {
             PracticeScreen(day, Act.PRACTICE in acts, { model.setAct(day, Act.PRACTICE, it) }, onBack = { showPractice = false })
+            return@Surface
+        }
+        week?.let {
+            // Lu : la notification du vendredi n'a plus à venir.
+            LaunchedEffect(day) { model.setAct(day, Act.WEEK_REVIEW, true) }
+            WeekScreen(day, LocalDate.ofEpochDay(it), model::week, { start, goal -> model.setGoal(start, goal) }, onBack = { week = null })
             return@Surface
         }
         if (showMemorize) {
@@ -251,8 +264,10 @@ fun RafiqRoot(model: MainViewModel) {
                             onRamadan = { showRamadan = true },
                             onHajj = { showHajj = true },
                             path = {
-                                val week by model.pathWeek.collectAsStateWithLifecycle()
-                                DayPathPanel(steps, acts, day, week, openStep)
+                                val done by model.pathWeek.collectAsStateWithLifecycle()
+                                DayPathPanel(steps, acts, day, done, openStep)
+                                val current by model.currentWeek.collectAsStateWithLifecycle()
+                                WeekCard(day, current, openWeek)
                             },
                             onKahf = { openSurah(18, 1) },
                         )
@@ -271,6 +286,7 @@ fun RafiqRoot(model: MainViewModel) {
                             onStatus = model::setStatus,
                             onMadeUp = { model.makeUpOne(it) },
                             onSetRemaining = { p, n -> model.setRemaining(p, n) },
+                            onWeek = { openWeek(weekOf(day).minusWeeks(1)) },
                             onRamadan = { showRamadan = true },
                         )
                         Tab.QIBLA -> QiblaScreen(settings.place)

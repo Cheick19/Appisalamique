@@ -5,12 +5,14 @@ import android.content.Context
 import android.content.Intent
 import app.rafiq.R
 import app.rafiq.data.daySteps
+import app.rafiq.data.weekSummary
 import app.rafiq.domain.Act
 import app.rafiq.domain.FastTimes
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.PrayerCalculator
 import app.rafiq.domain.PrayerSlot
 import app.rafiq.domain.Reminders
+import app.rafiq.domain.weekOf
 import app.rafiq.rafiq
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -67,6 +69,9 @@ class ReminderReceiver : BroadcastReceiver() {
                 FastTimes.next(time, s)?.takeIf { Instant.now() < it.suhurEnd }?.let { Notifications.remindSuhur(context, it, s) }
             } else if (act in Reminders.path) {
                 context.daySteps(time).first { it.act == act }.let { Notifications.remindStep(context, it) }
+            } else if (act == Act.WEEK_REVIEW) {
+                val finished = weekOf(PrayerCalculator.worshipDate(time, s)).minusWeeks(1)
+                Notifications.remindWeek(context, context.weekSummary(context.rafiq.weeks.week(finished).first()))
             } else Notifications.remind(context, act)
         }
     }

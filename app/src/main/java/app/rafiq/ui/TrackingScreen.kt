@@ -12,6 +12,9 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -54,6 +57,7 @@ fun TrackingScreen(
     onStatus: (LocalDate, Prayer, PrayerStatus?) -> Unit,
     onMadeUp: (Prayer) -> Unit,
     onSetRemaining: (Prayer, Int) -> Unit,
+    onWeek: () -> Unit,
     onRamadan: () -> Unit,
 ) {
     var daysAgo by rememberSaveable { mutableIntStateOf(0) }
@@ -74,6 +78,9 @@ fun TrackingScreen(
         }
         PrayerLogPanel(now, times, date, settings, logs) { editing = it }
 
+        EntryCard(
+            rememberVectorPainter(Icons.Default.DateRange), stringResource(R.string.act_week), stringResource(R.string.week_card), onWeek,
+        )
         MonthPanel(day, logs)
 
         SectionTitle(stringResource(R.string.to_make_up), Modifier.padding(start = 4.dp, top = 10.dp))
