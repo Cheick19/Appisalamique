@@ -1,0 +1,37 @@
+package app.rafiq
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import app.rafiq.data.Guide
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class GuideTest {
+    private val guide = Guide.load(ApplicationProvider.getApplicationContext<Context>())
+
+    @Test fun `every teaching cites its source`() {
+        for (lesson in guide.lessons) for (step in lesson.steps) {
+            assertTrue("${lesson.id} / ${step.title}", step.source != null || step.recitations.isNotEmpty())
+        }
+    }
+
+    @Test fun `obligations of wudu are all taught`() {
+        val wudu = guide.lessons.first { it.id == "wudu" }
+        val obligatory = wudu.steps.filter { it.rank?.name == "OBLIGATORY" }.map { it.title }
+        // Les deux autres obligations, frotter et enchaîner, sont dans la note finale.
+        assertEquals(
+            listOf("L'intention", "Laver le visage", "Laver les bras", "Essuyer la tête", "Laver les pieds"), obligatory,
+        )
+        assertTrue("frotter" in wudu.note!! && "enchaîner" in wudu.note!!)
+    }
+
+    @Test fun `arabic texts contain only arabic`() {
+        val texts = guide.lessons.flatMap { it.steps }.flatMap { it.recitations }.distinct()
+        assertEquals(17, texts.size)
+        texts.forEach { r -> assertTrue(r.id, r.arabic.none { it in 'a'..'z' || it in 'A'..'Z' }) }
+    }
+}

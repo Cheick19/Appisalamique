@@ -47,6 +47,7 @@ import app.rafiq.domain.Hijri
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.PrayerCalculator
 import app.rafiq.domain.PrayerSlot
+import app.rafiq.domain.Profile
 import app.rafiq.domain.Settings
 import java.time.Duration
 import java.time.Instant
@@ -65,6 +66,7 @@ fun TodayScreen(
     onStatus: (LocalDate, Prayer, PrayerStatus?) -> Unit,
     onAct: (Act, Boolean) -> Unit,
     onSettings: () -> Unit,
+    onGuide: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
     val civilDate = now.atZone(settings.place.zone).toLocalDate()
@@ -95,6 +97,8 @@ fun TodayScreen(
         } else {
             NextPrayerCard(now, next, times, settings)
         }
+
+        if (settings.profile == Profile.NEW_MUSLIM) GuideCard(onGuide)
 
         SectionTitle(
             if (day == civilDate) stringResource(R.string.my_prayers) else stringResource(R.string.prayers_of, formatDate(day)),

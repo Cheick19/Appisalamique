@@ -80,10 +80,15 @@ fun RafiqRoot(model: MainViewModel) {
         val remaining by model.remaining.collectAsStateWithLifecycle()
         var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
         var showSettings by rememberSaveable { mutableStateOf(false) }
+        var showGuide by rememberSaveable { mutableStateOf(false) }
 
         if (showSettings) {
             BackHandler { showSettings = false }
             SettingsScreen(settings, model::updateSettings, onBack = { showSettings = false })
+            return@Surface
+        }
+        if (showGuide) {
+            GuideScreen(settings.school, onBack = { showGuide = false })
             return@Surface
         }
         BackHandler(tab != Tab.TODAY) { tab = Tab.TODAY }
@@ -109,8 +114,9 @@ fun RafiqRoot(model: MainViewModel) {
                         onStatus = model::setStatus,
                         onAct = { act, done -> model.setAct(day, act, done) },
                         onSettings = { showSettings = true },
+                        onGuide = { showGuide = true },
                     )
-                    Tab.PRAYER -> TimesScreen(now, settings, onSettings = { showSettings = true })
+                    Tab.PRAYER -> TimesScreen(now, settings, onSettings = { showSettings = true }, onGuide = { showGuide = true })
                     Tab.TRACKING -> TrackingScreen(
                         now, day, settings, logs, remaining,
                         onStatus = model::setStatus,

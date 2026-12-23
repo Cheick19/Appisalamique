@@ -13,7 +13,7 @@ L'application répond chaque jour à deux questions : **que dois-je faire mainte
 ## Étapes
 
 1. **Pratique quotidienne** (faite, 0.1) : Aujourd'hui, horaires, adhan, Qibla, suivi
-2. **Prier** : guide pas à pas des ablutions et de la prière, invocations du matin, du soir et du coucher
+2. **Prier** : guide pas à pas des ablutions et de la prière (école malikite : fait en 0.2.0, à relire), invocations du matin, du soir et du coucher
 3. **Coran** : lecture arabe, traduction, phonétique, audio (licences à obtenir)
 4. **Apprendre** : parcours de A à Z avec quiz ; premier module, les fondations
 5. **Approfondir** : mémorisation, mode Ramadan, zakat

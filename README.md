@@ -4,6 +4,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 
 - **Aujourd'hui** : prochaine prière, suivi des cinq prières, programme du jour adapté au profil et au calendrier hégirien
 - **Prière** : horaires pour tous les jours, dernier tiers de la nuit
+- **Apprendre à prier** : ablutions, grand lavage, tayammum, prière pas à pas, textes en arabe, oublis (école malikite)
 - **Suivi** : sept derniers jours, régularité sur 30 jours, prières à rattraper
 - **Qibla** : boussole corrigée de la déclinaison magnétique
 - **Notifications** : réglables prière par prière, avec un fichier d'adhan choisi par l'utilisateur
@@ -23,5 +24,7 @@ JDK 17 ou plus, SDK Android 36.
 
 - [Conception et étapes](docs/CONCEPTION.md)
 - [Contenus religieux à faire relire](docs/RELECTURE.md)
+
+Police arabe : Amiri Quran ([licence OFL](docs/LICENCE-Amiri-Quran.txt)). Texte coranique : QuranEnc.com, via quran-json (CC BY-SA 4.0). Traduction : Muhammad Hamidullah.
 
 Calcul des horaires : [adhan-java](https://github.com/batoulapps/adhan-java) (licence MIT).

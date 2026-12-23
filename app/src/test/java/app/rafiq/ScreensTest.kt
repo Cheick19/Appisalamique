@@ -76,6 +76,7 @@ class ScreensTest {
 
         ui.onNodeWithText("Prière").performClick()
         shot("$theme-6-horaires")
+        guide(theme)
 
         ui.onNodeWithText("Suivi").performClick()
         // Hier : les cinq prières sont passées.
@@ -98,5 +99,23 @@ class ScreensTest {
         ui.onNodeWithText("Méthode de calcul").performScrollTo().performClick()
         ui.onNodeWithText("Maroc (19°/17°)").performClick()
         waitFor("Maroc (19°/17°)")
+    }
+
+    private fun guide(theme: String) {
+        ui.onNodeWithText("Apprendre à prier").performClick()
+        shot("$theme-20-guide")
+        ui.onNodeWithText("La prière pas à pas").performScrollTo().performClick()
+        for (page in 1..15) {
+            waitFor("Étape $page sur 15")
+            ui.waitForIdle()
+            if (page in listOf(2, 3, 5, 7, 8, 12, 14)) shot("$theme-${20 + page}-etape")
+            ui.onNodeWithText("Suivant").performClick()
+        }
+        ui.onNodeWithText("À retenir").assertExists()
+        ui.onNodeWithText("Terminer").performClick()
+        ui.onNodeWithText("Erreurs et oublis").performScrollTo().performClick()
+        shot("$theme-40-oublis")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        waitFor("Horaires")
     }
 }

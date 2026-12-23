@@ -1,6 +1,8 @@
 # Contenus religieux à faire relire
 
-**Aucun de ces contenus n'a encore été validé.** Les références ont été écrites de mémoire et doivent être vérifiées dans les recueils avant toute publication.
+Deux ensembles : le programme quotidien et le guide de prière malikite (plus bas).
+
+**Aucun de ces contenus n'a encore été validé.** Les références Bukhari, Muslim, Tirmidhi et Abou Daoud du tableau ont été comparées à une base de hadiths (numérotation de sunnah.com) : chaque numéro correspond bien au sujet. Restent à vérifier : al-Hakim et al-Bayhaqi pour Al-Kahf, les renvois au Coran, et la pertinence de chaque usage.
 Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règles d'affichage dans `domain/DailyProgram.kt`.
 
 | Contenu | Référence indiquée | Affiché | Relu par / date |
@@ -30,3 +32,40 @@ Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règle
 2. Le texte sur le rattrapage des prières délaissées volontairement est-il juste et suffisant ?
 3. Le libellé « Dispensée » convient-il (règles, suites de couches) ?
 4. Les méthodes de calcul par pays et la règle des nuits courtes conviennent-elles aux mosquées visées ?
+
+5. Al-Akhdari écrit que celui qui a des prières à rattraper ne fait pas de surérogatoires (Duha et Tarawih compris), sauf Shaf', Witr, les deux rakaas du Fajr, les Aïds, l'éclipse et la demande de pluie. L'application propose Duha et Tarawih à tous : faut-il les masquer quand il reste des prières à rattraper ?
+
+## Guide de prière malikite
+
+Tout le contenu est dans `app/src/main/assets/guide_malikite.json`. Une fois relu, passer `"reviewed"` à `true` pour retirer l'avertissement.
+
+Sources lues :
+
+- [La Risala, arabe et anglais, éd. Joseph Kenny](https://dhspriory.org/kenny/RISALA.htm) (chapitres 2, 4, 10, 15)
+- [Mukhtasar d'al-Akhdari, en arabe](https://shamela.ws/book/9548)
+- [La Achmawiyya, traduction anglaise](https://www.muwatta.com/ebooks/english/matn_al-ashmawiyyah_en.pdf)
+- Muwatta 203, Muslim 405 et 772, Tirmidhi 55
+
+Relu par / date :
+
+### Choix à valider
+
+1. **Mains pendant la récitation** : bras le long du corps, en signalant que certains malikites les croisent. La phrase vient des connaissances générales : les passages lus ne tranchent pas.
+2. **Qounout** : avant l'inclinaison (al-Akhdari, Achmawiyya), après étant permis (la Risala cite d'abord « après »). L'édition Kenny imprime « wa iyyâka nasʿâ » ; nous avons retenu « wa ilayka nasʿâ », comme la Achmawiyya.
+3. **Hauteur des mains au takbir** : épaules (Risala) ou oreilles (al-Akhdari).
+4. **Descente en prosternation** : mains avant les genoux (Achmawiyya, étapes illustrées).
+5. **Index pendant le tachahhoud** : mouvement permis ; al-Akhdari le recommande, la Risala rapporte plusieurs avis.
+6. **Entre les orteils** : présenté dans le lavage obligatoire des pieds (al-Akhdari) ; la Risala le dit facultatif.
+7. **Basmala** : omise dans la prière obligatoire. Une note de la Achmawiyya signale un autre avis.
+8. **Prière sur le Prophète ﷺ** : version de Muslim 405, plus courte que celle de la Risala.
+9. **« Rabbi ghfir lî »** : la Achmawiyya le donne en transcription ; l'écriture arabe est de nous.
+10. **Grand lavage** : le cas des saignements prolongés (istihada) n'est pas traité.
+11. **Femmes** : posture resserrée et voix plus basse, selon la Risala 10.09.
+
+### À vérifier aussi
+
+- Les transcriptions phonétiques, et les traductions françaises hors Coran : elles ont été faites pour l'application.
+- La vocalisation du qounout et du tachahhoud.
+- La lecture affichée est celle de Hafs. Faut-il proposer Warsh ?
+- Les silhouettes des positions, volontairement sans visage.
+- Les droits de la traduction de Muhammad Hamidullah avant toute publication.

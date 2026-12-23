@@ -192,6 +192,21 @@
     <string name="notif_test">Test : voici comment Rafiq vous préviendra</string>
     <string name="notif_stop">Arrêter</string>
 
+    <string name="guide_title">Apprendre à prier</string>
+    <string name="guide_card">Ablutions, gestes et paroles, pas à pas</string>
+    <string name="guide_school">Ce guide suit l\'école malikite.</string>
+    <string name="guide_other_school">Ce guide suit l\'école malikite. Vous avez indiqué l\'école %1$s : certains gestes et paroles y diffèrent.</string>
+    <string name="guide_unreviewed">Version d\'essai : ce contenu s\'appuie sur des ouvrages malikites, mais n\'a pas encore été relu par une personne qualifiée. En cas de doute, suivez votre imam.</string>
+    <string name="guide_sources">Sources</string>
+    <string name="guide_step">Étape %1$d sur %2$d</string>
+    <string name="guide_remember">À retenir</string>
+    <string name="guide_previous">Précédent</string>
+    <string name="guide_next">Suivant</string>
+    <string name="guide_done">Terminer</string>
+    <string name="rank_obligatory">Obligatoire</string>
+    <string name="rank_sunna">Sunna</string>
+    <string name="rank_recommended">Recommandé</string>
+
     <string-array name="hijri_months">
         <item>mouharram</item>
         <item>safar</item>

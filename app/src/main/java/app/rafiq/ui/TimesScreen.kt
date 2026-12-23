@@ -39,7 +39,7 @@ import app.rafiq.domain.Settings
 import java.time.Instant
 
 @Composable
-fun TimesScreen(now: Instant, settings: Settings, onSettings: () -> Unit) {
+fun TimesScreen(now: Instant, settings: Settings, onSettings: () -> Unit, onGuide: () -> Unit) {
     var shift by rememberSaveable { mutableLongStateOf(0L) }
     val date = now.atZone(settings.place.zone).toLocalDate().plusDays(shift)
     val times = remember(date, settings) { PrayerCalculator.day(date, settings) }
@@ -56,6 +56,7 @@ fun TimesScreen(now: Instant, settings: Settings, onSettings: () -> Unit) {
             }
             IconButton(onSettings) { Icon(Icons.Default.Settings, stringResource(R.string.settings)) }
         }
+        GuideCard(onGuide)
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton({ shift-- }) {
                 Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.previous_day))
