@@ -55,6 +55,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }.stateIn(viewModelScope, whileVisible, emptyMap())
 
+    val lastRead = store.lastRead.stateIn(viewModelScope, whileVisible, null)
+
+    fun setLastRead(surah: Int, verse: Int) = viewModelScope.launch { store.setLastRead(surah, verse) }
+
     /** Série demandée par une notification, jusqu'à ce que l'écran l'ouvre. */
     val requested = MutableStateFlow<Act?>(null)
 

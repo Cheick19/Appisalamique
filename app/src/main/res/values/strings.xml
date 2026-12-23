@@ -169,7 +169,7 @@
     <string name="mode_sound">Son court</string>
     <string name="mode_adhan">Adhan</string>
     <string name="mode_adhan_d">Joue votre fichier audio, sauf si le téléphone est en silencieux</string>
-    <string name="about">Rafiq fonctionne sans internet : votre suivi et votre position restent sur ce téléphone. Pour une question personnelle, adressez-vous à un imam ou à une personne de science.</string>
+    <string name="about">Rafiq n\'utilise internet que pour télécharger les récitations du Coran que vous choisissez. Votre suivi et votre position restent sur ce téléphone. Pour une question personnelle, adressez-vous à un imam ou à une personne de science.</string>
 
     <string name="method_mwl">Ligue islamique mondiale (18°/17°)</string>
     <string name="method_fr">France, 12°/12°</string>
@@ -197,6 +197,26 @@
     <string name="notif_body">C\'est l\'heure de la prière</string>
     <string name="notif_test">Test : voici comment Rafiq vous préviendra</string>
     <string name="notif_stop">Arrêter</string>
+
+    <string name="tab_quran">Coran</string>
+    <string name="quran_search">Nom ou numéro de sourate</string>
+    <string name="search_clear">Effacer la recherche</string>
+    <string name="quran_none">Aucune sourate trouvée</string>
+    <string name="quran_resume">Reprendre la lecture</string>
+    <string name="quran_place">%1$s, verset %2$d</string>
+    <string name="quran_summary">%1$s · %2$d versets</string>
+    <string name="quran_credits">Lecture de Hafs, d\'après Asim. Texte arabe : Tanzil Project, version 1.1 (licence CC BY 3.0), sans modification. Noms des sourates : traduction de Muhammad Hamidullah. Récitation : Aaqib Azeez, domaine public (CC0), Wikimedia Commons.</string>
+    <string name="quran_tanzil_link">Voir le texte sur tanzil.net</string>
+    <string name="listen">Écouter</string>
+    <string name="pause">Pause</string>
+    <string name="repeat">En boucle</string>
+    <string name="audio_error">La lecture a échoué. Réessayez.</string>
+    <string name="audio_download">Télécharger l\'audio (environ %1$d Mo)</string>
+    <string name="audio_failed">Le téléchargement a échoué. Vérifiez votre connexion ou réessayez plus tard.</string>
+    <string name="audio_loading">Téléchargement…</string>
+    <string name="audio_cancel">Annuler</string>
+    <string name="audio_delete">Effacer la récitation du téléphone</string>
+    <string name="audio_unavailable">Pas encore de récitation libre de droits pour cette sourate.</string>
 
     <string name="guide_title">Apprendre à prier</string>
     <string name="guide_card">Ablutions, gestes et paroles, pas à pas</string>

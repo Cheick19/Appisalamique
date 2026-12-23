@@ -19,10 +19,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -38,13 +40,14 @@ import kotlinx.coroutines.delay
 import java.time.Instant
 
 private enum class Tab(@StringRes val label: Int) {
-    TODAY(R.string.tab_today), PRAYER(R.string.tab_prayer), TRACKING(R.string.tab_tracking), QIBLA(R.string.tab_qibla)
+    TODAY(R.string.tab_today), PRAYER(R.string.tab_prayer), QURAN(R.string.tab_quran), TRACKING(R.string.tab_tracking), QIBLA(R.string.tab_qibla)
 }
 
 @Composable
 private fun TabIcon(tab: Tab) = when (tab) {
     Tab.TODAY -> Icon(Icons.Default.Home, null)
     Tab.PRAYER -> Icon(painterResource(R.drawable.ic_mosque), null)
+    Tab.QURAN -> Icon(painterResource(R.drawable.ic_book), null)
     Tab.TRACKING -> Icon(Icons.Default.CheckCircle, null)
     Tab.QIBLA -> Icon(painterResource(R.drawable.ic_compass), null)
 }
@@ -84,6 +87,11 @@ fun RafiqRoot(model: MainViewModel) {
         var showSettings by rememberSaveable { mutableStateOf(false) }
         var showGuide by rememberSaveable { mutableStateOf(false) }
 
+        // Sourate ouverte, et verset où commencer.
+        var surah by rememberSaveable { mutableStateOf<Int?>(null) }
+        var verse by rememberSaveable { mutableIntStateOf(1) }
+        val openSurah = { id: Int, from: Int -> surah = id; verse = from }
+
         // Écran des invocations : fermé, ouvert sur la liste, ou ouvert sur un acte du programme.
         var showInvocations by rememberSaveable { mutableStateOf(false) }
         var invocationsOf by rememberSaveable { mutableStateOf<Act?>(null) }
@@ -94,10 +102,14 @@ fun RafiqRoot(model: MainViewModel) {
             val act = requested ?: return@LaunchedEffect
             showSettings = false
             showGuide = false
+            surah = null
             tab = Tab.TODAY
             openInvocations(act)
             model.requested.value = null
         }
+
+        // Garde la position de chaque onglet quand un écran s'ouvre par-dessus.
+        val screens = rememberSaveableStateHolder()
 
         if (showSettings) {
             BackHandler { showSettings = false }
@@ -106,6 +118,10 @@ fun RafiqRoot(model: MainViewModel) {
         }
         if (showGuide) {
             GuideScreen(settings.school, onBack = { showGuide = false })
+            return@Surface
+        }
+        surah?.let {
+            SurahScreen(it, verse, onRead = model::setLastRead, onBack = { surah = null })
             return@Surface
         }
         if (showInvocations) {
@@ -135,28 +151,36 @@ fun RafiqRoot(model: MainViewModel) {
             },
         ) { padding ->
             Box(Modifier.padding(padding)) {
-                when (tab) {
-                    Tab.TODAY -> TodayScreen(
-                        now, day, settings, logs, acts,
-                        onStatus = model::setStatus,
-                        onAct = { act, done -> model.setAct(day, act, done) },
-                        onSettings = { showSettings = true },
-                        onGuide = { showGuide = true },
-                        onInvocations = openInvocations,
-                    )
-                    Tab.PRAYER -> TimesScreen(
-                        now, settings,
-                        onSettings = { showSettings = true },
-                        onGuide = { showGuide = true },
-                        onInvocations = { openInvocations(null) },
-                    )
-                    Tab.TRACKING -> TrackingScreen(
-                        now, day, settings, logs, remaining,
-                        onStatus = model::setStatus,
-                        onMadeUp = { model.makeUpOne(it) },
-                        onSetRemaining = { p, n -> model.setRemaining(p, n) },
-                    )
-                    Tab.QIBLA -> QiblaScreen(settings.place)
+                screens.SaveableStateProvider(tab) {
+                    when (tab) {
+                        Tab.TODAY -> TodayScreen(
+                            now, day, settings, logs, acts,
+                            onStatus = model::setStatus,
+                            onAct = { act, done -> model.setAct(day, act, done) },
+                            onSettings = { showSettings = true },
+                            onGuide = { showGuide = true },
+                            onInvocations = openInvocations,
+                            onQuran = { tab = Tab.QURAN },
+                            onKahf = { openSurah(18, 1) },
+                        )
+                        Tab.PRAYER -> TimesScreen(
+                            now, settings,
+                            onSettings = { showSettings = true },
+                            onGuide = { showGuide = true },
+                            onInvocations = { openInvocations(null) },
+                        )
+                        Tab.QURAN -> {
+                            val lastRead by model.lastRead.collectAsStateWithLifecycle()
+                            QuranScreen(lastRead, openSurah)
+                        }
+                        Tab.TRACKING -> TrackingScreen(
+                            now, day, settings, logs, remaining,
+                            onStatus = model::setStatus,
+                            onMadeUp = { model.makeUpOne(it) },
+                            onSetRemaining = { p, n -> model.setRemaining(p, n) },
+                        )
+                        Tab.QIBLA -> QiblaScreen(settings.place)
+                    }
                 }
             }
         }

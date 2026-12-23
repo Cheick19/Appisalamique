@@ -6,11 +6,12 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Prière** : horaires pour tous les jours, dernier tiers de la nuit
 - **Apprendre à prier** : ablutions, grand lavage, tayammum, prière pas à pas, textes en arabe, oublis (école malikite), avec un dessin à chaque étape
 - **Invocations** : matin, soir et coucher, avec compteur, version courte ou complète
+- **Coran** : les 114 sourates en arabe, reprise de la lecture, écoute avec lecture en boucle (112 sourates ; les courtes sont incluses, les autres se téléchargent)
 - **Suivi** : sept derniers jours, régularité sur 30 jours, prières à rattraper
 - **Qibla** : boussole corrigée de la déclinaison magnétique
 - **Notifications** : réglables prière par prière, avec un fichier d'adhan choisi par l'utilisateur ; rappels pour les invocations
 
-L'application n'a pas la permission internet : rien ne quitte le téléphone.
+Internet ne sert qu'à télécharger, depuis Wikimedia Commons, les récitations demandées par l'utilisateur. Le suivi et la position restent sur le téléphone.
 
 ## Construire
 
@@ -26,6 +27,12 @@ JDK 17 ou plus, SDK Android 36.
 - [Conception et étapes](docs/CONCEPTION.md)
 - [Contenus religieux à faire relire](docs/RELECTURE.md)
 
-Police arabe : Amiri Quran ([licence OFL](docs/LICENCE-Amiri-Quran.txt)). Texte coranique : QuranEnc.com, via quran-json (CC BY-SA 4.0). Traduction : Muhammad Hamidullah.
+Police arabe : Amiri Quran ([licence OFL](docs/LICENCE-Amiri-Quran.txt)). Traduction : Muhammad Hamidullah.
+
+Coran :
+
+- Onglet Coran : [Tanzil Project](https://tanzil.net), texte Uthmani 1.1 (CC BY 3.0, modification interdite), dans `app/src/main/assets/coran/texte.txt`
+- Extraits du guide et des invocations : QuranEnc.com, via quran-json (CC BY-SA 4.0)
+- Récitation : [Aaqib Azeez](https://commons.wikimedia.org/wiki/Category:Recitations_of_the_Qur'an_by_Aaqib_Azeez), Wikimedia Commons (CC0), Hafs. Les fichiers inclus sont convertis en Opus mono 48 kbit/s.
 
 Calcul des horaires : [adhan-java](https://github.com/batoulapps/adhan-java) (licence MIT).

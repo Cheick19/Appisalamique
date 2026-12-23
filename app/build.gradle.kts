@@ -13,8 +13,8 @@ android {
         applicationId = "app.rafiq"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.5.0"
+        versionCode = 6
+        versionName = "0.6.0"
     }
     buildTypes {
         release {
@@ -48,6 +48,8 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.datastore)
     implementation(libs.adhan)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit)

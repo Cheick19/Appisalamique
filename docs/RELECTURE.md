@@ -67,6 +67,9 @@ Relu par / date :
 - Les transcriptions phonétiques, et les traductions françaises hors Coran : elles ont été faites pour l'application.
 - La vocalisation du qounout et du tachahhoud.
 - La lecture affichée est celle de Hafs. Faut-il proposer Warsh ?
+- La récitation d'Aaqib Azeez (Hafs) : personne ne l'a encore écoutée en entier pour l'application. Tajwid, erreurs éventuelles, et correspondance entre chaque fichier et sa sourate.
+- La Fatiha enregistrée : si elle commence par la basmala, l'élève malikite doit savoir qu'il ne la dit pas dans la prière obligatoire (la note sous le texte l'indique).
+- Le texte de l'onglet Coran vient de Tanzil. Ses 6 236 versets ont été comparés à ceux de QuranEnc : mêmes lettres partout, hors voyelles, alifs et hamzas, que les deux éditions codent différemment.
 - Les dessins de chaque étape (`app/src/main/assets/dessins.json`), volontairement sans visage : montrent-ils les bons gestes, surtout l'essuyage de la tête, le lavage du pied jusqu'à la cheville, le tayammum, l'index et le salut vers la droite ?
 - Les droits de la traduction de Muhammad Hamidullah avant toute publication.
 

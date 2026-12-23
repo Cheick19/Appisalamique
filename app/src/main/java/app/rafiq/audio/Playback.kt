@@ -1,0 +1,115 @@
+package app.rafiq.audio
+
+import android.content.ComponentName
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+
+/** Lecteur unique de l'application. Le morceau courant est désigné par l'adresse de son fichier. */
+class Playback(private val context: Context) {
+    var current by mutableStateOf<String?>(null)
+        private set
+    var playing by mutableStateOf(false)
+        private set
+    var repeat by mutableStateOf(false)
+        private set
+    var failed by mutableStateOf(false)
+        private set
+
+    private var controller: MediaController? = null
+    private var connecting = false
+
+    val position get() = controller?.currentPosition ?: 0L
+    val duration get() = controller?.duration?.takeIf { it != C.TIME_UNSET } ?: 0L
+
+    fun toggle(uri: String, title: String) {
+        val c = controller
+        when {
+            current != uri || c == null -> start(uri, title)
+            playing -> c.pause()
+            else -> {
+                if (c.playbackState == Player.STATE_IDLE) c.prepare()
+                if (c.playbackState == Player.STATE_ENDED) c.seekTo(0)
+                c.play()
+            }
+        }
+    }
+
+    fun toggleRepeat() {
+        repeat = !repeat
+        controller?.let(::applyRepeat)
+    }
+
+    fun seekTo(ms: Long) { controller?.seekTo(ms) }
+
+    fun pause() { controller?.pause() }
+
+    /** Arrête [uri] s'il est en cours, sans toucher à un autre morceau. */
+    fun stop(uri: String) {
+        if (current != uri) return
+        current = null
+        controller?.run { stop(); clearMediaItems() }
+    }
+
+    private var pending: MediaItem? = null
+
+    private fun start(uri: String, title: String) {
+        current = uri
+        failed = false
+        pending = MediaItem.Builder().setMediaId(uri)
+            .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist(RECITER).build()).build()
+        if (controller != null) playPending() else connect()
+    }
+
+    private fun playPending() {
+        val item = pending ?: return
+        val c = controller ?: return
+        pending = null
+        // L'écran a pu être quitté pendant la connexion.
+        if (current != item.mediaId) return
+        applyRepeat(c)
+        c.setMediaItem(item)
+        c.prepare()
+        c.play()
+    }
+
+    private fun applyRepeat(c: MediaController) {
+        c.repeatMode = if (repeat) Player.REPEAT_MODE_ONE else Player.REPEAT_MODE_OFF
+    }
+
+    private fun connect() {
+        if (connecting) return
+        connecting = true
+        val future = MediaController.Builder(context, SessionToken(context, ComponentName(context, PlaybackService::class.java)))
+            .setListener(object : MediaController.Listener {
+                override fun onDisconnected(controller: MediaController) {
+                    this@Playback.controller = null
+                    playing = false
+                    current = null
+                }
+            })
+            .buildAsync()
+        future.addListener({
+            connecting = false
+            controller = runCatching { future.get() }.getOrNull()
+            controller?.addListener(events) ?: run { failed = true }
+            playPending()
+        }, ContextCompat.getMainExecutor(context))
+    }
+
+    private val events = object : Player.Listener {
+        override fun onIsPlayingChanged(isPlaying: Boolean) { playing = isPlaying }
+        override fun onPlayerError(error: PlaybackException) { failed = true }
+    }
+
+    companion object { const val RECITER = "Aaqib Azeez" }
+}

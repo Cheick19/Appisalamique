@@ -75,6 +75,8 @@ fun TodayScreen(
     onSettings: () -> Unit,
     onGuide: () -> Unit,
     onInvocations: (Act) -> Unit,
+    onQuran: () -> Unit,
+    onKahf: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
     val civilDate = now.atZone(settings.place.zone).toLocalDate()
@@ -122,7 +124,13 @@ fun TodayScreen(
                     style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.tertiary,
                 )
                 acts.forEach { act ->
-                    ActRow(act, act in actsDone, if (act.hasInvocations) ({ onInvocations(act) }) else null) { onAct(act, it) }
+                    val open = when {
+                        act.hasInvocations -> ({ onInvocations(act) })
+                        act == Act.QURAN -> onQuran
+                        act == Act.FRIDAY_KAHF -> onKahf
+                        else -> null
+                    }
+                    ActRow(act, act in actsDone, open) { onAct(act, it) }
                 }
             }
         }

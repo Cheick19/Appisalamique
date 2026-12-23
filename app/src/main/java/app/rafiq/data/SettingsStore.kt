@@ -31,6 +31,13 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { write(it, change(read(it))) }
     }
 
+    /** Dernière lecture du Coran : sourate et verset. */
+    val lastRead: Flow<Pair<Int, Int>?> = context.dataStore.data.map { p -> p[READ_SURAH]?.let { it to (p[READ_VERSE] ?: 1) } }
+
+    suspend fun setLastRead(surah: Int, verse: Int) {
+        context.dataStore.edit { it[READ_SURAH] = surah; it[READ_VERSE] = verse }
+    }
+
     private fun read(p: Preferences): Settings {
         val d = Settings()
         return Settings(
@@ -93,6 +100,8 @@ class SettingsStore(private val context: Context) {
         val LON = doublePreferencesKey("lon")
         val ZONE = stringPreferencesKey("zone")
         val HIJRI = intPreferencesKey("hijri_offset")
+        val READ_SURAH = intPreferencesKey("read_surah")
+        val READ_VERSE = intPreferencesKey("read_verse")
         val ADHAN = stringPreferencesKey("adhan_uri")
         fun adjustKey(p: Prayer) = intPreferencesKey("adjust_${p.name}")
         fun remindKey(a: Act) = stringPreferencesKey("remind_${a.name}")

@@ -15,6 +15,7 @@ import android.util.Log
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import app.rafiq.domain.NotificationMode
+import app.rafiq.rafiq
 
 /** Joue le fichier d'adhan choisi par l'utilisateur, avec un bouton pour l'arrêter. */
 class AdhanService : Service() {
@@ -44,6 +45,7 @@ class AdhanService : Service() {
 
     private fun play(uri: Uri, title: String, body: String) {
         releasePlayer()
+        rafiq.playback.pause()
         val p = MediaPlayer()
         player = p
         try {

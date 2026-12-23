@@ -1,10 +1,12 @@
 package app.rafiq
 
+import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isOff
@@ -18,18 +20,25 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.media3.session.MediaSessionService
+import app.rafiq.audio.PlaybackService
 import app.rafiq.domain.Act
 import app.rafiq.domain.ReminderTime
 import app.rafiq.domain.Settings
 import java.io.File
 import kotlinx.coroutines.runBlocking
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.android.controller.ServiceController
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -60,7 +69,20 @@ class ScreensTest {
 
     private fun waitFor(text: String) = ui.waitUntil(10_000) { ui.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
+    private var player: ServiceController<PlaybackService>? = null
+
+    @After fun stopPlayer() { player?.destroy() }
+
+    /** Robolectric ne lance pas les services : on relie le vrai lecteur à la main. */
+    private fun startPlayer() {
+        val service = Robolectric.buildService(PlaybackService::class.java).create().also { player = it }.get()
+        val name = ComponentName(service, PlaybackService::class.java)
+        val bind = Intent(MediaSessionService.SERVICE_INTERFACE).setComponent(name)
+        shadowOf(service.application).setComponentNameAndServiceForBindService(name, service.onBind(bind))
+    }
+
     private fun walk(theme: String) {
+        startPlayer()
         // DataStore reste en mémoire d'un test à l'autre.
         runBlocking { ui.activity.rafiq.settings.update { Settings() } }
         waitFor("Continuer")
@@ -77,10 +99,12 @@ class ScreensTest {
         waitFor("Prochaine prière")
         shot("$theme-4-aujourdhui")
         ui.onNodeWithText("Mon programme").performScrollTo()
-        ui.onNodeWithText("Lire un peu de Coran").performScrollTo().performClick()
-        ui.waitUntil(10_000) { ui.onAllNodes(hasText("Lire un peu de Coran") and isOn()).fetchSemanticsNodes().isNotEmpty() }
+        val read = hasContentDescription("Lire un peu de Coran")
+        ui.onNode(read).performScrollTo().performClick()
+        ui.waitUntil(10_000) { ui.onAllNodes(read and isOn()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-5-programme")
         invocations(theme)
+        quran(theme)
 
         ui.onNodeWithText("Prière").performClick()
         shot("$theme-6-horaires")
@@ -109,7 +133,7 @@ class ScreensTest {
         shot("$theme-9-qibla")
 
         ui.onNodeWithText("Aujourd'hui").performClick()
-        ui.onNodeWithContentDescription("Réglages").performClick()
+        ui.onNodeWithContentDescription("Réglages").performScrollTo().performClick()
         shot("$theme-10-reglages")
         ui.onNodeWithText("Méthode de calcul").performScrollTo().performClick()
         ui.onNodeWithText("Maroc (19°/17°)").performClick()
@@ -140,6 +164,40 @@ class ScreensTest {
         ui.onNode(box).performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(box and isOff()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-59-programme")
+    }
+
+    private fun quran(theme: String) {
+        ui.onNodeWithText("Lire un peu de Coran").performScrollTo().performClick()
+        waitFor("Al-Fatiha")
+        shot("$theme-90-coran")
+        ui.onNodeWithText("Al-Fatiha").performClick()
+        ui.waitUntil(10_000) { ui.onAllNodes(hasContentDescription("Écouter")).fetchSemanticsNodes().isNotEmpty() }
+        shot("$theme-91-fatiha")
+        ui.onNodeWithContentDescription("Écouter").performClick()
+        ui.waitUntil(10_000) { ui.activity.rafiq.playback.duration > 0 }
+        shot("$theme-95-lecture")
+        ui.onNodeWithContentDescription("Retour").performClick()
+
+        val search = "Nom ou numéro de sourate"
+        ui.onNodeWithText(search).performTextInput("baqara")
+        ui.onNodeWithText("Al-Baqarah").performClick()
+        waitFor("Télécharger l'audio (environ 106 Mo)")
+        ui.onNode(hasScrollToIndexAction()).performScrollToIndex(254)
+        shot("$theme-92-baqara")
+        ui.onNodeWithText("Télécharger l'audio (environ 106 Mo)").performClick()
+        waitFor("Téléchargement…")
+        shot("$theme-93-telechargement")
+        ui.onNodeWithText("Annuler").performClick()
+        waitFor("Télécharger l'audio (environ 106 Mo)")
+        ui.onNodeWithContentDescription("Retour").performClick()
+
+        ui.onNodeWithContentDescription("Effacer la recherche").performClick()
+        waitFor("Al-Baqarah, verset 255")
+        shot("$theme-94-reprise")
+        ui.onNodeWithText(search).performTextInput("28")
+        ui.onNodeWithText("Al-Qasas").performClick()
+        waitFor("Pas encore de récitation libre de droits pour cette sourate.")
+        ui.onNodeWithContentDescription("Retour").performClick()
     }
 
     private fun reminders(theme: String) {
@@ -198,6 +256,11 @@ class ScreensTest {
         ui.onNodeWithText("Suivant").performClick()
         waitFor("Étape 3 sur 5")
         shot("$theme-85-tayammum")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Textes à apprendre").performScrollTo().performClick()
+        ui.onAllNodesWithText("Écouter").onFirst().performScrollTo()
+        shot("$theme-86-ecouter")
+        ui.onAllNodesWithText("Écouter").onFirst().performClick()
         ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Erreurs et oublis").performScrollTo().performClick()
         shot("$theme-40-oublis")

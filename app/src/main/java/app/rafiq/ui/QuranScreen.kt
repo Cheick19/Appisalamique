@@ -1,0 +1,311 @@
+package app.rafiq.ui
+
+import android.text.format.DateUtils
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.rafiq.R
+import app.rafiq.audio.AudioState
+import app.rafiq.data.Quran
+import app.rafiq.data.Surah
+import app.rafiq.rafiq
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import java.text.Normalizer
+import java.util.Locale
+
+@Composable
+private fun rememberQuran(): Quran? {
+    val context = LocalContext.current
+    return produceState(Quran.loaded) { value = Quran.load(context) }.value
+}
+
+/** Lettres seules, sans accents : « baqara » retrouve « Al-Baqarah ». */
+private fun String.simple() =
+    Normalizer.normalize(lowercase(Locale.ROOT), Normalizer.Form.NFD).filter { it.isLetterOrDigit() }
+
+private fun List<Surah>.matching(query: String): List<Surah> {
+    val q = query.simple()
+    if (q.isEmpty()) return this
+    val number = q.toIntOrNull()
+    return if (number != null) filter { it.id == number }
+    else filter { s -> listOf(s.name, s.meaning, s.arabic).any { q in it.simple() } }
+}
+
+@Composable
+fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit) {
+    val quran = rememberQuran() ?: return
+    var query by rememberSaveable { mutableStateOf("") }
+    val found = remember(query) { quran.surahs.matching(query) }
+
+    val list = rememberLazyListState()
+    fun search(text: String) { query = text; list.requestScrollToItem(0) }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        SectionTitle(stringResource(R.string.tab_quran), Modifier.padding(start = 4.dp, top = 16.dp, bottom = 8.dp))
+        OutlinedTextField(
+            query, ::search, Modifier.fillMaxWidth().padding(bottom = 12.dp), singleLine = true,
+            label = { Text(stringResource(R.string.quran_search)) }, leadingIcon = { Icon(Icons.Default.Search, null) },
+            trailingIcon = if (query.isEmpty()) null else ({
+                IconButton({ search("") }) { Icon(Icons.Default.Clear, stringResource(R.string.search_clear)) }
+            }),
+        )
+        LazyColumn(state = list) {
+            if (query.isBlank() && lastRead != null) item {
+                val (id, verse) = lastRead
+                EntryCard(
+                    painterResource(R.drawable.ic_book), stringResource(R.string.quran_resume),
+                    stringResource(R.string.quran_place, quran.surah(id).name, verse),
+                ) { onOpen(id, verse) }
+            }
+            if (found.isEmpty()) item { Text(stringResource(R.string.quran_none), Modifier.padding(4.dp)) }
+            items(found, key = { it.id }) { SurahRow(it) { onOpen(it.id, 1) } }
+            item { Credits() }
+        }
+    }
+}
+
+@Composable
+private fun SurahRow(surah: Surah, onClick: () -> Unit) = Row(
+    Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 68.dp).padding(horizontal = 4.dp, vertical = 6.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    Text(
+        surah.id.toString(), Modifier.widthIn(min = 32.dp), textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.tertiary,
+    )
+    Column(Modifier.weight(1f)) {
+        Text(surah.name, style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.quran_summary, surah.meaning, surah.verseCount),
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    Text(surah.arabic, style = arabic.copy(fontSize = 22.sp, lineHeight = 40.sp), color = MaterialTheme.colorScheme.primary)
+}
+
+@Composable
+private fun Credits() = Column(Modifier.padding(horizontal = 4.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Small(stringResource(R.string.quran_credits))
+    val label = stringResource(R.string.quran_tanzil_link)
+    Text(
+        buildAnnotatedString { withLink(LinkAnnotation.Url("https://tanzil.net")) { append(label) } },
+        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+private const val ARABIC_ZERO = '٠'
+
+private fun verseMark(n: Int) = "\u00A0\uFD3F" + n.toString().map { ARABIC_ZERO + (it - '0') }.joinToString("") + "\uFD3E"
+
+/** Tanzil sépare les signes de pause par une espace : on empêche seulement la ligne de se couper à cet endroit. */
+private val pauseSpace = Regex(" (?=[\u06D6-\u06DC\u06E9])")
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SurahScreen(id: Int, startVerse: Int, onRead: (Int, Int) -> Unit, onBack: () -> Unit) {
+    BackHandler(onBack = onBack)
+    val quran = rememberQuran() ?: return
+    val surah = quran.surah(id)
+    val verses = remember(id) { quran.verses(id) }
+    val list = rememberLazyListState(startVerse - 1)
+    DisposableEffect(id) { onDispose { onRead(id, list.firstVisibleItemIndex + 1) } }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(surah.name)
+                        Text(
+                            stringResource(R.string.quran_summary, surah.meaning, surah.verseCount),
+                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
+                },
+            )
+        },
+        bottomBar = { AudioBar(surah) },
+    ) { padding ->
+        LazyColumn(Modifier.padding(padding).fillMaxSize(), list) {
+            itemsIndexed(verses.list) { i, verse ->
+                Column(Modifier.padding(horizontal = 20.dp)) {
+                    if (i == 0) verses.basmala?.let {
+                        Text(it, Modifier.fillMaxWidth().padding(vertical = 8.dp), style = arabic.copy(textAlign = TextAlign.Center))
+                    }
+                    Text(verse.replace(pauseSpace, "\u00A0") + verseMark(i + 1), Modifier.fillMaxWidth().padding(vertical = 6.dp), style = arabic)
+                    if (i < verses.list.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AudioBar(surah: Surah) {
+    val context = LocalContext.current
+    val files = context.rafiq.quranFiles
+    val playback = context.rafiq.playback
+    // Changé après chaque action, pour relire l'état sans attendre.
+    var turn by remember { mutableIntStateOf(0) }
+    val state = produceState<AudioState?>(null, surah, turn) {
+        do {
+            value = withContext(Dispatchers.IO) { files.state(surah) }
+            delay(700)
+        } while (value is AudioState.Loading)
+    }.value
+    var refused by remember { mutableStateOf(false) }
+
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
+            when (state) {
+                null -> Unit
+                is AudioState.Ready -> Player(state.uri, surah.name) {
+                    if (!state.bundled) IconButton({ playback.stop(state.uri); files.remove(surah); turn++ }) {
+                        Icon(Icons.Default.Delete, stringResource(R.string.audio_delete))
+                    }
+                }
+                is AudioState.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.audio_loading))
+                        if (state.progress == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+                        else LinearProgressIndicator({ state.progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
+                    }
+                    TextButton({ files.remove(surah); turn++ }) { Text(stringResource(R.string.audio_cancel)) }
+                }
+                is AudioState.Missing -> {
+                    if (state.failed || refused) {
+                        Text(stringResource(R.string.audio_failed), Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.error)
+                    }
+                    Button({ refused = !files.download(surah, surah.name); turn++ }, Modifier.fillMaxWidth()) {
+                        Icon(painterResource(R.drawable.ic_download), null, Modifier.padding(end = 8.dp))
+                        Text(stringResource(R.string.audio_download, surah.megabytes))
+                    }
+                }
+                AudioState.Unavailable -> Text(stringResource(R.string.audio_unavailable), Modifier.padding(vertical = 8.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Player(uri: String, title: String, extra: @Composable () -> Unit) {
+    val playback = LocalContext.current.rafiq.playback
+    val active = playback.current == uri
+    val playing = active && playback.playing
+    var position by remember(uri) { mutableFloatStateOf(0f) }
+    var dragging by remember { mutableStateOf(false) }
+    val duration = if (active) playback.duration else 0L
+    LaunchedEffect(active, playing, dragging) {
+        while (active && !dragging) {
+            position = playback.position.toFloat()
+            delay(500)
+        }
+    }
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        FilledIconButton({ playback.toggle(uri, title) }) { PlayIcon(playing) }
+        Slider(
+            position.coerceIn(0f, maxOf(duration, 1L).toFloat()), { dragging = true; position = it },
+            Modifier.weight(1f).padding(horizontal = 12.dp), enabled = duration > 0,
+            onValueChangeFinished = { playback.seekTo(position.toLong()); dragging = false },
+            valueRange = 0f..maxOf(duration, 1L).toFloat(),
+        )
+        if (duration > 0) Small(DateUtils.formatElapsedTime(position.toLong() / 1000) + " / " + DateUtils.formatElapsedTime(duration / 1000))
+        RepeatButton()
+        extra()
+    }
+    if (active && playback.failed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
+}
+
+@Composable
+private fun PlayIcon(playing: Boolean) =
+    if (playing) Icon(painterResource(R.drawable.ic_pause), stringResource(R.string.pause))
+    else Icon(Icons.Default.PlayArrow, stringResource(R.string.listen))
+
+@Composable
+private fun RepeatButton() {
+    val playback = LocalContext.current.rafiq.playback
+    IconToggleButton(playback.repeat, { playback.toggleRepeat() }) {
+        Icon(painterResource(R.drawable.ic_repeat), stringResource(R.string.repeat))
+    }
+}
+
+/** « Écouter » sous un texte du guide ou des invocations. Le son s'arrête quand on quitte la page. */
+@Composable
+fun ListenButtons(uri: String, title: String) {
+    val playback = LocalContext.current.rafiq.playback
+    val active = playback.current == uri
+    val playing = active && playback.playing
+    DisposableEffect(uri) { onDispose { playback.stop(uri) } }
+
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button({ playback.toggle(uri, title) }) {
+            // Le mot est écrit à côté : l'icône n'a pas à le redire.
+            if (playing) Icon(painterResource(R.drawable.ic_pause), null) else Icon(Icons.Default.PlayArrow, null)
+            Text(stringResource(if (playing) R.string.pause else R.string.listen), Modifier.padding(start = 8.dp))
+        }
+        RepeatButton()
+    }
+    if (active && playback.failed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
+}
