@@ -3,9 +3,11 @@ package app.rafiq.audio
 import android.content.ComponentName
 import android.content.Context
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -25,6 +27,17 @@ class Playback(private val context: Context) {
     var failed by mutableStateOf(false)
         private set
 
+    /** Vitesse de lecture, gardée d'une fois sur l'autre. */
+    private val choices = context.getSharedPreferences("lecture", Context.MODE_PRIVATE)
+    var speed by mutableFloatStateOf(choices.getFloat("vitesse", 1f))
+        private set
+
+    fun chooseSpeed(value: Float) {
+        speed = value
+        choices.edit { putFloat("vitesse", value) }
+        controller?.setPlaybackSpeed(value)
+    }
+
     private var controller: MediaController? = null
     private var connecting = false
 
@@ -36,12 +49,12 @@ class Playback(private val context: Context) {
 
     fun toggleClip(id: String, title: String, clip: LongRange, times: Int) = toggle(id, title, clip, times)
 
-    fun toggle(uri: String, title: String) = toggle(uri, title, null, 1)
+    fun toggle(uri: String, title: String, from: Long = 0) = toggle(uri, title, null, 1, from)
 
-    private fun toggle(uri: String, title: String, clip: LongRange?, times: Int) {
+    private fun toggle(uri: String, title: String, clip: LongRange?, times: Int, from: Long = 0) {
         val c = controller
         when {
-            current != uri || c == null -> start(uri, title, clip, times)
+            current != uri || c == null -> start(uri, title, clip, times, from)
             playing -> c.pause()
             else -> {
                 if (c.playbackState == Player.STATE_IDLE) c.prepare()
@@ -70,11 +83,11 @@ class Playback(private val context: Context) {
     /** Arrête la récitation [track], entière ou par verset. */
     fun stopAll(track: String) { current?.let { if ("/$track." in it) stop(it) } }
 
-    private class Pending(val item: MediaItem, val times: Int)
+    private class Pending(val item: MediaItem, val times: Int, val from: Long)
 
     private var pending: Pending? = null
 
-    private fun start(uri: String, title: String, clip: LongRange?, times: Int) {
+    private fun start(uri: String, title: String, clip: LongRange?, times: Int, from: Long) {
         current = uri
         failed = false
         val item = MediaItem.Builder().setMediaId(uri)
@@ -82,7 +95,7 @@ class Playback(private val context: Context) {
         if (clip != null) item.setClippingConfiguration(
             MediaItem.ClippingConfiguration.Builder().setStartPositionMs(clip.first).setEndPositionMs(clip.last).build(),
         )
-        pending = Pending(item.build(), times)
+        pending = Pending(item.build(), times, from)
         if (controller != null) playPending() else connect()
     }
 
@@ -95,7 +108,8 @@ class Playback(private val context: Context) {
         applyRepeat(c)
         // Un verset a son propre nombre de répétitions.
         if (next.item.clippingConfiguration != MediaItem.ClippingConfiguration.UNSET) c.repeatMode = Player.REPEAT_MODE_OFF
-        c.setMediaItems(List(next.times) { next.item })
+        c.setPlaybackSpeed(speed)
+        c.setMediaItems(List(next.times) { next.item }, 0, next.from)
         c.prepare()
         c.play()
     }

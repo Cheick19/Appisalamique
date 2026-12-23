@@ -160,3 +160,23 @@ Textes dans `strings.xml` (`ramadan_…`, `fast…`, `zakat_…`), calculs dans 
 2. **Autres sourates (78 à 114)** : écoute de la sourate entière, faute de repères vérifiés.
 3. **Révisions** : 1, 3, 7, 14 puis 30 jours. C'est une aide pour la mémoire, présentée comme telle.
 4. **Hadiths cités** : Bukhari 5027, 5033 et 4937.
+
+## Hajj et Omra
+
+Contenu dans `assets/guide_hajj.json`, trois invocations dans `textes.json` (`rabbana_atina`, `safa_dhikr`, `retour`).
+
+1. **Tamattou, qiran, ifrad** : l'ifrad est présenté comme préféré chez les malikites (Risala 28.16).
+2. **Miqat en avion** : le texte dit de mettre la tenue avant et de faire l'intention à l'annonce. Le cas des vols vers Djeddah est renvoyé au guide.
+3. **Lavage de l'ihram** : présenté sans rang ; la traduction anglaise de la Risala dit « required ».
+4. **Interdits** : liste de la Risala 28.15. Parapluie, montre, lunettes et savon parfumé sont des précisions pratiques sans source citée.
+5. **Fin de la talbiya** : à Arafat selon la Risala (28.07) ; l'autre avis (Bukhari 1685) est signalé.
+6. **Après les cailloux et la coupe du 10** : le parfum est évité jusqu'aux tours, présenté comme l'avis malikite ; source malikite à ajouter (Bukhari 1754 rapporte le contraire).
+7. **Second passage à Safa et Marwa** : pour le tamattou (Bukhari 1572).
+8. **Femmes** : règles, tenue, marche sans courir (pas de source citée), voyage sans proche parent (avis partagés).
+9. **Heures des cailloux** les 11, 12 et 13 : après dhouhr (Risala 28.11).
+10. **Médine** : salutation au Prophète ﷺ, sans invocation adressée à lui.
+11. **Dessins** : silhouettes sans visage ; le sens des tours laisse la Kaaba à gauche.
+
+## Surlignage pendant l'écoute
+
+Pour les 7 sourates fournies, les repères ont été contrôlés. Pour les sourates téléchargées, le téléphone les calcule (`audio/VerseAligner.kt`) : ils sont approchés, et l'écran le dit. Dans un essai simulé avec de longs versets coupés de pauses, environ 4 % des versets étaient mal placés. À écouter sur de vraies sourates longues.

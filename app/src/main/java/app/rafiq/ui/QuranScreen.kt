@@ -3,6 +3,7 @@ package app.rafiq.ui
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,16 +16,21 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
@@ -54,9 +60,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -65,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.rafiq.R
 import app.rafiq.audio.AudioState
+import app.rafiq.audio.Timings
 import app.rafiq.data.Quran
 import app.rafiq.data.Surah
 import app.rafiq.data.Track
@@ -73,6 +85,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import java.text.Normalizer
+import java.text.NumberFormat
 import java.util.Locale
 
 @Composable
@@ -199,7 +212,39 @@ fun SurahScreen(
     val verses = remember(id) { quran.verses(id) }
     val meanings = quran.meanings(id)
     val list = rememberLazyListState(startVerse - 1)
-    DisposableEffect(id) { onDispose { onRead(id, list.firstVisibleItemIndex + 1) } }
+    // Verset marqué : touché par le lecteur, ou dernier verset entendu.
+    var marked by rememberSaveable(id) { mutableIntStateOf(if (startVerse > 1) startVerse else 0) }
+    val audio = rememberAudio(surah.track)
+    val ready = audio.state as? AudioState.Ready
+    val app = LocalContext.current.rafiq
+    var searching by remember { mutableStateOf(false) }
+    val timings by produceState<Timings?>(null, id, ready?.uri) {
+        if (ready == null) { value = null; return@produceState }
+        searching = true
+        value = withContext(Dispatchers.IO) { app.verseTimings.of(quran, id, ready) }
+        searching = false
+    }
+    val playback = app.playback
+    val listening = ready != null && playback.current == ready.uri
+    LaunchedEffect(listening, timings) {
+        val known = timings ?: return@LaunchedEffect
+        while (listening) {
+            val now = if (playback.duration > 0) known.verseAt(playback.position) else 0
+            if (now > 0 && now != marked) {
+                // Suit la récitation, sauf si le lecteur est parti voir un autre passage.
+                val follow = marked == 0 || list.layoutInfo.visibleItemsInfo.any { it.index == marked - 1 }
+                marked = now
+                if (follow && !list.isScrollInProgress && !list.showsWhole(now - 1)) list.animateScrollToItem(now - 1)
+            }
+            delay(150)
+        }
+    }
+    DisposableEffect(id) {
+        onDispose {
+            val seen = list.layoutInfo.visibleItemsInfo.any { it.index == marked - 1 }
+            onRead(id, if (seen) marked else list.firstVisibleItemIndex + 1)
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -221,11 +266,21 @@ fun SurahScreen(
                 },
             )
         },
-        bottomBar = { AudioBar(surah) },
+        bottomBar = { AudioBar(surah, audio, timings, searching, marked) },
     ) { padding ->
         LazyColumn(Modifier.padding(padding).fillMaxSize(), list) {
             itemsIndexed(verses.list) { i, verse ->
-                Column(Modifier.padding(horizontal = 20.dp)) {
+                if (i == 0) Small(stringResource(R.string.verse_mark_hint), Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+                Column(
+                    Modifier.padding(horizontal = 8.dp).clip(RoundedCornerShape(14.dp))
+                        .background(if (marked == i + 1) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
+                        .clickable(onClickLabel = stringResource(R.string.verse_mark)) {
+                            marked = i + 1
+                            if (listening) timings?.let { playback.seekTo(it.verses[i].first) }
+                        }
+                        .semantics { selected = marked == i + 1 }
+                        .padding(horizontal = 12.dp),
+                ) {
                     if (i == 0) verses.basmala?.let {
                         Text(it, Modifier.fillMaxWidth().padding(vertical = 8.dp), style = arabic.copy(textAlign = TextAlign.Center))
                     }
@@ -240,6 +295,10 @@ fun SurahScreen(
             }
         }
     }
+}
+
+private fun LazyListState.showsWhole(index: Int) = layoutInfo.visibleItemsInfo.any {
+    it.index == index && it.offset >= layoutInfo.viewportStartOffset && it.offset + it.size <= layoutInfo.viewportEndOffset
 }
 
 /** État d'une récitation ; [refresh] le relit sans attendre après une action. */
@@ -259,16 +318,17 @@ private fun rememberAudio(track: Track): AudioFile {
 }
 
 @Composable
-private fun AudioBar(surah: Surah) {
+private fun AudioBar(surah: Surah, audio: AudioFile, timings: Timings?, searching: Boolean, marked: Int) {
     val track = surah.track
-    val audio = rememberAudio(track)
     val app = LocalContext.current.rafiq
 
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
             val state = audio.state
             if (state is AudioState.Ready) {
-                Player(state.uri, surah.name) {
+                if (searching && !state.bundled) Small(stringResource(R.string.timing_searching))
+                else if (timings?.exact == false) Small(stringResource(R.string.timing_near))
+                Player(state.uri, surah.name, { if (marked > 1) timings?.verses?.get(marked - 1)?.first ?: 0 else 0 }) {
                     if (!state.bundled) IconButton({ app.playback.stop(state.uri); app.quranFiles.remove(track); audio.refresh() }) {
                         Icon(Icons.Default.Delete, stringResource(R.string.audio_delete))
                     }
@@ -309,7 +369,7 @@ private fun DownloadPrompt(track: Track, title: String, audio: AudioFile) {
 }
 
 @Composable
-private fun Player(uri: String, title: String, extra: @Composable () -> Unit) {
+private fun Player(uri: String, title: String, from: () -> Long, extra: @Composable () -> Unit) {
     val playback = LocalContext.current.rafiq.playback
     val active = playback.current == uri
     val playing = active && playback.playing
@@ -324,14 +384,20 @@ private fun Player(uri: String, title: String, extra: @Composable () -> Unit) {
     }
 
     Row(verticalAlignment = Alignment.CenterVertically) {
-        FilledIconButton({ playback.toggle(uri, title) }) { PlayIcon(playing) }
+        FilledIconButton({ playback.toggle(uri, title, from()) }) { PlayIcon(playing) }
         Slider(
             position.coerceIn(0f, maxOf(duration, 1L).toFloat()), { dragging = true; position = it },
-            Modifier.weight(1f).padding(horizontal = 12.dp), enabled = duration > 0,
+            Modifier.weight(1f).padding(start = 12.dp), enabled = duration > 0,
             onValueChangeFinished = { playback.seekTo(position.toLong()); dragging = false },
             valueRange = 0f..maxOf(duration, 1L).toFloat(),
         )
-        if (duration > 0) Small(DateUtils.formatElapsedTime(position.toLong() / 1000) + " / " + DateUtils.formatElapsedTime(duration / 1000))
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Small(
+            if (duration > 0) DateUtils.formatElapsedTime(position.toLong() / 1000) + " / " + DateUtils.formatElapsedTime(duration / 1000) else "",
+            Modifier.weight(1f).padding(start = 4.dp),
+        )
+        SpeedButton()
         RepeatButton()
         extra()
     }
@@ -342,6 +408,29 @@ private fun Player(uri: String, title: String, extra: @Composable () -> Unit) {
 private fun PlayIcon(playing: Boolean) =
     if (playing) Icon(painterResource(R.drawable.ic_pause), stringResource(R.string.pause))
     else Icon(Icons.Default.PlayArrow, stringResource(R.string.listen))
+
+private val speeds = listOf(.5f, .75f, 1f, 1.25f, 1.5f, 2f)
+
+private fun Float.speedLabel() = "×" + NumberFormat.getInstance(Locale.FRENCH).format(this)
+
+@Composable
+fun SpeedButton() {
+    val playback = LocalContext.current.rafiq.playback
+    var open by remember { mutableStateOf(false) }
+    val description = stringResource(R.string.speed, playback.speed.speedLabel())
+    Box {
+        TextButton({ open = true }, Modifier.semantics { contentDescription = description }) { Text(playback.speed.speedLabel()) }
+        DropdownMenu(open, { open = false }) {
+            speeds.forEach { s ->
+                DropdownMenuItem(
+                    { Text(if (s == 1f) stringResource(R.string.speed_normal) else s.speedLabel()) },
+                    { playback.chooseSpeed(s); open = false },
+                    trailingIcon = { if (s == playback.speed) Icon(Icons.Default.Check, null) },
+                )
+            }
+        }
+    }
+}
 
 @Composable
 private fun RepeatButton() {
@@ -374,6 +463,7 @@ private fun ListenButtons(uri: String, title: String) {
             if (playing) Icon(painterResource(R.drawable.ic_pause), null) else Icon(Icons.Default.PlayArrow, null)
             Text(stringResource(if (playing) R.string.pause else R.string.listen), Modifier.padding(start = 8.dp))
         }
+        SpeedButton()
         RepeatButton()
     }
     if (active && playback.failed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)

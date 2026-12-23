@@ -17,7 +17,7 @@ L'application répond chaque jour à deux questions : **que dois-je faire mainte
 3. **Coran** : lecture arabe et audio (fait en 0.6.0 ; récitation à faire écouter), traduction (fait en 0.7.0) ; reste : phonétique, lecture de Warsh, sourates 28 et 89 en audio
 4. **Apprendre** : parcours de 63 leçons avec quiz (fait en 0.8.0) et 99 noms d'Allah (fait en 0.9.0) ; à faire relire
 5. **Approfondir** : mode Ramadan et zakat (fait en 0.10.0, à relire) ; mémorisation (fait en 0.11.0, découpe des versets à faire écouter)
-6. **Élargir** : Hajj et Omra, espace famille, autres langues
+6. **Élargir** : Hajj et Omra (fait en 0.12.0, à relire) ; reste : espace famille, autres langues
 
 ## Choix par défaut, à confirmer
 

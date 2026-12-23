@@ -266,6 +266,7 @@ private fun VerseListening(quran: Quran, surah: Surah, verse: Int) {
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(1, 3, 10).forEach { n -> FilterChip(times == n, { times = n }, { Text(pluralStringResource(R.plurals.times, n, n)) }) }
+            SpeedButton()
         }
         if (playback.current == id && playback.failed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
     }

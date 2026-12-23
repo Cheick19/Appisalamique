@@ -1,0 +1,698 @@
+{
+ "reviewed": false,
+ "sources": [
+  "La Risala d'Ibn Abi Zayd al-Qayrawani, chapitre 28 (école malikite)",
+  "Hadiths : Bukhari, Muslim, Tirmidhi, Abou Daoud",
+  "Coran : texte Tanzil, traduction de Rachid Maach (QuranEnc.com, v1.0.6)"
+ ],
+ "lessons": [
+  {
+   "section": "Se préparer",
+   "id": "avant",
+   "title": "Avant de partir",
+   "summary": "Conditions, préparatifs, trois façons de faire",
+   "image": "bag",
+   "guided": false,
+   "steps": [
+    {
+     "title": "Qui doit y aller ?",
+     "body": "Le Hajj est obligatoire une fois dans la vie, pour l'adulte qui en a la santé et les moyens, avec un chemin sûr. La Omra une fois dans la vie est une sunna importante chez les malikites.",
+     "source": "Risala 28.01 et 28.21 ; Muslim 1337",
+     "images": [
+      "qibla"
+     ],
+     "verse": "3:97"
+    },
+    {
+     "title": "Préparer son cœur et ses affaires",
+     "body": "Partez pour Allah seul, avec un argent gagné honnêtement. Remboursez ce que vous devez ou mettez-vous d'accord, demandez pardon à ceux que vous avez blessés, et laissez de quoi vivre à votre famille.",
+     "source": "Bukhari 1521",
+     "images": [
+      "heart_bag"
+     ],
+     "verse": "2:197"
+    },
+    {
+     "title": "Les démarches",
+     "body": "Il faut un visa ou un permis officiel, les vaccins demandés et une agence sérieuse. Ces règles changent chaque année : vérifiez-les auprès des autorités. Emportez vos médicaments, des sandales confortables et une petite bouteille d'eau. Marchez un peu chaque jour avant de partir.",
+     "source": "Conseil pratique",
+     "images": [
+      "bag"
+     ]
+    },
+    {
+     "title": "Trois façons de faire le Hajj",
+     "body": "• Ifrad : le Hajj seul. C'est la façon préférée chez les malikites.\n• Tamattou : une Omra pendant les mois du Hajj, on quitte l'ihram, puis le Hajj la même année.\n• Qiran : la Omra et le Hajj ensemble, avec une seule intention.\n\nPour les deux dernières, le visiteur offre une bête. S'il n'en trouve pas, il jeûne trois jours pendant le Hajj et sept au retour. Décidez avant le départ avec votre guide.",
+     "source": "Risala 28.16 à 28.18 ; Coran 2:196",
+     "images": [
+      "three"
+     ]
+    },
+    {
+     "title": "Le calendrier",
+     "body": "Le Hajj se fait du 8 au 12 ou 13 dhou al-hijja, le dernier mois de l'année hégirienne. La Omra se fait presque toute l'année. Une Omra pendant le Ramadan a une très grande récompense.",
+     "source": "Risala 28.06 à 28.11 ; Bukhari 1782",
+     "images": [
+      "calendar_plain"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Se préparer",
+   "id": "ihram",
+   "title": "Entrer en ihram",
+   "summary": "Le lieu, la tenue, l'intention, les interdits",
+   "image": "ihram",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Le lieu à ne pas dépasser",
+     "body": "On entre en ihram avant un lieu précis, le miqat. Par exemple : al-Jouhfa pour ceux qui viennent d'Égypte et du Maghreb, Dhou al-Houlayfa pour ceux qui passent par Médine.\n\nEn avion, on survole ce lieu. Mettez votre tenue avant, et faites l'intention quand l'équipage l'annonce. Demandez à votre guide le miqat de votre trajet.",
+     "source": "Risala 28.02 ; Bukhari 1524",
+     "images": [
+      "plane"
+     ],
+     "rank": "OBLIGATORY"
+    },
+    {
+     "title": "Se laver",
+     "body": "Lavez-vous entièrement, comme pour le grand lavage, y compris la femme qui a ses règles. Coupez vos ongles avant.",
+     "source": "Risala 28.02 ; Muslim 1218",
+     "images": [
+      "shower"
+     ]
+    },
+    {
+     "title": "La tenue",
+     "body": "L'homme porte deux tissus sans couture : un autour de la taille, un sur les épaules. Il garde la tête découverte et porte des sandales.\n\nLa femme garde ses habits ordinaires et couvre ses cheveux. Elle ne porte ni voile fixé sur le visage ni gants.",
+     "source": "Risala 28.15 ; Bukhari 1838",
+     "images": [
+      "ihram"
+     ]
+    },
+    {
+     "title": "L'intention et la talbiya",
+     "body": "Après une prière, dans votre cœur, ayez l'intention de la Omra ou du Hajj. Puis dites la talbiya. Vous êtes maintenant en ihram.\n\nRépétez-la après les prières, en montant, en descendant et en rencontrant d'autres groupes.",
+     "source": "Risala 28.02",
+     "images": [
+      "intention"
+     ],
+     "rank": "OBLIGATORY",
+     "recite": [
+      "talbiya"
+     ]
+    },
+    {
+     "title": "Ce qui devient interdit",
+     "body": "• Les rapports conjugaux et ce qui y mène\n• Le parfum, même dans un savon ou une crème\n• Couper ses cheveux, ses poils ou ses ongles\n• Chasser\n• Pour l'homme : les habits cousus et se couvrir la tête\n\nOn peut se laver, changer de tissus, utiliser un parapluie, porter une montre ou des lunettes.",
+     "source": "Risala 28.15 ; Bukhari 1838",
+     "images": [
+      "nope"
+     ],
+     "verse": "2:197"
+    },
+    {
+     "title": "En cas de nécessité",
+     "body": "Une personne malade ou gênée peut se raser ou se couvrir. Elle compense au choix : jeûner trois jours, nourrir six pauvres, ou sacrifier un mouton.\n\nPour toute autre erreur, demandez à un savant sur place. Les rapports conjugaux sont le cas le plus grave.",
+     "source": "Risala 28.15 ; Bukhari 1814",
+     "images": [
+      "medicine"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "La Omra",
+   "id": "tawaf",
+   "title": "Les tours de la Kaaba",
+   "summary": "Sept tours, puis deux rakaas",
+   "image": "tawaf",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Entrer dans la mosquée",
+     "body": "Ayez vos ablutions. Entrez avec calme. Pour la Omra, on arrête la talbiya en arrivant à La Mecque.",
+     "source": "Risala 28.02 et 28.03 ; Tirmidhi 960",
+     "images": [
+      "mosque"
+     ]
+    },
+    {
+     "title": "Commencer à la Pierre noire",
+     "body": "Si c'est possible sans pousser personne, embrassez-la ou touchez-la. Sinon, tournez-vous vers elle et dites « Allahou akbar ». Ne blessez personne pour une sunna.\n\nOumar disait : « Je sais que tu es une pierre : tu ne peux ni nuire ni être utile. »",
+     "source": "Risala 28.04 ; Bukhari 1597 et 1613",
+     "images": [
+      "stone"
+     ]
+    },
+    {
+     "title": "Sept tours",
+     "body": "Partez de la Pierre noire, avec la Kaaba à votre gauche. Un tour se termine quand vous y revenez. Passez à l'extérieur du petit mur arrondi : il fait partie de la Kaaba.\n\nInvoquez Allah avec vos mots, dans votre langue.\n\nLes hommes marchent vite pendant les trois premiers tours, si la foule le permet.\n\nTouchez le compteur à la fin de chaque tour.",
+     "source": "Risala 28.04 ; Bukhari 1584",
+     "images": [
+      "tawaf"
+     ],
+     "counter": {
+      "id": "tawaf_omra",
+      "total": 7,
+      "unit": "Tours"
+     }
+    },
+    {
+     "title": "Entre les deux coins",
+     "body": "À chaque tour, entre le coin yéménite et la Pierre noire, dites cette invocation.",
+     "source": "Abou Daoud 1892",
+     "images": [
+      "dua"
+     ],
+     "recite": [
+      "rabbana_atina"
+     ]
+    },
+    {
+     "title": "Deux rakaas",
+     "body": "Priez deux rakaas derrière la Station d'Ibrahim, ou ailleurs dans la mosquée s'il y a foule. Récitez al-Kafirun puis al-Ikhlas.",
+     "source": "Risala 28.04 ; Muslim 1218",
+     "images": [
+      "prostrate"
+     ]
+    },
+    {
+     "title": "Boire de l'eau de Zamzam",
+     "body": "Le Prophète ﷺ en a bu pendant son Hajj. Buvez et invoquez Allah.",
+     "source": "Muslim 1218 ; Bukhari 1635",
+     "images": [
+      "well"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "La Omra",
+   "id": "sai",
+   "title": "Safa et Marwa",
+   "summary": "Sept trajets, puis on coupe ses cheveux",
+   "image": "safa",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Monter à Safa",
+     "body": "En approchant de Safa, récitez ce verset. C'est le souvenir de Hajar, qui courait chercher de l'eau pour son enfant.",
+     "source": "Muslim 1218 ; Bukhari 3364",
+     "images": [
+      "safa"
+     ],
+     "rank": "OBLIGATORY",
+     "verse": "2:158"
+    },
+    {
+     "title": "Invoquer sur la colline",
+     "body": "Tournez-vous vers la Kaaba, levez les mains et dites ce texte trois fois. Entre chaque fois, invoquez Allah pour vous et les vôtres.",
+     "source": "Muslim 1218",
+     "images": [
+      "dua"
+     ],
+     "recite": [
+      "safa_dhikr"
+     ]
+    },
+    {
+     "title": "Sept trajets",
+     "body": "De Safa à Marwa : un trajet. De Marwa à Safa : un autre. On finit donc à Marwa. Marchez normalement ; les hommes accélèrent dans la partie du milieu. Invoquez Allah sur chaque colline et en marchant.\n\nTouchez le compteur à la fin de chaque trajet.",
+     "source": "Risala 28.05 ; Muslim 1218",
+     "images": [
+      "safa"
+     ],
+     "counter": {
+      "id": "sai_omra",
+      "total": 7,
+      "unit": "Trajets",
+      "hints": [
+       "Vers Marwa",
+       "Vers Safa"
+      ]
+     }
+    },
+    {
+     "title": "Couper ses cheveux",
+     "body": "L'homme se rase, ce qui est mieux, ou coupe court toute la tête. La femme coupe environ une largeur de doigt au bout de ses cheveux.\n\nLa Omra est terminée et les interdits de l'ihram sont levés.",
+     "source": "Risala 28.13 et 28.14 ; Bukhari 1727",
+     "images": [
+      "scissors"
+     ],
+     "rank": "OBLIGATORY"
+    }
+   ],
+   "note": "Qu'Allah accepte votre Omra.\n\nPour un tamattou, vous restez en habits ordinaires jusqu'au 8 dhou al-hijja. Pour un ifrad ou un qiran, on ne coupe pas ses cheveux maintenant : on reste en ihram jusqu'au 10."
+  },
+  {
+   "section": "Le Hajj, jour par jour",
+   "id": "j8",
+   "title": "Le 8 : Mina",
+   "summary": "Le jour où l'on se met en route",
+   "image": "tents",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Entrer en ihram pour le Hajj",
+     "body": "Si vous avez fait un tamattou, lavez-vous, mettez la tenue et faites l'intention du Hajj là où vous logez. Sinon, vous êtes déjà en ihram.",
+     "source": "Risala 28.17 ; Muslim 1218",
+     "images": [
+      "ihram"
+     ],
+     "recite": [
+      "talbiya"
+     ]
+    },
+    {
+     "title": "Passer la journée à Mina",
+     "body": "Priez à Mina dhouhr, asr, maghrib, isha, puis le fajr du lendemain. Reposez-vous : demain est le grand jour.",
+     "source": "Risala 28.06 ; Muslim 1218",
+     "images": [
+      "tents"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Le Hajj, jour par jour",
+   "id": "j9",
+   "title": "Le 9 : Arafat",
+   "summary": "Le cœur du Hajj",
+   "image": "mountain",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Le jour le plus important",
+     "body": "« Le Hajj, c'est Arafat. » Celui qui manque Arafat manque le Hajj. Vérifiez que vous êtes bien à l'intérieur des limites, indiquées par des panneaux.",
+     "source": "Abou Daoud 1949",
+     "images": [
+      "mountain"
+     ],
+     "rank": "OBLIGATORY"
+    },
+    {
+     "title": "Partir après le lever du soleil",
+     "body": "Allez à Arafat en répétant la talbiya. Chez les malikites, on l'arrête en allant prier à Arafat ; d'autres la continuent jusqu'aux cailloux du 10.",
+     "source": "Risala 28.07 ; Bukhari 1685",
+     "images": [
+      "path"
+     ],
+     "recite": [
+      "talbiya"
+     ]
+    },
+    {
+     "title": "Prier dhouhr et asr ensemble",
+     "body": "On les réunit à l'heure de dhouhr, avec l'imam ou son groupe.",
+     "source": "Risala 28.07 ; Muslim 1218",
+     "images": [
+      "dhuhr"
+     ]
+    },
+    {
+     "title": "Invoquer jusqu'au coucher du soleil",
+     "body": "Tournez-vous vers la qibla, levez les mains et demandez tout ce que vous voulez, dans votre langue. Priez pour vos parents, vos enfants et tous les musulmans. Il n'y a pas de jour où Allah libère plus de gens du Feu.\n\nInutile de monter sur la colline : tout Arafat convient.",
+     "source": "Risala 28.07 ; Muslim 1348 et 1218",
+     "images": [
+      "dua"
+     ]
+    },
+    {
+     "title": "Manger, boire, se protéger",
+     "body": "Le pèlerin ne jeûne pas ce jour-là : le Prophète ﷺ a bu devant les gens à Arafat. Buvez souvent et restez à l'ombre.",
+     "source": "Bukhari 1658",
+     "images": [
+      "plate"
+     ]
+    },
+    {
+     "title": "Ne pas partir trop tôt",
+     "body": "Restez jusqu'après le coucher du soleil. Ne priez pas le maghrib ici : vous le prierez à Mouzdalifa.",
+     "source": "Risala 28.07 et 28.08 ; Muslim 1218",
+     "images": [
+      "maghrib"
+     ],
+     "rank": "OBLIGATORY"
+    }
+   ]
+  },
+  {
+   "section": "Le Hajj, jour par jour",
+   "id": "nuit",
+   "title": "La nuit à Mouzdalifa",
+   "summary": "Prier, dormir, invoquer à l'aube",
+   "image": "night",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Prier maghrib et isha",
+     "body": "En arrivant, priez maghrib et isha ensemble. Avancez avec calme : le Prophète ﷺ demandait aux gens de ne pas se presser.",
+     "source": "Risala 28.08 ; Muslim 1218",
+     "images": [
+      "isha"
+     ]
+    },
+    {
+     "title": "Dormir et prendre des cailloux",
+     "body": "Dormez pour garder des forces. Prenez quelques petits cailloux, un peu plus gros qu'un pois chiche. Vous pouvez aussi en prendre à Mina.",
+     "source": "Muslim 1218 et 1299",
+     "images": [
+      "pebbles"
+     ]
+    },
+    {
+     "title": "Invoquer après le fajr",
+     "body": "Priez le fajr dès l'aube, puis invoquez Allah face à la qibla jusqu'à ce qu'il fasse bien clair. Repartez vers Mina avant le lever du soleil.\n\nLes personnes faibles et ceux qui les aident peuvent partir plus tôt, pendant la nuit.",
+     "source": "Risala 28.08 et 28.09 ; Muslim 1218 ; Bukhari 1676",
+     "images": [
+      "fajr"
+     ],
+     "verse": "2:198"
+    }
+   ]
+  },
+  {
+   "section": "Le Hajj, jour par jour",
+   "id": "j10",
+   "title": "Le 10 : le jour de l'Aïd",
+   "summary": "Cailloux, sacrifice, cheveux, tours",
+   "image": "jamra",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Lancer sept cailloux",
+     "body": "À Mina, lancez sept cailloux sur la grande stèle, al-Aqaba, un par un. Dites « Allahou akbar » à chaque fois. Lancez doucement, sans objet ni colère : c'est un acte d'adoration.",
+     "source": "Risala 28.09 ; Muslim 1218",
+     "images": [
+      "jamra"
+     ],
+     "counter": {
+      "id": "rami10",
+      "total": 7,
+      "unit": "Cailloux"
+     }
+    },
+    {
+     "title": "Offrir une bête",
+     "body": "Si vous la devez (tamattou, qiran), elle est sacrifiée maintenant, souvent par un organisme officiel. Sinon, passez à la suite.",
+     "source": "Risala 28.09 et 28.16",
+     "images": [
+      "sheep"
+     ]
+    },
+    {
+     "title": "Se raser ou couper",
+     "body": "L'homme se rase ou coupe court toute la tête. La femme coupe environ une largeur de doigt.\n\nOn peut alors remettre ses habits. Les rapports conjugaux restent interdits jusqu'aux tours de la Kaaba. Chez les malikites, on attend aussi pour le parfum.",
+     "source": "Risala 28.14 ; Bukhari 1727 et 1754",
+     "images": [
+      "scissors"
+     ],
+     "rank": "OBLIGATORY"
+    },
+    {
+     "title": "Sept tours",
+     "body": "Partez de la Pierre noire, avec la Kaaba à votre gauche. Un tour se termine quand vous y revenez. Passez à l'extérieur du petit mur arrondi : il fait partie de la Kaaba.\n\nInvoquez Allah avec vos mots, dans votre langue.\n\nCes tours, appelés tawaf al-ifada, sont obligatoires. On peut les faire dans les jours qui suivent.\n\nTouchez le compteur à la fin de chaque tour.",
+     "source": "Risala 28.04 ; Bukhari 1584",
+     "images": [
+      "tawaf"
+     ],
+     "counter": {
+      "id": "tawaf_hajj",
+      "total": 7,
+      "unit": "Tours"
+     }
+    },
+    {
+     "title": "Deux rakaas",
+     "body": "Priez deux rakaas après les tours.",
+     "source": "Risala 28.10",
+     "images": [
+      "prostrate"
+     ]
+    },
+    {
+     "title": "Safa et Marwa, si vous le devez encore",
+     "body": "Faites les sept trajets si vous avez fait un tamattou. En ifrad ou en qiran, ne les refaites pas si vous les avez faits en arrivant.\n\nTouchez le compteur à la fin de chaque trajet.",
+     "source": "Risala 28.05 ; Bukhari 1572",
+     "images": [
+      "safa"
+     ],
+     "counter": {
+      "id": "sai_hajj",
+      "total": 7,
+      "unit": "Trajets",
+      "hints": [
+       "Vers Marwa",
+       "Vers Safa"
+      ]
+     }
+    },
+    {
+     "title": "Et si je me trompe d'ordre ?",
+     "body": "Des gens avaient inversé ces actes sans le savoir. Le Prophète ﷺ leur répondait : « Fais-le, il n'y a pas de mal. »",
+     "source": "Bukhari 83",
+     "images": [
+      "fine"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "Le Hajj, jour par jour",
+   "id": "j11",
+   "title": "Les 11, 12 et 13 : Mina",
+   "summary": "Les trois stèles",
+   "image": "pebbles",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Dormir à Mina",
+     "body": "Passez ces nuits à Mina. Chaque jour, après l'heure de dhouhr, lancez sept cailloux sur chacune des trois stèles : la petite, la moyenne, puis al-Aqaba.",
+     "source": "Risala 28.11 ; Bukhari 1746",
+     "images": [
+      "tents"
+     ],
+     "verse": "2:203"
+    },
+    {
+     "title": "1. La petite stèle",
+     "body": "C'est la plus proche de Mina. Lancez sept cailloux en disant « Allahou akbar » à chacun. Puis avancez un peu, tournez-vous vers la qibla et invoquez Allah longuement.",
+     "source": "Risala 28.11 ; Bukhari 1751",
+     "images": [
+      "jamra"
+     ],
+     "counter": {
+      "id": "rami_a",
+      "total": 7,
+      "unit": "Cailloux"
+     }
+    },
+    {
+     "title": "2. La stèle du milieu",
+     "body": "Faites la même chose : sept cailloux, puis une longue invocation.",
+     "source": "Risala 28.11 ; Bukhari 1751",
+     "images": [
+      "jamra"
+     ],
+     "counter": {
+      "id": "rami_b",
+      "total": 7,
+      "unit": "Cailloux"
+     }
+    },
+    {
+     "title": "3. La grande stèle",
+     "body": "Lancez sept cailloux, puis partez sans vous arrêter pour invoquer.",
+     "source": "Risala 28.11 ; Bukhari 1751",
+     "images": [
+      "jamra"
+     ],
+     "counter": {
+      "id": "rami_c",
+      "total": 7,
+      "unit": "Cailloux"
+     }
+    },
+    {
+     "title": "Partir le 12 ou le 13",
+     "body": "Celui qui est pressé peut quitter Mina le 12, après les cailloux et avant le coucher du soleil. Rester jusqu'au 13 est mieux pour celui qui le peut.",
+     "source": "Risala 28.11 ; Coran 2:203",
+     "images": [
+      "path"
+     ]
+    }
+   ],
+   "note": "Remettez les compteurs à zéro chaque jour : on recommence les trois stèles le lendemain."
+  },
+  {
+   "section": "Le Hajj, jour par jour",
+   "id": "adieu",
+   "title": "Les tours d'adieu",
+   "summary": "Le dernier acte avant de partir",
+   "image": "tawaf",
+   "guided": true,
+   "steps": [
+    {
+     "title": "Sept tours avant de quitter La Mecque",
+     "body": "Partez de la Pierre noire, avec la Kaaba à votre gauche. Un tour se termine quand vous y revenez. Passez à l'extérieur du petit mur arrondi : il fait partie de la Kaaba.\n\nInvoquez Allah avec vos mots, dans votre langue.\n\nTouchez le compteur à la fin de chaque tour.",
+     "source": "Risala 28.12 ; Bukhari 1755",
+     "images": [
+      "tawaf"
+     ],
+     "counter": {
+      "id": "tawaf_adieu",
+      "total": 7,
+      "unit": "Tours"
+     }
+    },
+    {
+     "title": "La femme qui a ses règles",
+     "body": "Elle en est dispensée si elle a déjà fait les tours du 10.",
+     "source": "Bukhari 1755",
+     "images": [
+      "fine"
+     ]
+    },
+    {
+     "title": "Sur le retour",
+     "body": "Dites cette invocation du retour. Un Hajj accepté n'a d'autre récompense que le Paradis : gardez chez vous les bonnes habitudes prises là-bas.",
+     "source": "Risala 28.21 ; Bukhari 1773",
+     "images": [
+      "plane"
+     ],
+     "recite": [
+      "retour"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "À savoir",
+   "id": "femmes",
+   "title": "Pour les femmes",
+   "summary": "Règles, tenue, voyage",
+   "image": "cover",
+   "guided": false,
+   "steps": [
+    {
+     "title": "Avec les règles",
+     "body": "Elle entre en ihram et fait tout comme les autres, sauf les tours de la Kaaba, qu'elle attend de faire une fois purifiée, puis les trajets de Safa et Marwa. Aïcha a vécu cela, et le Prophète ﷺ l'a rassurée.\n\nSi la date du retour approche, parlez-en tôt à votre guide.",
+     "source": "Bukhari 305 et 1650",
+     "images": [
+      "calendar"
+     ]
+    },
+    {
+     "title": "La tenue",
+     "body": "Habits ordinaires, amples et couvrants, de n'importe quelle couleur. Le visage et les mains restent sans voile fixé ni gants.",
+     "source": "Risala 28.15 ; Bukhari 1838",
+     "images": [
+      "cover"
+     ]
+    },
+    {
+     "title": "Marcher, sans courir",
+     "body": "La marche rapide pendant les tours et entre Safa et Marwa concerne les hommes. Aux heures d'affluence, choisissez les étages, moins serrés.",
+     "source": "Conseil pratique",
+     "images": [
+      "safa"
+     ]
+    },
+    {
+     "title": "Le voyage",
+     "body": "Le Prophète ﷺ a demandé que la femme voyage avec un proche parent. Des savants, dont des malikites, acceptent un groupe sûr pour le Hajj obligatoire. Demandez à votre imam, et vérifiez les règles du visa.",
+     "source": "Bukhari 1862",
+     "images": [
+      "family"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "À savoir",
+   "id": "erreurs",
+   "title": "Les erreurs fréquentes",
+   "summary": "Ce qu'il vaut mieux éviter",
+   "image": "nope",
+   "guided": false,
+   "steps": [
+    {
+     "title": "Dépasser le miqat sans ihram",
+     "body": "Dans l'avion, ne rangez pas votre tenue en soute.",
+     "source": "Bukhari 1524",
+     "images": [
+      "plane"
+     ]
+    },
+    {
+     "title": "Pousser pour toucher la Pierre noire",
+     "body": "Un signe de loin suffit. Faire mal à quelqu'un est interdit.",
+     "source": "Bukhari 1613",
+     "images": [
+      "stone"
+     ]
+    },
+    {
+     "title": "Quitter Arafat avant le coucher du soleil",
+     "body": "Attendez, même si votre groupe s'impatiente.",
+     "source": "Risala 28.07",
+     "images": [
+      "maghrib"
+     ]
+    },
+    {
+     "title": "Croire que chaque tour a son invocation",
+     "body": "Il n'y a pas de texte spécial pour chaque tour. Le seul rapporté se dit entre les deux coins. Pour le reste, parlez à Allah avec vos mots.",
+     "source": "Abou Daoud 1892",
+     "images": [
+      "dua"
+     ]
+    },
+    {
+     "title": "Lancer de gros objets",
+     "body": "Les cailloux sont petits. Venez aux heures données à votre groupe et ne remontez jamais la foule.",
+     "source": "Muslim 1299",
+     "images": [
+      "jamra"
+     ]
+    },
+    {
+     "title": "Oublier le but",
+     "body": "« Celui qui fait le Hajj pour Allah, sans propos indécents ni péchés, revient comme au jour où sa mère l'a mis au monde. » Gardez la patience, même dans la foule, et peu de photos.",
+     "source": "Bukhari 1521",
+     "images": [
+      "pure"
+     ]
+    }
+   ]
+  },
+  {
+   "section": "À savoir",
+   "id": "medine",
+   "title": "Visiter Médine",
+   "summary": "La mosquée du Prophète ﷺ",
+   "image": "mosque",
+   "guided": false,
+   "steps": [
+    {
+     "title": "Une visite conseillée",
+     "body": "Elle ne fait pas partie du Hajj ni de la Omra, mais beaucoup de pèlerins y passent. Une prière dans cette mosquée vaut mieux que mille ailleurs, sauf à La Mecque.",
+     "source": "Bukhari 1190 ; Muslim 1397",
+     "images": [
+      "mosque"
+     ]
+    },
+    {
+     "title": "Saluer le Prophète ﷺ",
+     "body": "Devant sa tombe, saluez-le à voix basse et avec respect, puis saluez Abou Bakr et Oumar. On ne demande qu'à Allah : pas d'invocation adressée au Prophète, et on ne touche pas les grilles.",
+     "source": "Abou Daoud 2041 ; Coran 72:18",
+     "images": [
+      "salam"
+     ]
+    }
+   ]
+  }
+ ]
+}

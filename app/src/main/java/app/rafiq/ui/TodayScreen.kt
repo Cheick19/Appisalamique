@@ -81,6 +81,7 @@ fun TodayScreen(
     onName: (Int) -> Unit,
     fastsToMakeUp: Int,
     onRamadan: () -> Unit,
+    onHajj: () -> Unit,
     review: @Composable () -> Unit,
     onKahf: () -> Unit,
 ) {
@@ -115,6 +116,9 @@ fun TodayScreen(
         }
 
         RamadanCard(now, settings, fastsToMakeUp, onRamadan)
+        // Du début de dhou al-qi'da aux derniers jours de Mina.
+        val hijri = Hijri.of(civilDate, settings.hijriOffset)
+        if (hijri.month == 11 || hijri.month == 12 && hijri.day <= 13) HajjCard(onHajj)
         review()
         if (settings.profile == Profile.NEW_MUSLIM) GuideCard(onGuide)
         CourseCard(lessonsDone, onCourse)

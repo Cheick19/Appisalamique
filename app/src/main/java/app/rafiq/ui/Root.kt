@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.rafiq.R
+import app.rafiq.data.Guide
 import app.rafiq.domain.Act
 import app.rafiq.domain.PrayerCalculator
 import kotlinx.coroutines.delay
@@ -86,6 +87,7 @@ fun RafiqRoot(model: MainViewModel) {
         var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
         var showSettings by rememberSaveable { mutableStateOf(false) }
         var showGuide by rememberSaveable { mutableStateOf(false) }
+        var showHajj by rememberSaveable { mutableStateOf(false) }
         var showCourse by rememberSaveable { mutableStateOf(false) }
         var showRamadan by rememberSaveable { mutableStateOf(false) }
         // Mémorisation : fermée, ouverte sur la liste, ou sur une sourate à réviser.
@@ -119,6 +121,7 @@ fun RafiqRoot(model: MainViewModel) {
             val act = requested ?: return@LaunchedEffect
             showSettings = false
             showGuide = false
+            showHajj = false
             showCourse = false
             showMemorize = false
             name = null
@@ -138,7 +141,11 @@ fun RafiqRoot(model: MainViewModel) {
             return@Surface
         }
         if (showGuide) {
-            GuideScreen(settings.school, onBack = { showGuide = false })
+            GuideScreen(Guide.PRAYER, R.string.guide_title, settings.school, onBack = { showGuide = false })
+            return@Surface
+        }
+        if (showHajj) {
+            GuideScreen(Guide.HAJJ, R.string.hajj_title, settings.school, onBack = { showHajj = false })
             return@Surface
         }
         if (showCourse) {
@@ -215,6 +222,7 @@ fun RafiqRoot(model: MainViewModel) {
                             onName = { name = it },
                             fastsToMakeUp = fastsToMakeUp.total,
                             onRamadan = { showRamadan = true },
+                            onHajj = { showHajj = true },
                             review = { ReviewCard(memos, today, openMemorize) },
                             onKahf = { openSurah(18, 1) },
                         )
@@ -223,6 +231,7 @@ fun RafiqRoot(model: MainViewModel) {
                             onSettings = { showSettings = true },
                             onGuide = { showGuide = true },
                             onInvocations = { openInvocations(null) },
+                            onHajj = { showHajj = true },
                         )
                         Tab.QURAN -> {
                             QuranScreen(lastRead, openSurah, onMemorize = { openMemorize(null) }, { readingPlan(true) })

@@ -35,6 +35,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.annotation.StringRes
+import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +74,11 @@ internal val arabic = TextStyle(
     textDirection = TextDirection.Rtl, textAlign = TextAlign.Start, localeList = LocaleList("ar"),
 )
 
+@Composable
+fun HajjCard(onClick: () -> Unit) = EntryCard(
+    painterResource(R.drawable.ic_kaaba), stringResource(R.string.hajj_title), stringResource(R.string.hajj_card), onClick,
+)
+
 /** Carte d'entrée vers le guide. */
 @Composable
 fun GuideCard(onClick: () -> Unit) = EntryCard(
@@ -97,9 +104,9 @@ fun EntryCard(icon: Painter, title: String, summary: String, onClick: () -> Unit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GuideScreen(school: School, onBack: () -> Unit) {
+fun GuideScreen(file: String, @StringRes title: Int, school: School, onBack: () -> Unit) {
     val context = LocalContext.current
-    val guide = remember { Guide.load(context) }
+    val guide = remember { Guide.load(context, file) }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     val lesson = guide.lessons.firstOrNull { it.id == openId }
     val back = { if (lesson != null) openId = null else onBack() }
@@ -108,7 +115,7 @@ fun GuideScreen(school: School, onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(lesson?.title ?: stringResource(R.string.guide_title)) },
+                title = { Text(lesson?.title ?: stringResource(title)) },
                 navigationIcon = {
                     IconButton(back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
                 },
@@ -134,7 +141,10 @@ private fun LessonList(guide: Guide, school: School, padding: PaddingValues, onO
         Modifier.padding(horizontal = 4.dp),
     )
     if (!guide.reviewed) Notice(stringResource(R.string.guide_unreviewed))
-    Panel { guide.lessons.forEach { NavRow(it.title, it.summary, it.image) { onOpen(it) } } }
+    guide.lessons.groupBy { it.section }.forEach { (section, lessons) ->
+        section?.let { SectionTitle(it, Modifier.padding(start = 4.dp, top = 6.dp)) }
+        Panel { lessons.forEach { NavRow(it.title, it.summary, it.image) { onOpen(it) } } }
+    }
     Small(stringResource(R.string.guide_sources) + "\n" + guide.sources.joinToString("\n"), Modifier.padding(horizontal = 4.dp))
 }
 
@@ -238,6 +248,8 @@ private fun StepContent(step: Step) {
         )
     }
     if (step.body.isNotEmpty()) Text(step.body, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyLarge)
+    step.counter?.let { key(it.id) { CounterBlock(it) } }
+    step.verse?.let { VerseBlock(it) }
     // Sans dessin pour l'étape, chaque texte montre la position dans laquelle on le dit.
     step.recitations.forEach { RecitationBlock(it, image = it.image.takeIf { step.images.isEmpty() }) }
     step.source?.let { Small(it, Modifier.padding(top = 12.dp)) }

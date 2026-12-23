@@ -25,6 +25,8 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isOff
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -88,6 +90,12 @@ class ScreensTest {
 
     private fun waitFor(text: String) = ui.waitUntil(10_000) { ui.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
 
+    /** Le lecteur suit l'horloge simulée, qui n'avance pas seule quand rien ne bouge à l'écran. */
+    private fun waitPlayer(condition: () -> Boolean) = ui.waitUntil(10_000) {
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
+        condition()
+    }
+
     private var player: ServiceController<PlaybackService>? = null
 
     @After fun stopPlayer() { player?.destroy() }
@@ -135,6 +143,7 @@ class ScreensTest {
         ui.onNodeWithText("Prière").performClick()
         shot("$theme-6-horaires")
         guide(theme)
+        hajj(theme)
         ui.onNodeWithText("Invocations").performScrollTo().performClick()
         shot("$theme-60-invocations")
         ui.onNodeWithText("Le soir").performClick()
@@ -300,6 +309,37 @@ class ScreensTest {
         waitFor("Prochaine prière")
     }
 
+    private fun hajj(theme: String) {
+        ui.onNodeWithText("Hajj et Omra").performScrollTo().performClick()
+        waitFor("Avant de partir")
+        shot("$theme-140-hajj")
+        ui.onNodeWithText("Entrer en ihram").performScrollTo().performClick()
+        repeat(2) { ui.onNodeWithText("Suivant").performClick(); ui.waitForIdle() }
+        waitFor("Étape 3 sur 6")
+        shot("$theme-141-ihram")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Les tours de la Kaaba").performScrollTo().performClick()
+        repeat(2) { ui.onNodeWithText("Suivant").performClick(); ui.waitForIdle() }
+        waitFor("Étape 3 sur 6")
+        for (n in 0..2) ui.onNodeWithContentDescription("Tours : $n sur 7", substring = true).performScrollTo().performClick()
+        shot("$theme-142-tours")
+        // Le compte survit à la fermeture du guide.
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Les tours de la Kaaba").performScrollTo().performClick()
+        repeat(2) { ui.onNodeWithText("Suivant").performClick(); ui.waitForIdle() }
+        ui.onNodeWithContentDescription("Tours : 3 sur 7", substring = true).assertExists()
+        ui.onNodeWithText("Remettre à zéro").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Tours : 0 sur 7", substring = true).assertExists()
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Le 9 : Arafat").performScrollTo()
+        shot("$theme-143-jours")
+        ui.onNodeWithText("Le 10 : le jour de l'Aïd").performScrollTo().performClick()
+        ui.waitForIdle()
+        shot("$theme-144-cailloux")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        waitFor("Horaires")
+    }
+
     private fun memorize(theme: String) {
         val playback = ui.activity.rafiq.playback
         ui.onNodeWithContentDescription("Effacer la recherche").performClick()
@@ -314,11 +354,7 @@ class ScreensTest {
         waitFor("Verset 1 sur 4")
         ui.onNodeWithText("Écouter ce verset").performScrollTo().performClick()
         // Le lecteur ne charge que ce verset, pas la sourate.
-        ui.waitUntil(10_000) {
-            // Rien ne bouge sur cet écran : sans cela, l'horloge simulée du lecteur resterait arrêtée.
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
-            playback.duration in 3600L..3750L
-        }
+        waitPlayer { playback.duration in 3600L..3750L }
         shot("$theme-132-apprendre")
         ui.onNodeWithText("Un mot sur deux").performScrollTo().performClick()
         ui.waitForIdle()
@@ -380,9 +416,24 @@ class ScreensTest {
         ui.onNodeWithText("Al-Fatiha").performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(hasContentDescription("Écouter")).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-91-fatiha")
+        val playback = ui.activity.rafiq.playback
         ui.onNodeWithContentDescription("Écouter").performClick()
-        ui.waitUntil(10_000) { ui.activity.rafiq.playback.duration > 0 }
+        waitPlayer { playback.duration > 0 }
+        // Toucher un verset le surligne et y place la lecture (3e verset : 20,25 s).
+        ui.onNode(hasText("3. le Tout Miséricordieux", substring = true) and hasClickAction()).performScrollTo().performClick()
+        waitPlayer { playback.position in 20_000L..24_000L }
+        waitPlayer { ui.onAllNodes(isSelected() and hasText("Tout Miséricordieux", substring = true)).fetchSemanticsNodes().size == 1 }
         shot("$theme-95-lecture")
+        // Quand l'audio avance, le surlignage le suit.
+        ui.runOnUiThread { playback.seekTo(37_500) }
+        waitPlayer { ui.onAllNodes(isSelected() and hasText("droit chemin", substring = true)).fetchSemanticsNodes().size == 1 }
+        shot("$theme-96-suivi")
+        ui.onNodeWithContentDescription("Vitesse de lecture : ×1").performClick()
+        waitFor("×1,25")
+        shot("$theme-97-vitesse")
+        ui.onNodeWithText("×0,75").performClick()
+        ui.onNodeWithContentDescription("Vitesse de lecture : ×0,75").assertExists()
+        assertEquals(.75f, playback.speed)
         ui.onNodeWithContentDescription("Retour").performClick()
 
         val search = "Nom ou numéro de sourate"

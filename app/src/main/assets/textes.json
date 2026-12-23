@@ -366,5 +366,29 @@
     "phonetic": "Dhahaba dh-dhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ'a llâh.",
     "meaning": "La soif est partie, les veines sont humides et la récompense est acquise, si Allah le veut.",
     "source": "Abou Daoud 2357"
+  },
+  {
+    "id": "rabbana_atina",
+    "title": "Entre les deux coins",
+    "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "phonetic": "Rabbanâ âtinâ fi d-dunyâ hasanatan wa fi l-âkhirati hasanatan wa qinâ ʿadhâba n-nâr.",
+    "meaning": "Seigneur, donne-nous un bien dans ce monde et un bien dans l'autre, et protège-nous du châtiment du Feu.",
+    "source": "Abou Daoud 1892 (voir Coran 2:201)"
+  },
+  {
+    "id": "safa_dhikr",
+    "title": "Sur Safa et sur Marwa",
+    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+    "phonetic": "Lâ ilâha illa llâhu wahdahu lâ sharîka lah, lahu l-mulku wa lahu l-hamdu wa huwa ʿalâ kulli shay'in qadîr. Lâ ilâha illa llâhu wahdah, anjaza waʿdah, wa nasara ʿabdah, wa hazama l-ahzâba wahdah.",
+    "meaning": "Pas de divinité digne d'adoration sauf Allah, Seul, sans associé. À Lui la royauté et la louange, et Il est capable de tout. Pas de divinité digne d'adoration sauf Allah, Seul. Il a tenu Sa promesse, secouru Son serviteur et vaincu seul les coalisés.",
+    "source": "Muslim 1218"
+  },
+  {
+    "id": "retour",
+    "title": "Au retour du voyage",
+    "arabic": "آيِبُونَ تَائِبُونَ عَابِدُونَ سَاجِدُونَ لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+    "phonetic": "Âyibûna tâ'ibûna ʿâbidûna sâjidûna li-rabbinâ hâmidûn. Sadaqa llâhu waʿdah, wa nasara ʿabdah, wa hazama l-ahzâba wahdah.",
+    "meaning": "Nous revenons, repentants, adorateurs, prosternés, et nous louons notre Seigneur. Allah a tenu Sa promesse, secouru Son serviteur et vaincu seul les coalisés.",
+    "source": "Bukhari 1797, Risala 28.21"
   }
 ]
