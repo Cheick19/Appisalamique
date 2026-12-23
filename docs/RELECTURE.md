@@ -1,5 +1,7 @@
 # Contenus religieux à faire relire
 
+**Dossier à remettre au relecteur** : `python3 tools/dossier_relecture.py SORTIE` écrit deux PDF, le dossier complet (tous les textes de l'application, numérotés, avec cases à cocher) et les questions seules (`tools/questions.json`). Demande Node avec Playwright, et Python avec pypdf. Garder le PDF envoyé : les numéros changent quand des textes sont ajoutés.
+
 Six ensembles : le programme quotidien, le guide de prière malikite, les invocations, le parcours « Apprendre l'islam », les 99 noms d'Allah et le Ramadan (plus bas).
 
 **Aucun de ces contenus n'a encore été validé.** Les références Bukhari, Muslim, Tirmidhi et Abou Daoud du tableau ont été comparées à une base de hadiths (numérotation de sunnah.com) : chaque numéro correspond bien au sujet. Restent à vérifier : al-Hakim et al-Bayhaqi pour Al-Kahf, les renvois au Coran, et la pertinence de chaque usage.

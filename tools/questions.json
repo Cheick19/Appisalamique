@@ -1,0 +1,64 @@
+[
+ {"theme":"Prière et ablutions","questions":[
+  ["Mains pendant la récitation","Le guide dit de laisser les bras le long du corps, et signale que certains malikites croisent les mains. Est-ce bien formulé ?",["A","Réciter la Fatiha"]],
+  ["Qounout","Il est placé dans la prière du Fajr, avant l'inclinaison, et permis après. Nous avons gardé la formule « wa ilayka nasʿâ ». L'emplacement et le texte sont-ils justes ?",["A","Le qounout (Fajr seulement)"]],
+  ["Basmala","Elle est omise avant la Fatiha dans la prière obligatoire. Faut-il mentionner l'autre avis ?",["B","Al-Fatiha"]],
+  ["Hauteur des mains au takbir","Les épaules (Risala) ou les oreilles (al-Akhdari). Que faut-il montrer ?",["A","Entrer en prière"]],
+  ["Descente en prosternation","Les mains se posent avant les genoux (Achmawiyya). Est-ce correct ?",["A","Se prosterner"]],
+  ["Index pendant le tachahhoud","Le mouvement de l'index est présenté comme permis. Al-Akhdari le recommande, la Risala rapporte plusieurs avis. Que faut-il dire ?",["A","S'asseoir et dire le tachahhoud"]],
+  ["Entre les orteils","Passer les doigts entre les orteils est présenté dans le lavage obligatoire des pieds (al-Akhdari). La Risala le dit facultatif. Que faut-il retenir ?",["A","Laver les pieds"]],
+  ["Saignements prolongés (istihada)","Le guide du grand lavage ne traite pas ce cas. Faut-il l'ajouter ?",["A","Quand le faire"]],
+  ["Femmes","Une posture plus resserrée et une voix plus basse, selon la Risala. Est-ce bien présenté ?",["A","Note de fin","La prière pas à pas"]],
+  ["Dessins des gestes","Les dessins sont volontairement sans visage. Montrent-ils les bons gestes, surtout l'essuyage de la tête, le lavage du pied, le tayammum, l'index et le salut final ?",["A","Essuyer la tête"]],
+  ["Rattrapage et prières facultatives","Al-Akhdari écrit que celui qui a des prières à rattraper laisse la plupart des prières surérogatoires. L'application propose Douha et Tarawih à tous. Faut-il les masquer quand il reste des prières à rattraper ?",null],
+  ["Prières délaissées volontairement","Le texte affiché sous les prières à rattraper est-il juste et suffisant ?",["L","Prières à rattraper"]],
+  ["Le mot « Dispensée »","Il sert à noter une prière non due, par exemple pendant les règles ou les suites de couches. Convient-il ?",null]
+ ]},
+ {"theme":"Invocations","questions":[
+  ["« Allâhumma bika… »","La fin suit la Risala : « an-nouchoûr » le matin, « al-masîr » le soir. Abou Daoud et Tirmidhi donnent d'autres variantes. Notre choix convient-il ?",["B","Par Toi nous atteignons le matin"]],
+  ["« La royauté appartient à Allah », le matin","Muslim ne détaille que la version du soir. Celle du matin vient de Hisn al-Muslim. Peut-on la garder ainsi ?",["B","La royauté appartient à Allah"]],
+  ["« Radîtou billâhi rabban… »","Nous ne l'avons pas mise, car la version consultée (Abou Daoud 5072) est jugée faible. Faut-il l'ajouter ?",null],
+  ["Ayat al-Kursi","Elle est proposée seulement au coucher. Faut-il l'ajouter le matin et le soir ?",["B","Ayat al-Kursi"]],
+  ["Quand commence « le soir » ?","L'application écrit « en fin de journée » et envoie son rappel 30 minutes après Asr. Est-ce le bon moment ?",null],
+  ["Version courte","Pour les débutants, nous avons choisi quelques textes, marqués « version courte » dans la partie C. Ce choix convient-il ?",null]
+ ]},
+ {"theme":"Leçons","questions":[
+  ["Le mariage","La leçon dit qu'on ne marie personne de force (Bukhari 5136). La Risala donne au père un droit de contrainte dans certains cas. La formulation convient-elle ?",["D","Le mariage"]],
+  ["Jeûne interrompu par oubli","La leçon donne le rattrapage de l'école malikite et mentionne l'autre avis (Bukhari 1933). Est-ce clair et juste ?",["D","J'ai mangé par oubli"]],
+  ["Le voyage","La distance est arrondie à « environ 80 km » et le séjour est de quatre jours. Ces repères sont-ils bons ?",["D","À partir de quand ?","Le voyage"]],
+  ["La tenue","Pour la femme, tout sauf le visage et les mains ; pour l'homme, entre le nombril et les genoux. Est-ce bien présenté ?",["D","S'habiller"]],
+  ["Toucher le Coran","La leçon demande l'état d'ablution. Faut-il préciser le cas de l'élève, et celui du téléphone ?",["D","Un plan simple"]],
+  ["Jésus (ʿIssa)","La leçon parle de son élévation et de son retour avant la fin des temps. Est-ce bien formulé pour un débutant ?",["D","Ce que croient les musulmans"]],
+  ["Saluer les non-musulmans","La Risala déconseille de saluer le premier un juif ou un chrétien. La leçon n'en parle pas. Faut-il en parler, et comment ?",["D","Avec les non-musulmans"]],
+  ["Violence dans le couple","La leçon conseille de se mettre à l'abri. Est-ce bien dit ?",["D","Quand ça va mal"]],
+  ["Vie du Prophète ﷺ","Certaines dates et certains récits viennent de connaissances générales, sans référence précise. Voyez-vous une erreur ?",["D","Un enfant de La Mecque"]]
+ ]},
+ {"theme":"Noms d'Allah","questions":[
+  ["La liste","C'est celle de Tirmidhi 3507, version jugée faible, et l'application le dit. Faut-il la garder ou en suivre une autre ?",["L","Liste des 99 noms"]],
+  ["Noms opposés","Faut-il dire que certains noms se citent ensemble, comme al-Mouʿizz et al-Moudhill, ou ad-Dârr et an-Nâfiʿ ?",null],
+  ["Sens et conseils","Nous avons rédigé nous-mêmes les sens et les conseils. Certains vous paraissent-ils inexacts ?",["E","Allah"]]
+ ]},
+ {"theme":"Ramadan, jeûne et zakat","questions":[
+  ["Fin du souhour","Elle est affichée à l'heure exacte du Fajr calculé, sans marge. Faut-il ajouter quelques minutes de prudence ?",null],
+  ["Retard de rattrapage","L'application demande un moudd de nourriture par jour quand le Ramadan suivant arrive (Risala 23.05). Est-ce bien présenté ?",["H","Retard de rattrapage"]],
+  ["Seuil de la zakat","Il est calculé sur 85 g d'or, et le seuil plus bas de l'argent-métal est signalé. Est-ce le bon choix ?",["H","Zakat : remarque générale"]],
+  ["Or porté et dettes","Les bijoux portés ne sont pas comptés. Les dettes ne sont enlevées que si les autres biens ne peuvent pas les couvrir. Est-ce juste ?",["H","Zakat : or et argent-métal"]],
+  ["Jeûnes facultatifs","En école malikite, faut-il masquer les jours blancs et les six jours de chawwal, ou garder la mention des avis différents ?",["F","Jeûne des jours blancs (13, 14, 15)"]]
+ ]},
+ {"theme":"Hajj et Omra","questions":[
+  ["Trois façons de faire","L'ifrad est présenté comme préféré chez les malikites (Risala 28.16). Est-ce juste ?",["K","Trois façons de faire le Hajj"]],
+  ["Lavage de l'ihram","Nous n'avons pas indiqué s'il est obligatoire ou recommandé. Que faut-il écrire ?",["K","Se laver"]],
+  ["Interdits de l'ihram","Parapluie, montre, lunettes et savon parfumé sont des précisions pratiques sans source. Sont-elles justes ?",["K","Ce qui devient interdit"]],
+  ["Fin de la talbiya","Elle s'arrête à Arafat selon la Risala, et l'autre avis (Bukhari 1685) est signalé. Est-ce clair ?",["K","Partir après le lever du soleil"]],
+  ["Parfum le 10","Il est évité jusqu'aux tours, présenté comme l'avis malikite, alors que Bukhari 1754 rapporte le contraire. Avez-vous une source malikite à indiquer ?",["K","Se raser ou couper"]],
+  ["Femmes","Les règles, la tenue, la marche sans courir et le voyage sans proche parent : est-ce juste et bien dit ?",["K","Avec les règles"]]
+ ]},
+ {"theme":"Choix généraux","questions":[
+  ["Traduction du Coran","L'application utilise la traduction de Rachid Maach (QuranEnc.com), assez explicative. Convient-elle à des débutants francophones ?",null],
+  ["Lecture du Coran","Le texte et la récitation suivent Hafs. Faut-il proposer Warsh, très présente dans les pays malikites ?",null],
+  ["Horaires de prière","Les méthodes de calcul par pays et la règle des nuits courtes conviennent-elles à votre mosquée ?",null],
+  ["Al-Kahf le vendredi","L'application la propose en disant que le hadith est discuté. Faut-il la garder ?",["F","Lire la sourate Al-Kahf"]],
+  ["Objectif de prière","L'application propose des objectifs comme « Prier 10 prières à l'heure » dans la semaine, en rappelant que les cinq prières de chaque jour restent obligatoires. Cette idée convient-elle ?",["L","Objectif de la semaine"]],
+  ["Un sujet manquant","Y a-t-il un sujet important que l'application devrait traiter, ou un contenu qu'il vaudrait mieux retirer ?",null]
+ ]}
+]
