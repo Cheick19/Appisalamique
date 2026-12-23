@@ -8,10 +8,12 @@ import app.rafiq.alarm.PrayerScheduler
 import app.rafiq.data.ActDone
 import app.rafiq.data.FastLog
 import app.rafiq.data.FastStatus
+import app.rafiq.data.MemoRow
 import app.rafiq.data.PrayerLog
 import app.rafiq.data.PrayerStatus
 import app.rafiq.data.ReadingPlan
 import app.rafiq.domain.Act
+import app.rafiq.domain.Memo
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.Settings
 import app.rafiq.rafiq
@@ -35,6 +37,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val store = app.rafiq.settings
     private val journal = app.rafiq.journal
     private val fasts = app.rafiq.fasts
+    private val memoTable = app.rafiq.memos
     private val whileVisible = SharingStarted.WhileSubscribed(5_000)
 
     /** null tant que les réglages ne sont pas lus, pour ne pas afficher l'accueil à tort. */
@@ -92,6 +95,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun makeUpFast() = viewModelScope.launch { fasts.makeUpOne() }
 
     fun setFastsToMakeUp(total: Int) = viewModelScope.launch { fasts.setRemaining(total) }
+
+    val memos = memoTable.all().map { rows ->
+        rows.associate { it.surah to Memo(it.surah, it.verses, it.level, it.review?.let(LocalDate::ofEpochDay)) }
+    }.stateIn(viewModelScope, whileVisible, emptyMap())
+
+    fun saveMemo(m: Memo) = viewModelScope.launch { memoTable.save(MemoRow(m.surah, m.verses, m.level, m.review?.toEpochDay())) }
+
+    fun removeMemo(surah: Int) = viewModelScope.launch { memoTable.remove(surah) }
 
     val readingPlan = store.readingPlan.stateIn(viewModelScope, whileVisible, null)
 

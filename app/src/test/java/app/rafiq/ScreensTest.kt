@@ -17,6 +17,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -43,7 +45,9 @@ import app.rafiq.audio.PlaybackService
 import app.rafiq.domain.Act
 import app.rafiq.domain.ReminderTime
 import app.rafiq.domain.Settings
+import android.os.Looper
 import java.io.File
+import java.time.Duration
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -126,6 +130,7 @@ class ScreensTest {
         names(theme)
         ramadan(theme)
         quran(theme)
+        memorize(theme)
 
         ui.onNodeWithText("Prière").performClick()
         shot("$theme-6-horaires")
@@ -295,6 +300,58 @@ class ScreensTest {
         waitFor("Prochaine prière")
     }
 
+    private fun memorize(theme: String) {
+        val playback = ui.activity.rafiq.playback
+        ui.onNodeWithContentDescription("Effacer la recherche").performClick()
+        waitFor("Mémoriser le Coran")
+        shot("$theme-130-coran")
+        ui.onNodeWithText("Mémoriser le Coran").performClick()
+        waitFor("Choisir une sourate")
+        shot("$theme-131-liste")
+        val list = ui.onNode(hasScrollToNodeAction())
+        list.performScrollToNode(hasText("Al-Ikhlas"))
+        ui.onNodeWithText("Al-Ikhlas").performClick()
+        waitFor("Verset 1 sur 4")
+        ui.onNodeWithText("Écouter ce verset").performScrollTo().performClick()
+        // Le lecteur ne charge que ce verset, pas la sourate.
+        ui.waitUntil(10_000) {
+            // Rien ne bouge sur cet écran : sans cela, l'horloge simulée du lecteur resterait arrêtée.
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(20))
+            playback.duration in 3600L..3750L
+        }
+        shot("$theme-132-apprendre")
+        ui.onNodeWithText("Un mot sur deux").performScrollTo().performClick()
+        ui.waitForIdle()
+        shot("$theme-133-moitie")
+        ui.onNodeWithText("Je le sais").performClick()
+        waitFor("Verset 2 sur 4")
+        ui.waitUntil(10_000) { playback.current == null }
+        for (n in 2..4) {
+            ui.onNodeWithText("Je le sais").performClick()
+            waitFor(if (n < 4) "Récitez les versets 1 à $n" else "Récitez toute la sourate")
+            if (n == 3) shot("$theme-134-enchainer")
+            repeat(n) { ui.onNodeWithText("Montrer le verset suivant").performClick() }
+            if (n < 4) ui.onNodeWithText("Verset suivant").performClick()
+        }
+        waitFor("Comment était-ce ?")
+        shot("$theme-135-reciter")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("À réviser aujourd'hui")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Aujourd'hui").performClick()
+        ui.onNodeWithText("À réviser : Al-Ikhlas").performScrollTo()
+        shot("$theme-136-carte")
+        ui.onNodeWithText("À réviser : Al-Ikhlas").performClick()
+        waitFor("Récitez toute la sourate")
+        repeat(4) { ui.onNodeWithText("Montrer le verset suivant").performClick() }
+        ui.onNodeWithText("Sans erreur").performClick()
+        waitFor("Apprises")
+        ui.onNodeWithText("Prochaine révision", substring = true).assertExists()
+        shot("$theme-137-apprises")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Prochaine prière")
+    }
+
     private fun names(theme: String) {
         val today = hasText("Nom du jour", substring = true)
         ui.onNode(today).performScrollTo()
@@ -317,8 +374,9 @@ class ScreensTest {
 
     private fun quran(theme: String) {
         ui.onNodeWithText("Lire un peu de Coran").performScrollTo().performClick()
-        waitFor("Al-Fatiha")
+        waitFor("Mémoriser le Coran")
         shot("$theme-90-coran")
+        ui.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Al-Fatiha"))
         ui.onNodeWithText("Al-Fatiha").performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(hasContentDescription("Écouter")).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-91-fatiha")

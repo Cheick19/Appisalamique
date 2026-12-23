@@ -88,6 +88,12 @@ fun RafiqRoot(model: MainViewModel) {
         var showGuide by rememberSaveable { mutableStateOf(false) }
         var showCourse by rememberSaveable { mutableStateOf(false) }
         var showRamadan by rememberSaveable { mutableStateOf(false) }
+        // Mémorisation : fermée, ouverte sur la liste, ou sur une sourate à réviser.
+        var showMemorize by rememberSaveable { mutableStateOf(false) }
+        var memorizeSurah by rememberSaveable { mutableStateOf<Int?>(null) }
+        val openMemorize = { id: Int? -> memorizeSurah = id; showMemorize = true }
+        val memos by model.memos.collectAsStateWithLifecycle()
+        val today = now.atZone(settings.place.zone).toLocalDate()
         val fastsToMakeUp by model.fastsToMakeUp.collectAsStateWithLifecycle()
         // Nom d'Allah ouvert depuis la carte du jour.
         var name by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -98,9 +104,9 @@ fun RafiqRoot(model: MainViewModel) {
         var verse by rememberSaveable { mutableIntStateOf(1) }
         val openSurah = { id: Int, from: Int -> surah = id; verse = from }
         val lastRead by model.lastRead.collectAsStateWithLifecycle()
-        val readingPlan = @Composable {
+        val readingPlan = @Composable { compact: Boolean ->
             val plan by model.readingPlan.collectAsStateWithLifecycle()
-            ReadingPlanPanel(plan, lastRead, { model.setReadingPlan(it) }, openSurah)
+            ReadingPlanPanel(compact, plan, lastRead, { model.setReadingPlan(it) }, openSurah)
         }
 
         // Écran des invocations : fermé, ouvert sur la liste, ou ouvert sur un acte du programme.
@@ -114,6 +120,7 @@ fun RafiqRoot(model: MainViewModel) {
             showSettings = false
             showGuide = false
             showCourse = false
+            showMemorize = false
             name = null
             surah = null
             tab = Tab.TODAY
@@ -138,6 +145,10 @@ fun RafiqRoot(model: MainViewModel) {
             CourseScreen(lessonsDone, model::finishLesson, onBack = { showCourse = false })
             return@Surface
         }
+        if (showMemorize) {
+            MemorizeScreen(memorizeSurah, memos, today, { model.saveMemo(it) }, { model.removeMemo(it) }, onBack = { showMemorize = false })
+            return@Surface
+        }
         name?.let {
             val known by model.namesKnown.collectAsStateWithLifecycle()
             NamesScreen(it, known, model::setNameKnown, onBack = { name = null })
@@ -158,7 +169,7 @@ fun RafiqRoot(model: MainViewModel) {
                 onSetRemaining = { model.setFastsToMakeUp(it) },
                 onSettings = { showSettings = true },
                 onBack = { showRamadan = false; screens.removeState("ramadan") },
-                readingPlan = readingPlan,
+                readingPlan = { readingPlan(false) },
             )
         }
         if (showRamadan) return@Surface
@@ -204,6 +215,7 @@ fun RafiqRoot(model: MainViewModel) {
                             onName = { name = it },
                             fastsToMakeUp = fastsToMakeUp.total,
                             onRamadan = { showRamadan = true },
+                            review = { ReviewCard(memos, today, openMemorize) },
                             onKahf = { openSurah(18, 1) },
                         )
                         Tab.PRAYER -> TimesScreen(
@@ -213,7 +225,7 @@ fun RafiqRoot(model: MainViewModel) {
                             onInvocations = { openInvocations(null) },
                         )
                         Tab.QURAN -> {
-                            QuranScreen(lastRead, openSurah, readingPlan)
+                            QuranScreen(lastRead, openSurah, onMemorize = { openMemorize(null) }, { readingPlan(true) })
                         }
                         Tab.TRACKING -> TrackingScreen(
                             now, day, settings, logs, remaining,

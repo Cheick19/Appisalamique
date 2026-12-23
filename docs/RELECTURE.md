@@ -153,3 +153,10 @@ Textes dans `strings.xml` (`ramadan_…`, `fast…`, `zakat_…`), calculs dans 
 8. **Zakat de fin de jeûne** : rappelée du 28 Ramadan au jour de l'Aïd (Bukhari 1503).
 9. **Nuit du Destin** : proposée chaque soir à partir du 20 au soir (Bukhari 2020).
 10. **Invocation de l'iftar** : Abou Daoud 2357 (jugé bon) ; celle du numéro 2358, jugée faible, n'est pas proposée.
+
+## Mémorisation du Coran
+
+1. **Découpe audio** : `assets/coran/versets.json` donne le début et la fin de chaque verset pour les 7 sourates fournies avec l'application (1, 97, 103, 108, 110, 112, 113). Relevés d'après les silences et contrôlés par la durée de chaque verset ; à écouter en entier par une personne qui connaît ces sourates.
+2. **Autres sourates (78 à 114)** : écoute de la sourate entière, faute de repères vérifiés.
+3. **Révisions** : 1, 3, 7, 14 puis 30 jours. C'est une aide pour la mémoire, présentée comme telle.
+4. **Hadiths cités** : Bukhari 5027, 5033 et 4937.

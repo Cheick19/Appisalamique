@@ -17,8 +17,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.rafiq.R
@@ -28,11 +30,16 @@ import app.rafiq.data.VersePlace
 
 private val durations = listOf(30, 60, 120, 240)
 
-/** Lire tout le Coran, une partie par jour. Aucun retard n'est affiché : on reprend là où l'on s'est arrêté. */
+/** [compact] : une seule ligne tant qu'aucun plan n'est choisi. Lire tout le Coran, une partie par jour. Aucun retard n'est affiché : on reprend là où l'on s'est arrêté. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun ReadingPlanPanel(plan: ReadingPlan?, lastRead: Pair<Int, Int>?, onPlan: (ReadingPlan?) -> Unit, onRead: (Int, Int) -> Unit) {
+fun ReadingPlanPanel(compact: Boolean, plan: ReadingPlan?, lastRead: Pair<Int, Int>?, onPlan: (ReadingPlan?) -> Unit, onRead: (Int, Int) -> Unit) {
     val quran = rememberQuran() ?: return
+    var open by rememberSaveable { mutableStateOf(!compact) }
+    if (plan == null && !open) {
+        EntryCard(painterResource(R.drawable.ic_book), stringResource(R.string.plan_title), stringResource(R.string.plan_summary)) { open = true }
+        return
+    }
     var stopping by remember { mutableStateOf(false) }
     if (stopping) AlertDialog(
         onDismissRequest = { stopping = false },

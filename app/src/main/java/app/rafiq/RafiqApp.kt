@@ -14,6 +14,7 @@ class RafiqApp : Application() {
     private val database by lazy { Room.databaseBuilder(this, RafiqDatabase::class.java, "rafiq.db").build() }
     val journal by lazy { database.journal() }
     val fasts by lazy { database.fasts() }
+    val memos by lazy { database.memos() }
 
     val playback by lazy { Playback(this) }
     val quranFiles by lazy { QuranFiles(this) }

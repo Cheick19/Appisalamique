@@ -123,20 +123,24 @@ class RamadanTest {
         db.close()
     }
 
-    @Test fun `updating the app keeps the prayer journal`() = runBlocking {
-        val name = "ancienne.db"
-        val v1 = JSONObject(File("schemas/app.rafiq.data.RafiqDatabase/1.json").readText()).getJSONObject("database")
-        context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null).use { old ->
-            val tables = v1.getJSONArray("entities")
-            for (i in 0 until tables.length()) tables.getJSONObject(i).let {
-                old.execSQL(it.getString("createSql").replace("\${TABLE_NAME}", it.getString("tableName")))
+    @Test fun `updating the app keeps the journal`() = runBlocking {
+        for (version in 1..2) {
+            val name = "ancienne$version.db"
+            val schema = JSONObject(File("schemas/app.rafiq.data.RafiqDatabase/$version.json").readText()).getJSONObject("database")
+            context.openOrCreateDatabase(name, Context.MODE_PRIVATE, null).use { old ->
+                val tables = schema.getJSONArray("entities")
+                for (i in 0 until tables.length()) tables.getJSONObject(i).let {
+                    old.execSQL(it.getString("createSql").replace("\${TABLE_NAME}", it.getString("tableName")))
+                }
+                old.execSQL("INSERT INTO PrayerLog VALUES (10, 'FAJR', 'MISSED')")
+                if (version == 2) old.execSQL("INSERT INTO FastLog VALUES (5, 'FASTED')")
+                old.version = version
             }
-            old.execSQL("INSERT INTO PrayerLog VALUES (10, 'FAJR', 'MISSED')")
-            old.version = 1
+            val db = Room.databaseBuilder(context, RafiqDatabase::class.java, name).allowMainThreadQueries().build()
+            assertEquals(1, db.journal().missedCounts().first().single().count)
+            assertEquals(version - 1, db.fasts().logs().first().size)
+            assertEquals(0, db.memos().all().first().size)
+            db.close()
         }
-        val db = Room.databaseBuilder(context, RafiqDatabase::class.java, name).allowMainThreadQueries().build()
-        assertEquals(1, db.journal().missedCounts().first().single().count)
-        assertEquals(emptyList<FastLog>(), db.fasts().logs().first())
-        db.close()
     }
 }

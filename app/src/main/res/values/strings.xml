@@ -304,6 +304,7 @@
     <string name="fasts_make_up_maliki">École malikite : celui qui n\'a pas rattrapé quand arrive le Ramadan suivant donne en plus un moudd de nourriture par jour (Risala 23.05). En cas d\'empêchement, demandez à votre imam.</string>
     <string name="ramadan_unreviewed">Version d\'essai : ces explications n\'ont pas encore été relues par une personne qualifiée. Pour une question de santé, demandez aussi l\'avis de votre médecin.</string>
     <string name="plan_title">Lire tout le Coran</string>
+    <string name="plan_summary">Une partie par jour, à votre rythme</string>
     <string name="plan_intro">Une partie par jour, à votre rythme. En combien de temps ?</string>
     <string name="plan_month">1 mois</string>
     <string name="plan_months">%1$d mois</string>
@@ -337,6 +338,48 @@
     <string name="zakat_detail">Total compté : %1$s. Seuil : %2$s.</string>
     <string name="zakat_note">Ce calcul est une aide, pas un avis religieux. Certains savants calculent le seuil sur l\'argent-métal, plus bas : des montants sous le seuil de l\'or peuvent alors être concernés. L\'argent qu\'on vous doit se compte quand vous le recevez. Pour les récoltes, le bétail, les loyers ou les placements, demandez à votre imam.</string>
     <string name="zakat_source">Sources : Risala 25.01 à 25.08 (école malikite) ; Abou Daoud 1573.</string>
+    <string name="memo_title">Mémoriser le Coran</string>
+    <string name="memo_summary">Apprendre, se tester, réviser</string>
+    <string name="memo_intro">Un verset après l\'autre, à votre rythme. L\'application vous propose ensuite de réviser, de plus en plus rarement.</string>
+    <string name="memo_sources">« Le meilleur d\'entre vous est celui qui apprend le Coran et l\'enseigne » (Bukhari 5027). Le Prophète ﷺ a recommandé de l\'entretenir, car il s\'échappe vite (Bukhari 5033). Celui qui peine a une double récompense (Bukhari 4937).</string>
+    <string name="memo_teacher">Dès que possible, récitez devant une personne qui lit bien le Coran : l\'application ne vous entend pas et ne corrige pas la prononciation. Les délais de révision sont une aide pour la mémoire, pas une règle religieuse.</string>
+    <string name="memo_due">À réviser aujourd\'hui</string>
+    <string name="memo_due_d">Récitez-la de mémoire</string>
+    <string name="memo_learning">En cours</string>
+    <string name="memo_progress">Versets appris : %1$d sur %2$d</string>
+    <string name="memo_known">Apprises</string>
+    <string name="memo_next">Prochaine révision : %1$s</string>
+    <string name="memo_choose">Choisir une sourate</string>
+    <plurals name="verses"><item quantity="one">%1$d verset</item><item quantity="other">%1$d versets</item></plurals>
+    <string name="memo_with_clips">%1$s · écoute verset par verset</string>
+    <string name="memo_review_card">À réviser : %1$s</string>
+    <string name="memo_review_card_d">Récitez-la de mémoire</string>
+    <string name="memo_due_count">%1$d sourates vous attendent</string>
+    <string name="memo_verse">Verset %1$d sur %2$d</string>
+    <string name="memo_see">Voir</string>
+    <string name="memo_half">Un mot sur deux</string>
+    <string name="memo_hidden">Cacher</string>
+    <string name="memo_hidden_verse">Verset %1$d caché. Touchez pour le montrer</string>
+    <string name="memo_listen">Écouter ce verset</string>
+    <plurals name="times"><item quantity="one">%1$d fois</item><item quantity="other">%1$d fois</item></plurals>
+    <string name="memo_whole_audio">Pour cette sourate, l\'écoute se fait en entier.</string>
+    <string name="memo_steps">1. Écoutez en suivant le texte.\n2. Répétez à voix haute.\n3. Cachez les mots et récitez.</string>
+    <string name="memo_know">Je le sais</string>
+    <string name="memo_next_verse">Verset suivant</string>
+    <string name="memo_recite">Récitez les versets 1 à %1$d</string>
+    <string name="memo_recite_all">Récitez toute la sourate</string>
+    <string name="memo_recite_d">De mémoire et à voix haute. Montrez ensuite chaque verset pour vérifier.</string>
+    <string name="memo_show_next">Montrer le verset suivant</string>
+    <string name="memo_back_to">Revoir le verset %1$d</string>
+    <string name="memo_relearn">Revoir verset par verset</string>
+    <string name="memo_how">Comment était-ce ?</string>
+    <string name="memo_good">Sans erreur</string>
+    <string name="memo_hesitant">Avec des hésitations</string>
+    <string name="memo_again">À retravailler</string>
+    <plurals name="memo_in_days"><item quantity="one">revoir dans %1$d jour</item><item quantity="other">revoir dans %1$d jours</item></plurals>
+    <string name="memo_forget">Retirer cette sourate</string>
+    <string name="memo_forget_d">Votre avancement pour %1$s sera effacé.</string>
+    <string name="memo_forget_yes">Retirer</string>
     <string name="guide_title">Apprendre à prier</string>
     <string name="guide_card">Ablutions, gestes et paroles, pas à pas</string>
     <string name="guide_school">Ce guide suit l\'école malikite.</string>

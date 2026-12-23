@@ -94,7 +94,7 @@ private fun List<Surah>.matching(query: String): List<Surah> {
 }
 
 @Composable
-fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit, readingPlan: @Composable () -> Unit) {
+fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit, onMemorize: () -> Unit, readingPlan: @Composable () -> Unit) {
     val quran = rememberQuran() ?: return
     var query by rememberSaveable { mutableStateOf("") }
     val found = remember(query) { quran.surahs.matching(query) }
@@ -118,6 +118,11 @@ fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit, readingPl
                     painterResource(R.drawable.ic_book), stringResource(R.string.quran_resume),
                     stringResource(R.string.quran_place, quran.surah(id).name, verse),
                 ) { onOpen(id, verse) }
+            }
+            if (query.isBlank()) item {
+                Box(Modifier.padding(top = 12.dp)) {
+                    EntryCard(painterResource(R.drawable.ic_school), stringResource(R.string.memo_title), stringResource(R.string.memo_summary), onMemorize)
+                }
             }
             if (query.isBlank()) item { Box(Modifier.padding(vertical = 12.dp)) { readingPlan() } }
             if (found.isEmpty()) item { Text(stringResource(R.string.quran_none), Modifier.padding(4.dp)) }

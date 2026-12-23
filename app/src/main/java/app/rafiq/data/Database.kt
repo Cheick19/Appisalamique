@@ -36,6 +36,10 @@ data class FastLog(@PrimaryKey val epochDay: Long, val status: FastStatus)
 @Entity
 data class FastBacklog(val count: Int, @PrimaryKey val id: Int = 0)
 
+/** Sourate apprise par cœur, voir [app.rafiq.domain.Memo]. [review] : jour de la prochaine révision. */
+@Entity
+data class MemoRow(@PrimaryKey val surah: Int, val verses: Int, val level: Int, val review: Long?)
+
 data class MissedCount(val prayer: Prayer, val count: Int)
 
 @Dao
@@ -126,11 +130,24 @@ abstract class FastDao {
     open suspend fun setRemaining(total: Int) = setBacklog(FastBacklog((total - missed().size).coerceAtLeast(0)))
 }
 
+@Dao
+interface MemoDao {
+    @Query("SELECT * FROM MemoRow")
+    fun all(): Flow<List<MemoRow>>
+
+    @Upsert
+    suspend fun save(row: MemoRow)
+
+    @Query("DELETE FROM MemoRow WHERE surah = :surah")
+    suspend fun remove(surah: Int)
+}
+
 @Database(
-    entities = [PrayerLog::class, ActDone::class, Backlog::class, FastLog::class, FastBacklog::class],
-    version = 2, autoMigrations = [AutoMigration(1, 2)],
+    entities = [PrayerLog::class, ActDone::class, Backlog::class, FastLog::class, FastBacklog::class, MemoRow::class],
+    version = 3, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3)],
 )
 abstract class RafiqDatabase : RoomDatabase() {
     abstract fun journal(): JournalDao
     abstract fun fasts(): FastDao
+    abstract fun memos(): MemoDao
 }

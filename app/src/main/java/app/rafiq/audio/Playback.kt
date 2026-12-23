@@ -31,14 +31,21 @@ class Playback(private val context: Context) {
     val position get() = controller?.currentPosition ?: 0L
     val duration get() = controller?.duration?.takeIf { it != C.TIME_UNSET } ?: 0L
 
-    fun toggle(uri: String, title: String) {
+    /** Un verset, lu [times] fois. L'adresse porte le verset après « # » : le lecteur de fichiers l'ignore. */
+    fun clipId(uri: String, verse: Int, times: Int) = "$uri#$verse-$times"
+
+    fun toggleClip(id: String, title: String, clip: LongRange, times: Int) = toggle(id, title, clip, times)
+
+    fun toggle(uri: String, title: String) = toggle(uri, title, null, 1)
+
+    private fun toggle(uri: String, title: String, clip: LongRange?, times: Int) {
         val c = controller
         when {
-            current != uri || c == null -> start(uri, title)
+            current != uri || c == null -> start(uri, title, clip, times)
             playing -> c.pause()
             else -> {
                 if (c.playbackState == Player.STATE_IDLE) c.prepare()
-                if (c.playbackState == Player.STATE_ENDED) c.seekTo(0)
+                if (c.playbackState == Player.STATE_ENDED) c.seekTo(0, 0)
                 c.play()
             }
         }
@@ -60,24 +67,35 @@ class Playback(private val context: Context) {
         controller?.run { stop(); clearMediaItems() }
     }
 
-    private var pending: MediaItem? = null
+    /** Arrête la récitation [track], entière ou par verset. */
+    fun stopAll(track: String) { current?.let { if ("/$track." in it) stop(it) } }
 
-    private fun start(uri: String, title: String) {
+    private class Pending(val item: MediaItem, val times: Int)
+
+    private var pending: Pending? = null
+
+    private fun start(uri: String, title: String, clip: LongRange?, times: Int) {
         current = uri
         failed = false
-        pending = MediaItem.Builder().setMediaId(uri)
-            .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist(RECITER).build()).build()
+        val item = MediaItem.Builder().setMediaId(uri)
+            .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist(RECITER).build())
+        if (clip != null) item.setClippingConfiguration(
+            MediaItem.ClippingConfiguration.Builder().setStartPositionMs(clip.first).setEndPositionMs(clip.last).build(),
+        )
+        pending = Pending(item.build(), times)
         if (controller != null) playPending() else connect()
     }
 
     private fun playPending() {
-        val item = pending ?: return
+        val next = pending ?: return
         val c = controller ?: return
         pending = null
         // L'écran a pu être quitté pendant la connexion.
-        if (current != item.mediaId) return
+        if (current != next.item.mediaId) return
         applyRepeat(c)
-        c.setMediaItem(item)
+        // Un verset a son propre nombre de répétitions.
+        if (next.item.clippingConfiguration != MediaItem.ClippingConfiguration.UNSET) c.repeatMode = Player.REPEAT_MODE_OFF
+        c.setMediaItems(List(next.times) { next.item })
         c.prepare()
         c.play()
     }

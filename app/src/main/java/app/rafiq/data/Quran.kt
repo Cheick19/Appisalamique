@@ -44,6 +44,7 @@ class Quran private constructor(
     val surahs: List<Surah>,
     private val text: Map<Int, List<String>>,
     private val french: List<List<Meaning>>,
+    private val clips: Map<Int, List<LongRange>>,
 ) {
     fun surah(id: Int) = surahs[id - 1]
 
@@ -63,6 +64,9 @@ class Quran private constructor(
 
     /** Traduction de Rachid Maach (assets/coran/traduction.json) : QuranEnc interdit aussi de la modifier. */
     fun meanings(id: Int) = french[id - 1]
+
+    /** Début et fin de chaque verset (en ms) dans la récitation fournie, null si elles n'ont pas été relevées. */
+    fun clips(id: Int): List<LongRange>? = clips[id]
 
     /** Tanzil place la basmala en tête du premier verset : on la sépare pour l'affichage, sans rien changer. */
     fun verses(id: Int): Verses {
@@ -84,7 +88,12 @@ class Quran private constructor(
             val french = JSONObject(context.asset("coran/traduction.json")).getJSONArray("surahs").arrays().map { surah ->
                 surah.arrays().map { Meaning(it.getString(0), if (it.length() > 1) it.getString(1) else null) }
             }
-            Quran(surahs, text, french).also { loaded = it }
+            val clips = JSONObject(context.asset("coran/versets.json")).let { json ->
+                json.keys().asSequence().associate { id ->
+                    id.toInt() to json.getJSONArray(id).arrays().map { it.getLong(0)..it.getLong(1) }
+                }
+            }
+            Quran(surahs, text, french, clips).also { loaded = it }
         }
     }
 }

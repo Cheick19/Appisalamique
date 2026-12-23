@@ -81,6 +81,7 @@ fun TodayScreen(
     onName: (Int) -> Unit,
     fastsToMakeUp: Int,
     onRamadan: () -> Unit,
+    review: @Composable () -> Unit,
     onKahf: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
@@ -114,6 +115,7 @@ fun TodayScreen(
         }
 
         RamadanCard(now, settings, fastsToMakeUp, onRamadan)
+        review()
         if (settings.profile == Profile.NEW_MUSLIM) GuideCard(onGuide)
         CourseCard(lessonsDone, onCourse)
         NameCard(civilDate, onName)
