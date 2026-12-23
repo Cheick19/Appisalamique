@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.rafiq.domain.Place
 import app.rafiq.domain.Act
@@ -20,7 +21,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.time.ZoneId
 
-private val Context.dataStore by preferencesDataStore("settings")
+internal val Context.dataStore by preferencesDataStore("settings")
 
 class SettingsStore(private val context: Context) {
     val settings: Flow<Settings> = context.dataStore.data.map(::read)
@@ -34,6 +35,11 @@ class SettingsStore(private val context: Context) {
     val showTranslation: Flow<Boolean> = context.dataStore.data.map { it[TRANSLATION] ?: true }
 
     suspend fun setShowTranslation(show: Boolean) { context.dataStore.edit { it[TRANSLATION] = show } }
+
+    /** Leçons du parcours déjà suivies. */
+    val lessonsDone: Flow<Set<String>> = context.dataStore.data.map { it[LESSONS].orEmpty() }
+
+    suspend fun addLesson(id: String) { context.dataStore.edit { it[LESSONS] = it[LESSONS].orEmpty() + id } }
 
     /** Dernière lecture du Coran : sourate et verset. */
     val lastRead: Flow<Pair<Int, Int>?> = context.dataStore.data.map { p -> p[READ_SURAH]?.let { it to (p[READ_VERSE] ?: 1) } }
@@ -105,6 +111,7 @@ class SettingsStore(private val context: Context) {
         val ZONE = stringPreferencesKey("zone")
         val HIJRI = intPreferencesKey("hijri_offset")
         val TRANSLATION = booleanPreferencesKey("quran_translation")
+        val LESSONS = stringSetPreferencesKey("lessons_done")
         val READ_SURAH = intPreferencesKey("read_surah")
         val READ_VERSE = intPreferencesKey("read_verse")
         val ADHAN = stringPreferencesKey("adhan_uri")

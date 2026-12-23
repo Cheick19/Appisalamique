@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
@@ -22,8 +23,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
+import androidx.datastore.preferences.core.edit
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.media3.session.MediaSessionService
+import app.rafiq.data.dataStore
 import app.rafiq.audio.PlaybackService
 import app.rafiq.domain.Act
 import app.rafiq.domain.ReminderTime
@@ -84,7 +87,10 @@ class ScreensTest {
     private fun walk(theme: String) {
         startPlayer()
         // DataStore reste en mémoire d'un test à l'autre.
-        runBlocking { ui.activity.rafiq.settings.update { Settings() } }
+        runBlocking {
+            ui.activity.dataStore.edit { it.clear() }
+            ui.activity.rafiq.settings.update { Settings() }
+        }
         waitFor("Continuer")
         shot("$theme-1-accueil")
         ui.onNodeWithText("Je pratique régulièrement").performScrollTo().performClick()
@@ -104,6 +110,7 @@ class ScreensTest {
         ui.waitUntil(10_000) { ui.onAllNodes(read and isOn()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-5-programme")
         invocations(theme)
+        course(theme)
         quran(theme)
 
         ui.onNodeWithText("Prière").performClick()
@@ -164,6 +171,48 @@ class ScreensTest {
         ui.onNode(box).performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(box and isOff()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-59-programme")
+    }
+
+    private fun course(theme: String) {
+        ui.onNodeWithText("Apprendre l'islam").performScrollTo()
+        shot("$theme-100-carte")
+        ui.onNodeWithText("Apprendre l'islam").performClick()
+        waitFor("Leçons suivies : 0 sur 63")
+        shot("$theme-101-parcours")
+        ui.onNodeWithText("Commencer").performClick()
+        for (page in listOf("Une question que tout le monde se pose", "Adorer, c'est plus que prier", "La vie est un test")) {
+            waitFor(page)
+            ui.waitForIdle()
+            if (page.startsWith("Une")) shot("$theme-102-lecon")
+            ui.onNodeWithText("Suivant").performClick()
+        }
+        // Sans réponse, on ne passe pas à la suite.
+        waitFor("Question 1 sur 2")
+        ui.waitForIdle()
+        ui.onNodeWithText("Suivant").assertIsNotEnabled()
+        shot("$theme-103-question")
+        ui.onNodeWithText("Sans raison particulière").performClick()
+        waitFor("Pas tout à fait")
+        shot("$theme-104-erreur")
+        ui.onNodeWithText("Suivant").performClick()
+        waitFor("Question 2 sur 2")
+        ui.waitForIdle()
+        ui.onNodeWithText("Oui, si on le fait pour Allah").performClick()
+        waitFor("Bonne réponse")
+        ui.onNodeWithText("Suivant").performClick()
+        waitFor("Bonnes réponses : 1 sur 2")
+        ui.waitForIdle()
+        shot("$theme-105-bilan")
+        ui.onNodeWithText("Leçon suivante").performClick()
+        waitFor("Un mot simple")
+        shot("$theme-106-suite")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Suivie · Le sens de la vie")
+        shot("$theme-107-module")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Leçons suivies : 1 sur 63")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Prochaine leçon : Qu'est-ce que l'islam ?")
     }
 
     private fun quran(theme: String) {

@@ -75,7 +75,7 @@ import java.text.Normalizer
 import java.util.Locale
 
 @Composable
-private fun rememberQuran(): Quran? {
+internal fun rememberQuran(): Quran? {
     val context = LocalContext.current
     return produceState(Quran.loaded) { value = Quran.load(context) }.value
 }
@@ -177,6 +177,9 @@ private fun verseMark(n: Int) = "\u00A0\uFD3F" + n.toString().map { ARABIC_ZERO 
 
 /** Tanzil sépare les signes de pause par une espace : on empêche seulement la ligne de se couper à cet endroit. */
 private val pauseSpace = Regex(" (?=[\u06D6-\u06DC\u06E9])")
+
+/** Un verset suivi de son numéro. */
+internal fun verseText(verse: String, n: Int) = verse.replace(pauseSpace, "\u00A0") + verseMark(n)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

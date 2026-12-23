@@ -1,6 +1,6 @@
 # Contenus religieux à faire relire
 
-Trois ensembles : le programme quotidien, le guide de prière malikite et les invocations (plus bas).
+Quatre ensembles : le programme quotidien, le guide de prière malikite, les invocations et le parcours « Apprendre l'islam » (plus bas).
 
 **Aucun de ces contenus n'a encore été validé.** Les références Bukhari, Muslim, Tirmidhi et Abou Daoud du tableau ont été comparées à une base de hadiths (numérotation de sunnah.com) : chaque numéro correspond bien au sujet. Restent à vérifier : al-Hakim et al-Bayhaqi pour Al-Kahf, les renvois au Coran, et la pertinence de chaque usage.
 Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règles d'affichage dans `domain/DailyProgram.kt`.
@@ -112,3 +112,20 @@ Questions pour le relecteur :
 6. **Quand commence « le soir »** : après Asr ou après Maghrib ? L'application écrit « en fin de journée » et rappelle par défaut 30 min après Asr (au choix : 60 min après Asr, ou 20 min après Maghrib).
 7. **Version courte** : le choix des textes est le nôtre. Convient-il à un débutant ?
 8. **Ordre du coucher** : Al-Kafirun en avant-dernier, « Allâhumma aslamtu… » en dernier.
+
+## Parcours « Apprendre l'islam »
+
+Les 63 leçons et leurs quiz sont dans `app/src/main/assets/parcours.json`. Une fois relu, passer `"reviewed"` à `true` pour retirer l'avertissement. Les versets affichés viennent de l'onglet Coran ; les hadiths sont traduits ou résumés par nous.
+
+Points à examiner en priorité :
+
+1. **Connaissances générales sans référence précise** : quatre écoles, cinq catégories de règles, conditions du repentir, dates et récits de la Sira (naissance, Khadija, Hégire, Médine).
+2. **Mariage** : le texte dit qu'on ne marie personne de force (Bukhari 5136). La Risala (32.01) donne au père un droit de contrainte dans certains cas : la formulation convient-elle ?
+3. **Jeûne interrompu par oubli** : rattrapage malikite, avec mention de l'autre avis (Bukhari 1933).
+4. **Zakat** : seuils convertis en grammes (85 g d'or, environ 600 g d'argent).
+5. **Voyage** : quatre barids arrondis à « environ 80 km » ; séjour de quatre jours.
+6. **Tenue** : visage et mains exceptés (Abou Daoud 4104) ; entre le nombril et les genoux pour l'homme (Abou Daoud 4114).
+7. **Toucher le Coran** : état d'ablution demandé ; préciser le cas de l'élève et du téléphone ?
+8. **Jésus** : élévation et retour avant la fin des temps (Coran 4:157-158, Bukhari 3448).
+9. **Non-musulmans** : la Risala (43.01) déconseille de saluer le premier un juif ou un chrétien ; la leçon n'en parle pas.
+10. **Santé et violence** : les leçons conseillent d'aller voir un médecin, et de se mettre à l'abri en cas de violence dans le couple.

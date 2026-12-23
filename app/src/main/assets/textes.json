@@ -342,5 +342,21 @@
     "phonetic": "Allâhumma aslamtu wajhî ilayk, wa fawwadtu amrî ilayk, wa alja'tu dhahrî ilayk, raghbatan wa rahbatan ilayk, lâ malja'a wa lâ manjâ minka illâ ilayk. Âmantu bi-kitâbika lladhî anzalt, wa bi-nabiyyika lladhî arsalt.",
     "meaning": "Ô Allah, je soumets mon visage à Toi, je Te confie mes affaires et je m'appuie sur Toi, par espoir et par crainte de Toi. Il n'y a de refuge et de salut contre Toi qu'auprès de Toi. Je crois en Ton Livre que Tu as révélé et en Ton Prophète que Tu as envoyé.",
     "source": "Bukhari 6311"
+  },
+  {
+    "id": "chahada",
+    "title": "L'attestation de foi",
+    "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
+    "phonetic": "Ash-hadu an lâ ilâha illa llâh, wa ash-hadu anna Muhammadan rasûlu llâh.",
+    "meaning": "J'atteste qu'il n'y a pas de divinité digne d'adoration sauf Allah, et j'atteste que Mouhammad est le Messager d'Allah.",
+    "source": "Muslim 8 (premier pilier)"
+  },
+  {
+    "id": "talbiya",
+    "title": "La talbiya",
+    "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+    "phonetic": "Labbayka llâhumma labbayk, labbayka lâ sharîka laka labbayk, inna l-hamda wa n-niʿmata laka wa l-mulk, lâ sharîka lak.",
+    "meaning": "Me voici, ô Allah, me voici. Me voici, Tu n'as pas d'associé, me voici. La louange, les bienfaits et la royauté sont à Toi. Tu n'as pas d'associé.",
+    "source": "Bukhari 1549, Risala 28.02"
   }
 ]

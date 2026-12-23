@@ -2,7 +2,9 @@ package app.rafiq
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import app.rafiq.data.Course
 import app.rafiq.data.Guide
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -13,6 +15,7 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class GuideTest {
     private val guide = Guide.load(ApplicationProvider.getApplicationContext<Context>())
+    private val course = runBlocking { Course.load(ApplicationProvider.getApplicationContext<Context>()) }
 
     @Test fun `every teaching cites its source`() {
         for (lesson in guide.lessons) for (step in lesson.steps) {
@@ -30,6 +33,10 @@ class GuideTest {
                 assertTrue("${lesson.id} / ${step.title}", images.isNotEmpty() || lesson.id == "texts")
                 used += images
             }
+        }
+        for (module in course.modules) {
+            used += module.image
+            for (lesson in module.lessons) used += lesson.pages.flatMap { it.images } + lesson.image
         }
         assertEquals(drawings.keys().asSequence().toSet(), used)
     }

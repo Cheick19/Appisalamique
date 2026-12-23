@@ -1,0 +1,3762 @@
+{
+ "reviewed": false,
+ "sources": [
+  "Coran : texte Tanzil, traduction de Rachid Maach (QuranEnc.com, v1.0.6)",
+  "Hadiths : Bukhari, Muslim, Tirmidhi, Abou Daoud",
+  "Règles pratiques : La Risala d'Ibn Abi Zayd al-Qayrawani (école malikite)"
+ ],
+ "modules": [
+  {
+   "id": "bases",
+   "title": "Les bases",
+   "summary": "Ce que croit et fait un musulman",
+   "image": "path",
+   "lessons": [
+    {
+     "id": "but",
+     "title": "Pourquoi sommes-nous là ?",
+     "summary": "Le sens de la vie",
+     "image": "stars",
+     "steps": [
+      {
+       "title": "Une question que tout le monde se pose",
+       "body": "D'où venons-nous ? Pourquoi vivons-nous ? Où allons-nous ? L'islam répond simplement : Allah nous a créés, nous vivons pour L'adorer, et nous retournerons à Lui.",
+       "verse": "51:56",
+       "images": [
+        "stars"
+       ]
+      },
+      {
+       "title": "Adorer, c'est plus que prier",
+       "body": "Adorer Allah, c'est faire ce qu'Il aime. La prière en fait partie, mais aussi le travail honnête, le sourire, l'aide à ses parents, quand on les fait pour Lui.",
+       "verse": "6:162-163",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "La vie est un test",
+       "body": "Les joies et les peines font partie de l'épreuve. Allah ne regarde pas qui est le plus riche, mais qui agit le mieux.",
+       "verse": "67:2",
+       "images": [
+        "path"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Selon le Coran, pourquoi Allah a-t-Il créé les hommes ?",
+       "options": [
+        "Sans raison particulière",
+        "Pour qu'ils deviennent riches",
+        "Pour qu'ils L'adorent"
+       ],
+       "answer": 2,
+       "why": "C'est le verset 51:56."
+      },
+      {
+       "question": "Aider ses parents pour plaire à Allah, est-ce de l'adoration ?",
+       "options": [
+        "Oui, si on le fait pour Allah",
+        "Non, seule la prière compte"
+       ],
+       "answer": 0,
+       "why": "Toute la vie du croyant peut être vouée à Allah (Coran 6:162)."
+      }
+     ]
+    },
+    {
+     "id": "islam",
+     "title": "Qu'est-ce que l'islam ?",
+     "summary": "Islam, foi et excellence",
+     "image": "star5",
+     "steps": [
+      {
+       "title": "Un mot simple",
+       "body": "« Islam » veut dire se soumettre à Allah avec confiance : Lui obéir et Le reconnaître comme seul Dieu. Celui qui le fait s'appelle un musulman.",
+       "verse": "2:112",
+       "images": [
+        "prostrate"
+       ]
+      },
+      {
+       "title": "L'ange Jibril pose des questions",
+       "body": "Un jour, un homme inconnu aux vêtements très blancs s'assoit devant le Prophète ﷺ et l'interroge sur l'islam, la foi et l'excellence. C'était l'ange Jibril (Gabriel), venu enseigner aux gens leur religion.",
+       "source": "Muslim 8",
+       "images": [
+        "book"
+       ]
+      },
+      {
+       "title": "Trois étages",
+       "body": "L'islam : ce que l'on fait, avec les cinq piliers.\n\nLa foi (iman) : ce que l'on croit, avec les six piliers.\n\nL'excellence (ihsan) : adorer Allah comme si on Le voyait. Si on ne Le voit pas, Lui nous voit.",
+       "source": "Muslim 8",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Les cinq piliers",
+       "body": "1. L'attestation de foi\n2. La prière\n3. La zakat\n4. Le jeûne du Ramadan\n5. Le pèlerinage, pour qui en a les moyens",
+       "source": "Bukhari 8, Muslim 8",
+       "images": [
+        "star5"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qui est venu interroger le Prophète ﷺ sous l'apparence d'un homme ?",
+       "options": [
+        "Un roi",
+        "Un marchand",
+        "L'ange Jibril"
+       ],
+       "answer": 2,
+       "why": "Il est venu enseigner aux gens leur religion (Muslim 8)."
+      },
+      {
+       "question": "Combien l'islam a-t-il de piliers ?",
+       "options": [
+        "Dix",
+        "Cinq",
+        "Trois"
+       ],
+       "answer": 1,
+       "why": "Attestation, prière, zakat, jeûne, pèlerinage (Bukhari 8)."
+      },
+      {
+       "question": "Qu'est-ce que l'ihsan ?",
+       "options": [
+        "Jeûner toute l'année",
+        "Connaître tout le Coran par cœur",
+        "Adorer Allah comme si on Le voyait"
+       ],
+       "answer": 2,
+       "why": "Si on ne Le voit pas, Lui nous voit (Muslim 8)."
+      }
+     ]
+    },
+    {
+     "id": "chahada",
+     "title": "L'attestation de foi",
+     "summary": "La porte de l'islam",
+     "image": "index",
+     "steps": [
+      {
+       "title": "Les mots",
+       "body": "C'est par cette phrase que l'on devient musulman. On la dit avec la langue en y croyant avec le cœur.",
+       "images": [
+        "index"
+       ],
+       "recite": [
+        "chahada"
+       ]
+      },
+      {
+       "title": "Ce qu'elle veut dire",
+       "body": "« Pas de divinité digne d'adoration sauf Allah » : je ne prie, n'invoque et n'adore que Lui.\n\n« Mouhammad est le Messager d'Allah » : je crois ce qu'il a transmis et je suis son exemple.",
+       "source": "Coran 47:19 ; Risala 1.01, 1.04",
+       "verse": "21:25",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Entrer dans l'islam",
+       "body": "Il n'y a pas de cérémonie compliquée. On prononce l'attestation avec sincérité. L'islam efface les fautes commises avant lui.\n\nEnsuite, on se lave entièrement et on apprend à prier, pas à pas. Allez à la mosquée la plus proche : on vous accompagnera, et des témoins faciliteront vos démarches.",
+       "source": "Muslim 121 ; al-Akhdari et Risala sur le grand lavage",
+       "images": [
+        "mosque"
+       ]
+      },
+      {
+       "title": "Une promesse",
+       "body": "« Celui qui meurt en sachant qu'il n'y a de divinité qu'Allah entrera au Paradis. »",
+       "source": "Muslim 26",
+       "images": [
+        "light"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que veut dire la première partie de l'attestation ?",
+       "options": [
+        "Il faut croire en plusieurs dieux",
+        "Seul Allah mérite d'être adoré",
+        "Allah est le plus fort des dieux"
+       ],
+       "answer": 1,
+       "why": "Aucune autre divinité ne mérite l'adoration (Coran 47:19)."
+      },
+      {
+       "question": "Que deviennent les fautes d'avant, quand on entre dans l'islam ?",
+       "options": [
+        "Il faut payer pour elles",
+        "Elles comptent double",
+        "Elles sont effacées"
+       ],
+       "answer": 2,
+       "why": "« L'islam efface ce qui l'a précédé » (Muslim 121)."
+      },
+      {
+       "question": "Suffit-il de prononcer la phrase sans y croire ?",
+       "options": [
+        "Non, le cœur doit y croire",
+        "Oui, les mots suffisent"
+       ],
+       "answer": 0,
+       "why": "La foi est dans le cœur et sur la langue (Risala 1.01)."
+      }
+     ]
+    },
+    {
+     "id": "tawhid",
+     "title": "L'unicité d'Allah",
+     "summary": "N'adorer que Lui",
+     "image": "one",
+     "steps": [
+      {
+       "title": "Le cœur de l'islam",
+       "body": "Le tawhid, c'est croire qu'Allah est Un. Il n'a ni enfant, ni père, ni associé, ni égal.",
+       "source": "Coran 112 ; Risala 1.01",
+       "verse": "112:1-4",
+       "images": [
+        "one"
+       ]
+      },
+      {
+       "title": "Le contraire : le chirk",
+       "body": "Associer quelqu'un ou quelque chose à Allah est le plus grand des péchés : adorer une idole, un saint, un mort, ou leur demander ce que seul Allah peut donner. Qui se repent avant de mourir est pardonné.",
+       "source": "Coran 4:48 ; Bukhari 4477",
+       "verse": "31:13",
+       "images": [
+        "nope"
+       ]
+      },
+      {
+       "title": "Dans la vie de tous les jours",
+       "body": "Un musulman ne consulte ni voyant ni marabout qui prétend connaître l'avenir, ne porte pas d'objet « porte-bonheur » en croyant qu'il protège, et ne jure que par Allah.",
+       "source": "Muslim 2230 (voyants) ; Bukhari 6646 (serment)",
+       "images": [
+        "nope"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que veut dire « tawhid » ?",
+       "options": [
+        "Partir en pèlerinage",
+        "Prier cinq fois par jour",
+        "Croire qu'Allah est Un et n'adorer que Lui"
+       ],
+       "answer": 2,
+       "why": "C'est le message de la sourate Al-Ikhlas."
+      },
+      {
+       "question": "Peut-on consulter un voyant pour connaître son avenir ?",
+       "options": [
+        "Oui, si c'est pour s'amuser",
+        "Non, seul Allah connaît l'avenir",
+        "Oui, une fois par an"
+       ],
+       "answer": 1,
+       "why": "Le Prophète ﷺ a mis en garde contre cela (Muslim 2230)."
+      },
+      {
+       "question": "Le chirk peut-il être pardonné ?",
+       "options": [
+        "Non, jamais, même avec le repentir",
+        "Oui, si on s'en repent avant de mourir"
+       ],
+       "answer": 1,
+       "why": "Allah pardonne tous les péchés à celui qui se repent (Coran 39:53)."
+      }
+     ]
+    },
+    {
+     "id": "intention",
+     "title": "L'intention",
+     "summary": "Agir pour Allah",
+     "image": "intention",
+     "steps": [
+      {
+       "title": "Tout commence dans le cœur",
+       "body": "« Les actes ne valent que par les intentions, et chacun n'a que ce qu'il a voulu. »",
+       "source": "Bukhari 1",
+       "images": [
+        "intention"
+       ]
+      },
+      {
+       "title": "Le même geste, deux valeurs",
+       "body": "Deux personnes donnent la même pièce. L'une veut aider pour Allah, l'autre veut qu'on l'admire. Le geste est pareil, la récompense ne l'est pas.",
+       "source": "Bukhari 1 ; Coran 98:5",
+       "verse": "98:5",
+       "images": [
+        "coins"
+       ]
+      },
+      {
+       "title": "En pratique",
+       "body": "Avant d'agir, demandez-vous : « Pour qui est-ce que je fais cela ? » L'intention se fait dans le cœur, il n'est pas nécessaire de la dire à voix haute. Même manger, dormir ou travailler peut devenir une bonne action.",
+       "source": "Bukhari 1 ; Coran 6:162",
+       "images": [
+        "thought"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Où se trouve l'intention ?",
+       "options": [
+        "Uniquement dans les paroles",
+        "Dans les vêtements",
+        "Dans le cœur"
+       ],
+       "answer": 2,
+       "why": "L'intention est la décision du cœur."
+      },
+      {
+       "question": "Donner pour être admiré, est-ce donner pour Allah ?",
+       "options": [
+        "Non",
+        "Oui, c'est pareil"
+       ],
+       "answer": 0,
+       "why": "Chacun n'a que ce qu'il a voulu (Bukhari 1)."
+      }
+     ]
+    },
+    {
+     "id": "sources",
+     "title": "Le Coran et la Sunna",
+     "summary": "D'où vient ce que l'on sait",
+     "image": "book",
+     "steps": [
+      {
+       "title": "Le Coran",
+       "body": "C'est la parole d'Allah, révélée au Prophète Mouhammad ﷺ. Allah a promis de la garder intacte.",
+       "source": "Coran 15:9 ; Risala 1.02",
+       "verse": "15:9",
+       "images": [
+        "book"
+       ]
+      },
+      {
+       "title": "La Sunna",
+       "body": "Ce sont les paroles et les actes du Prophète ﷺ, rapportés dans les hadiths. Le Coran ordonne la prière ; la Sunna montre comment la faire. Les savants ont vérifié les hadiths : certains sont sûrs, d'autres faibles.",
+       "source": "Coran 3:31 ; Bukhari 7280",
+       "verse": "3:31",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "Les écoles",
+       "body": "Les grands savants ont étudié ces textes pour en tirer les règles. Quatre écoles sunnites sont suivies aujourd'hui : hanafite, malikite, chafiite et hanbalite. Elles sont d'accord sur l'essentiel et diffèrent sur des détails. On les respecte toutes.",
+       "source": "Connaissance générale ; à relire",
+       "images": [
+        "tree"
+       ]
+      },
+      {
+       "title": "Ne rien inventer",
+       "body": "On n'ajoute pas à la religion ce qui n'en fait pas partie. Quand on ne sait pas, on demande à une personne de science, comme votre imam.",
+       "source": "Bukhari 2697",
+       "verse": "17:36",
+       "images": [
+        "doubt"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que montre la Sunna ?",
+       "options": [
+        "Une seconde version du Coran",
+        "L'histoire des rois",
+        "L'exemple du Prophète ﷺ"
+       ],
+       "answer": 2,
+       "why": "Elle explique et montre comment appliquer le Coran."
+      },
+      {
+       "question": "Les quatre écoles sont-elles des religions différentes ?",
+       "options": [
+        "Oui",
+        "Non, des manières de comprendre les mêmes textes"
+       ],
+       "answer": 1,
+       "why": "Elles s'appuient toutes sur le Coran et la Sunna."
+      },
+      {
+       "question": "Que faire quand on ne sait pas ?",
+       "options": [
+        "Suivre la première vidéo trouvée",
+        "Demander à une personne de science",
+        "Inventer une réponse"
+       ],
+       "answer": 1,
+       "why": "« N'affirme rien dont tu ne sois certain » (Coran 17:36)."
+      }
+     ]
+    },
+    {
+     "id": "regles",
+     "title": "Permis, interdit",
+     "summary": "Se repérer dans les règles",
+     "image": "scales",
+     "steps": [
+      {
+       "title": "Cinq catégories",
+       "body": "Obligatoire : à faire.\nRecommandé : récompensé si on le fait.\nPermis : au choix.\nDéconseillé : mieux vaut l'éviter.\nInterdit : à laisser.",
+       "source": "Classement des savants ; à relire",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Le doute",
+       "body": "« Le permis est clair et l'interdit est clair. Entre les deux, il y a des choses douteuses. » Celui qui les évite protège sa religion et son honneur.",
+       "source": "Bukhari 52",
+       "images": [
+        "doubt"
+       ]
+      },
+      {
+       "title": "Faire ce que l'on peut",
+       "body": "« Quand je vous ordonne une chose, faites-en ce que vous pouvez. » Allah ne demande à personne plus que ses forces.",
+       "source": "Bukhari 7288 ; Coran 2:286",
+       "verse": "64:16",
+       "images": [
+        "fine"
+       ]
+      },
+      {
+       "title": "À partir de quand ?",
+       "body": "On est responsable de ses actes à partir de la puberté, si on a toute sa raison. Avant, les enfants apprennent et s'habituent doucement.",
+       "source": "Abou Daoud 4403 ; Risala 23.06",
+       "images": [
+        "family"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que faire devant une chose douteuse ?",
+       "options": [
+        "La faire quand même",
+        "L'éviter",
+        "La conseiller aux autres"
+       ],
+       "answer": 1,
+       "why": "C'est protéger sa religion et son honneur (Bukhari 52)."
+      },
+      {
+       "question": "Un acte recommandé que l'on ne fait pas est-il un péché ?",
+       "options": [
+        "Non",
+        "Oui, toujours"
+       ],
+       "answer": 0,
+       "why": "On est récompensé si on le fait, sans être blâmé sinon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foi",
+   "title": "La foi",
+   "summary": "Les six piliers de la foi",
+   "image": "light",
+   "lessons": [
+    {
+     "id": "allah",
+     "title": "Croire en Allah",
+     "summary": "Le connaître pour L'aimer",
+     "image": "stars",
+     "steps": [
+      {
+       "title": "Il existe et Il est Un",
+       "body": "Regardez le ciel, un enfant qui naît, une graine qui pousse. Tout cela a un Créateur. Rien ne Lui ressemble.",
+       "verse": "42:11",
+       "images": [
+        "stars"
+       ]
+      },
+      {
+       "title": "Ses plus beaux noms",
+       "body": "Allah s'est fait connaître par Ses noms : Ar-Rahmân (le Tout Miséricordieux), Al-ʿAlîm (Celui qui sait tout), Ar-Razzâq (Celui qui donne la subsistance)… On L'appelle par ces noms dans ses invocations.",
+       "source": "Coran 7:180 ; Bukhari 2736",
+       "verse": "7:180",
+       "images": [
+        "light"
+       ]
+      },
+      {
+       "title": "Il est proche",
+       "body": "Il voit, Il entend, Il sait ce que cache votre cœur. Vous pouvez Lui parler à tout moment, dans votre langue, sans intermédiaire.",
+       "source": "Coran 50:16 et 2:186",
+       "verse": "2:186",
+       "images": [
+        "dua"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quelque chose ressemble-t-il à Allah ?",
+       "options": [
+        "Oui, les anges",
+        "Oui, le soleil",
+        "Non, rien ne Lui est comparable"
+       ],
+       "answer": 2,
+       "why": "Coran 42:11."
+      },
+      {
+       "question": "Que veut dire Ar-Rahmân ?",
+       "options": [
+        "Le Très Riche",
+        "Le Tout Miséricordieux",
+        "Le Créateur"
+       ],
+       "answer": 1,
+       "why": "C'est l'un des noms récités au début de presque chaque sourate."
+      },
+      {
+       "question": "Faut-il un intermédiaire pour parler à Allah ?",
+       "options": [
+        "Non, on L'invoque directement",
+        "Oui, toujours un imam"
+       ],
+       "answer": 0,
+       "why": "« Je suis tout proche » (Coran 2:186)."
+      }
+     ]
+    },
+    {
+     "id": "anges",
+     "title": "Croire aux anges",
+     "summary": "Des serviteurs de lumière",
+     "image": "light",
+     "steps": [
+      {
+       "title": "Qui sont-ils ?",
+       "body": "Les anges ont été créés de lumière. On ne les voit pas. Ils ne désobéissent jamais à Allah.",
+       "source": "Muslim 2996 ; Coran 66:6",
+       "images": [
+        "light"
+       ]
+      },
+      {
+       "title": "Leurs missions",
+       "body": "Jibril (Gabriel) apportait la révélation aux prophètes. Mikaïl (Michel) est lui aussi nommé dans le Coran. L'ange de la mort recueille les âmes. D'autres écrivent ce que nous faisons.",
+       "source": "Coran 2:98 ; Risala 1.09",
+       "verse": "82:10-12",
+       "images": [
+        "writing"
+       ]
+      },
+      {
+       "title": "Ce que cela change",
+       "body": "Même seul, je ne suis pas sans témoin. Cela m'aide à bien parler et à bien agir.",
+       "verse": "50:18",
+       "images": [
+        "voice"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "De quoi les anges sont-ils créés ?",
+       "options": [
+        "De terre",
+        "D'eau",
+        "De lumière"
+       ],
+       "answer": 2,
+       "why": "Muslim 2996."
+      },
+      {
+       "question": "Quel ange apportait la révélation ?",
+       "options": [
+        "Mikaïl",
+        "Jibril",
+        "L'ange de la mort"
+       ],
+       "answer": 1,
+       "why": "Il l'a transmise au Prophète ﷺ (Bukhari 3)."
+      }
+     ]
+    },
+    {
+     "id": "livres",
+     "title": "Croire aux livres",
+     "summary": "La parole d'Allah aux hommes",
+     "image": "book",
+     "steps": [
+      {
+       "title": "Plusieurs livres",
+       "body": "Allah a révélé la Torah à Moussa (Moïse), les Psaumes à Daoud (David), l'Évangile à ʿIssa (Jésus) et le Coran à Mouhammad ﷺ.",
+       "source": "Coran 3:3, 5:46 et 17:55",
+       "verse": "3:3",
+       "images": [
+        "book"
+       ]
+      },
+      {
+       "title": "Le dernier",
+       "body": "Le Coran confirme les livres d'avant et les corrige là où les hommes les ont changés. C'est lui que l'on suit aujourd'hui.",
+       "source": "Coran 5:48 et 15:9",
+       "images": [
+        "light"
+       ]
+      },
+      {
+       "title": "Vivre avec le Coran",
+       "body": "On le lit, on essaie de le comprendre, puis on l'applique. L'onglet Coran vous donne l'arabe, le sens et l'écoute.",
+       "verse": "7:204",
+       "images": [
+        "book"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quel livre a été révélé à ʿIssa (Jésus) ?",
+       "options": [
+        "La Torah",
+        "L'Évangile",
+        "Le Coran"
+       ],
+       "answer": 1,
+       "why": "Coran 5:46."
+      },
+      {
+       "question": "Quel est le dernier livre révélé ?",
+       "options": [
+        "L'Évangile",
+        "Le Coran",
+        "Les Psaumes"
+       ],
+       "answer": 1,
+       "why": "Il confirme les précédents (Coran 5:48)."
+      }
+     ]
+    },
+    {
+     "id": "messagers",
+     "title": "Croire aux messagers",
+     "summary": "Des hommes choisis",
+     "image": "path",
+     "steps": [
+      {
+       "title": "Un message, toujours le même",
+       "body": "Allah a envoyé des messagers à chaque peuple. Tous ont dit : adorez Allah seul.",
+       "verse": "16:36",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "Des hommes, pas des dieux",
+       "body": "Ils mangeaient, travaillaient, tombaient malades. On les aime et on les respecte, mais on ne les adore pas. On croit en tous, sans en rejeter un seul.",
+       "source": "Coran 2:285 et 5:75 ; Bukhari 3445",
+       "images": [
+        "human"
+       ]
+      },
+      {
+       "title": "Le dernier",
+       "body": "Mouhammad ﷺ est le sceau des prophètes : il n'y en a plus après lui.",
+       "source": "Coran 33:40 ; Risala 1.04",
+       "verse": "33:40",
+       "images": [
+        "star5"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Un musulman croit-il en Moïse et en Jésus ?",
+       "options": [
+        "Oui, ce sont de grands prophètes",
+        "Non"
+       ],
+       "answer": 0,
+       "why": "On croit en tous les messagers (Coran 2:285)."
+      },
+      {
+       "question": "Y a-t-il un prophète après Mouhammad ﷺ ?",
+       "options": [
+        "Non, il est le dernier",
+        "Oui, un par siècle"
+       ],
+       "answer": 0,
+       "why": "Coran 33:40."
+      }
+     ]
+    },
+    {
+     "id": "jour",
+     "title": "Croire au Jour dernier",
+     "summary": "Rien n'est perdu",
+     "image": "scales",
+     "steps": [
+      {
+       "title": "Après la mort",
+       "body": "La mort n'est pas la fin. Dans la tombe, chacun est interrogé, et Allah raffermit les croyants. Puis viendra un jour où Allah fera revivre tous les hommes.",
+       "source": "Risala 1.05 et 1.08",
+       "verse": "3:185",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "Le jugement",
+       "body": "Chacun verra ses actes, même les plus petits. Personne ne sera traité injustement. La balance, le livre des actes et le pont (sirat) sont vrais.",
+       "source": "Risala 1.05 et 1.07",
+       "verse": "99:7-8",
+       "images": [
+        "scales"
+       ]
+      },
+      {
+       "title": "Le Paradis et l'Enfer",
+       "body": "Le Paradis est la demeure préparée pour ceux qu'Allah aime. L'Enfer est un châtiment. Personne n'entre au Paradis par ses seuls actes, mais par la miséricorde d'Allah.",
+       "source": "Risala 1.06 ; Bukhari 5673",
+       "images": [
+        "garden"
+       ]
+      },
+      {
+       "title": "Entre espoir et crainte",
+       "body": "Le croyant craint le châtiment et espère le pardon. Il ne se croit pas sauvé d'avance et ne désespère jamais.",
+       "verse": "39:53",
+       "images": [
+        "heart"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Les petites bonnes actions comptent-elles ?",
+       "options": [
+        "Oui, même les plus petites",
+        "Non, seulement les grandes"
+       ],
+       "answer": 0,
+       "why": "Coran 99:7."
+      },
+      {
+       "question": "Entre-t-on au Paradis par ses seuls actes ?",
+       "options": [
+        "Non, par la miséricorde d'Allah",
+        "Oui, uniquement par ses actes"
+       ],
+       "answer": 0,
+       "why": "Bukhari 5673. Les actes restent nécessaires, car ils attirent Sa miséricorde."
+      },
+      {
+       "question": "Faut-il désespérer quand on a beaucoup péché ?",
+       "options": [
+        "Non, jamais",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Coran 39:53."
+      }
+     ]
+    },
+    {
+     "id": "destin",
+     "title": "Croire au destin",
+     "summary": "Agir et faire confiance",
+     "image": "path",
+     "steps": [
+      {
+       "title": "Allah sait tout",
+       "body": "Rien n'arrive sans qu'Allah l'ait su, écrit et voulu, le facile comme le difficile.",
+       "source": "Risala 1.03",
+       "verse": "54:49",
+       "images": [
+        "writing"
+       ]
+      },
+      {
+       "title": "Mais je choisis",
+       "body": "Nous ne connaissons pas ce qui est écrit. Allah nous a donné une volonté et nous demande d'agir. On ne dit pas « c'est écrit » pour excuser une faute.",
+       "source": "Coran 53:39 ; Muslim 2664",
+       "verse": "53:39",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Quand le malheur arrive",
+       "body": "« Accroche-toi à ce qui t'est utile, demande l'aide d'Allah et ne baisse pas les bras. » Si une chose t'arrive, ne dis pas « si j'avais fait ceci… », dis : « Allah l'a décrété, et Il fait ce qu'Il veut. »",
+       "source": "Muslim 2664",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "La paix du cœur",
+       "body": "Le Prophète ﷺ a dit à un jeune : si tout le monde s'unissait pour te nuire, on ne te ferait que ce qu'Allah a écrit pour toi.",
+       "source": "Tirmidhi 2516",
+       "verse": "57:22",
+       "images": [
+        "light"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Croire au destin veut-il dire ne rien faire ?",
+       "options": [
+        "Non, on agit et on demande l'aide d'Allah",
+        "Oui, tout est écrit donc inutile d'agir"
+       ],
+       "answer": 0,
+       "why": "Muslim 2664."
+      },
+      {
+       "question": "Que dit-on après un malheur ?",
+       "options": [
+        "« Allah l'a décrété, et Il fait ce qu'Il veut »",
+        "« Si seulement j'avais… »"
+       ],
+       "answer": 0,
+       "why": "Muslim 2664."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "piliers",
+   "title": "Les cinq piliers",
+   "summary": "Prière, zakat, jeûne, pèlerinage",
+   "image": "star5",
+   "lessons": [
+    {
+     "id": "priere",
+     "title": "Pourquoi prier ?",
+     "summary": "Cinq rendez-vous par jour",
+     "image": "prostrate",
+     "steps": [
+      {
+       "title": "Un lien avec Allah",
+       "body": "La prière est le premier devoir après l'attestation de foi. Elle a des heures précises.",
+       "source": "Coran 4:103 ; Bukhari 1395",
+       "verse": "20:14",
+       "images": [
+        "stand"
+       ]
+      },
+      {
+       "title": "Une rivière devant la porte",
+       "body": "Si vous vous laviez cinq fois par jour dans une rivière devant chez vous, resterait-il de la saleté ? Les cinq prières effacent ainsi les fautes.",
+       "source": "Bukhari 528",
+       "images": [
+        "river"
+       ]
+      },
+      {
+       "title": "Elle nous change",
+       "body": "Bien faite, la prière éloigne du mal. Si votre esprit s'échappe, ramenez-le doucement. Même en apprenant, même lentement, priez.",
+       "verse": "29:45",
+       "images": [
+        "focus"
+       ]
+      },
+      {
+       "title": "Et maintenant ?",
+       "body": "Pour apprendre les gestes, ouvrez « Apprendre à prier » dans l'onglet Prière. Pour les prières à rattraper, regardez l'onglet Suivi.",
+       "source": "Guide « Apprendre à prier »",
+       "images": [
+        "intention"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "À quoi le Prophète ﷺ a-t-il comparé les cinq prières ?",
+       "options": [
+        "À un voyage",
+        "À une rivière qui lave",
+        "À une montagne"
+       ],
+       "answer": 1,
+       "why": "Bukhari 528."
+      },
+      {
+       "question": "Peut-on faire les prières à n'importe quelle heure ?",
+       "options": [
+        "Non, chacune a son heure",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Coran 4:103."
+      }
+     ]
+    },
+    {
+     "id": "vendredi",
+     "title": "La mosquée et le vendredi",
+     "summary": "Prier ensemble",
+     "image": "mosque",
+     "steps": [
+      {
+       "title": "Prier en groupe",
+       "body": "La prière en groupe vaut vingt-sept fois celle faite seul. La mosquée est aussi un lieu où l'on apprend et où l'on se fait des frères et sœurs.",
+       "source": "Bukhari 645 ; Risala 40.15",
+       "images": [
+        "mosque"
+       ]
+      },
+      {
+       "title": "Le vendredi",
+       "body": "Le vendredi, la grande prière (jumuʿa) remplace Dhuhr. Elle est obligatoire pour les hommes. Les femmes, les voyageurs et les enfants n'y sont pas obligés, mais peuvent y venir.",
+       "source": "Risala, chapitre 15",
+       "verse": "62:9",
+       "images": [
+        "mosque"
+       ]
+      },
+      {
+       "title": "S'y préparer",
+       "body": "On se lave, on met ses beaux habits et du parfum, on vient tôt. Pendant le sermon, on écoute en silence. Ce jour-là, on prie beaucoup sur le Prophète ﷺ.",
+       "source": "Bukhari 883 ; Risala, ch. 15 ; Abou Daoud 1047",
+       "images": [
+        "shower"
+       ]
+      },
+      {
+       "title": "En entrant",
+       "body": "On enlève ses chaussures, on salue, on ne dérange pas ceux qui prient. Si vous ne connaissez pas les gestes, suivez l'imam : personne ne vous jugera d'apprendre.",
+       "source": "Coran 9:18",
+       "images": [
+        "handshake"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que fait-on pendant le sermon du vendredi ?",
+       "options": [
+        "On discute à voix basse",
+        "On écoute en silence",
+        "On regarde son téléphone"
+       ],
+       "answer": 1,
+       "why": "Bukhari 883."
+      },
+      {
+       "question": "Que remplace la prière du vendredi ?",
+       "options": [
+        "Maghrib",
+        "Fajr",
+        "Dhuhr"
+       ],
+       "answer": 2,
+       "why": "Celui qui la fait avec l'imam ne prie pas Dhuhr."
+      }
+     ]
+    },
+    {
+     "id": "zakat",
+     "title": "La zakat",
+     "summary": "La part des pauvres",
+     "image": "coins",
+     "steps": [
+      {
+       "title": "Un droit, pas un cadeau",
+       "body": "Une petite part de l'argent des plus aisés revient chaque année aux pauvres. Elle purifie le cœur de l'avarice.",
+       "source": "Coran 9:103 ; Bukhari 1395",
+       "verse": "9:103",
+       "images": [
+        "coins"
+       ]
+      },
+      {
+       "title": "Qui la donne ?",
+       "body": "Celui qui possède pendant une année lunaire entière une somme au moins égale au seuil (nissab). Le seuil est de 20 dinars d'or, soit environ 85 grammes d'or. En argent-métal, il est de 200 dirhams, soit environ 600 grammes.",
+       "source": "Risala 25.01 et 25.03",
+       "images": [
+        "calendar"
+       ]
+      },
+      {
+       "title": "Combien ?",
+       "body": "2,5 %, c'est-à-dire le quart du dixième.\n\nExemple, une fois le seuil dépassé : sur 1 000 pièces, on en donne 25.\n\nOn ne compte ni sa maison, ni sa voiture, ni ses meubles, ni ses vêtements. Pour l'agriculture, l'élevage, le commerce ou les dettes, il y a d'autres règles : demandez à votre imam.",
+       "source": "Risala 25.02 à 25.08",
+       "images": [
+        "scales"
+       ]
+      },
+      {
+       "title": "Qui la reçoit ?",
+       "body": "Le Coran cite huit catégories, d'abord les pauvres et les nécessiteux.",
+       "verse": "9:60",
+       "images": [
+        "gift"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quelle part de ses économies donne-t-on ?",
+       "options": [
+        "10 %",
+        "25 %",
+        "2,5 %"
+       ],
+       "answer": 2,
+       "why": "Risala 25.03. Pour 1 000, on donne 25."
+      },
+      {
+       "question": "Compte-t-on la maison où l'on habite ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Les biens d'usage personnel ne sont pas soumis à la zakat (Risala 25.08)."
+      },
+      {
+       "question": "Combien de temps faut-il posséder la somme ?",
+       "options": [
+        "Dix ans",
+        "Une année lunaire",
+        "Un mois"
+       ],
+       "answer": 1,
+       "why": "Risala 25.01."
+      }
+     ]
+    },
+    {
+     "id": "jeune",
+     "title": "Le jeûne du Ramadan",
+     "summary": "Un mois pour se rapprocher d'Allah",
+     "image": "crescent",
+     "steps": [
+      {
+       "title": "Pourquoi jeûner ?",
+       "body": "Du début de l'aube au coucher du soleil, on ne mange pas, on ne boit pas et on n'a pas de rapports intimes. Le but est d'apprendre à se maîtriser pour Allah.",
+       "source": "Coran 2:183 et 2:187",
+       "verse": "2:183",
+       "images": [
+        "crescent"
+       ]
+      },
+      {
+       "title": "Quand commence-t-il ?",
+       "body": "Le Ramadan commence quand on voit le croissant de lune, ou après trente jours du mois précédent. On fait l'intention avant l'aube de la première nuit. En école malikite, elle suffit pour tout le mois si le jeûne n'est pas interrompu.",
+       "source": "Risala 23.01",
+       "images": [
+        "calendar"
+       ]
+      },
+      {
+       "title": "Une journée de jeûne",
+       "body": "On prend un repas avant l'aube (souhour), le plus tard possible sans dépasser l'heure. On rompt le jeûne dès le coucher du soleil.",
+       "source": "Risala 23.01",
+       "images": [
+        "plate"
+       ]
+      },
+      {
+       "title": "Jeûner avec tout le corps",
+       "body": "« Le jeûne est un bouclier. » Si quelqu'un vous insulte ou vous cherche querelle, dites : « Je jeûne. »",
+       "source": "Bukhari 1904 ; Risala 23.13",
+       "images": [
+        "voice"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quand rompt-on le jeûne ?",
+       "options": [
+        "Dès le coucher du soleil",
+        "À l'heure d'Asr",
+        "À minuit"
+       ],
+       "answer": 0,
+       "why": "C'est la sunna de ne pas tarder (Risala 23.01)."
+      },
+      {
+       "question": "Que dire si on nous insulte pendant le jeûne ?",
+       "options": [
+        "« Je jeûne »",
+        "La même insulte",
+        "Rien n'est prévu"
+       ],
+       "answer": 0,
+       "why": "Bukhari 1904."
+      },
+      {
+       "question": "Le repas avant l'aube, on le prend…",
+       "options": [
+        "Le plus tard possible, avant l'aube",
+        "Après le lever du soleil",
+        "Juste après Isha"
+       ],
+       "answer": 0,
+       "why": "Risala 23.01."
+      }
+     ]
+    },
+    {
+     "id": "jeune2",
+     "title": "Le jeûne : cas et oublis",
+     "summary": "Qui est dispensé, que rattraper",
+     "image": "medicine",
+     "steps": [
+      {
+       "title": "Qui ne jeûne pas ?",
+       "body": "Le malade et le voyageur peuvent manger et rattrapent plus tard. La femme qui a ses règles ou ses suites de couches ne jeûne pas et rattrape. La femme enceinte ou qui allaite mange si elle craint pour elle ou son enfant. Les enfants ne sont pas obligés.\n\nSi vous avez une maladie ou un traitement, demandez l'avis de votre médecin.",
+       "source": "Coran 2:184-185 ; Risala 23.03, 23.06, 23.10",
+       "images": [
+        "medicine"
+       ]
+      },
+      {
+       "title": "Trop âgé ou malade pour toujours",
+       "body": "Celui qui ne pourra plus jeûner nourrit un pauvre pour chaque jour. C'est recommandé en école malikite.",
+       "source": "Coran 2:184 ; Risala 23.04",
+       "images": [
+        "plate"
+       ]
+      },
+      {
+       "title": "J'ai mangé par oubli",
+       "body": "On arrête tout de suite et on continue la journée. En école malikite, on rattrape ce jour après le Ramadan. Dans d'autres écoles, il n'y a rien à rattraper, car le Prophète ﷺ a dit : « C'est Allah qui l'a nourri. »",
+       "source": "Risala 23.09 ; Bukhari 1933",
+       "images": [
+        "redo"
+       ]
+      },
+      {
+       "title": "J'ai mangé exprès, sans excuse",
+       "body": "C'est une faute grave. On se repent, on rattrape le jour, et on fait une expiation : nourrir soixante pauvres, ou jeûner deux mois de suite.",
+       "source": "Risala 23.11",
+       "images": [
+        "nope"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "En école malikite, que fait-on après avoir mangé par oubli en Ramadan ?",
+       "options": [
+        "On continue la journée, puis on rattrape le jour",
+        "On arrête de jeûner ce jour-là",
+        "On nourrit soixante pauvres"
+       ],
+       "answer": 0,
+       "why": "Risala 23.09. D'autres écoles ne demandent pas de rattraper."
+      },
+      {
+       "question": "Une personne malade qui ne peut pas jeûner…",
+       "options": [
+        "N'a jamais rien à rattraper",
+        "Doit jeûner quand même",
+        "Mange et rattrape quand elle est guérie"
+       ],
+       "answer": 2,
+       "why": "Coran 2:184. Si la maladie ne guérit pas, on nourrit un pauvre par jour."
+      }
+     ]
+    },
+    {
+     "id": "nuits",
+     "title": "Les nuits de Ramadan et l'Aïd",
+     "summary": "Prier, donner, se réjouir",
+     "image": "mosque",
+     "steps": [
+      {
+       "title": "Le mois du Coran",
+       "body": "Le Coran a été révélé en Ramadan. On le lit davantage, et on prie les tarawih le soir, à la mosquée ou chez soi.",
+       "source": "Coran 2:185 ; Risala 23.14",
+       "verse": "97:1-5",
+       "images": [
+        "book"
+       ]
+      },
+      {
+       "title": "La nuit du Destin",
+       "body": "Elle vaut mieux que mille mois. On la cherche dans les dix dernières nuits. « Celui qui prie la nuit du Destin avec foi et en espérant la récompense, ses fautes passées lui sont pardonnées. »",
+       "source": "Bukhari 1901 et 2020",
+       "images": [
+        "stars"
+       ]
+      },
+      {
+       "title": "La zakat de la fin du jeûne",
+       "body": "Avant la prière de l'Aïd, chacun donne environ trois kilos de nourriture de base (riz, blé, dattes…), pour lui et pour ceux qu'il a à charge. Votre mosquée indique souvent un montant en argent ; l'école malikite préfère la nourriture.",
+       "source": "Bukhari 1503 ; Risala, ch. 27",
+       "images": [
+        "gift"
+       ]
+      },
+      {
+       "title": "Le jour de l'Aïd",
+       "body": "On se lave, on met de beaux habits, on mange un peu avant de sortir, on dit « Allâhu akbar » en chemin et on prie ensemble. On visite sa famille et on se réjouit. Il est interdit de jeûner ce jour-là.",
+       "source": "Risala 17.01 à 17.05, 23.08",
+       "images": [
+        "mosque"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quand cherche-t-on la nuit du Destin ?",
+       "options": [
+        "La première nuit",
+        "Au milieu de l'année",
+        "Dans les dix dernières nuits de Ramadan"
+       ],
+       "answer": 2,
+       "why": "Bukhari 2020."
+      },
+      {
+       "question": "Peut-on jeûner le jour de l'Aïd ?",
+       "options": [
+        "Non",
+        "Oui, c'est mieux"
+       ],
+       "answer": 0,
+       "why": "Risala 23.08."
+      },
+      {
+       "question": "Quand donne-t-on la zakat de la fin du jeûne ?",
+       "options": [
+        "Avant la prière de l'Aïd",
+        "Un mois après"
+       ],
+       "answer": 0,
+       "why": "Bukhari 1503."
+      }
+     ]
+    },
+    {
+     "id": "hajj",
+     "title": "Le pèlerinage",
+     "summary": "L'appel d'Ibrahim",
+     "image": "qibla",
+     "steps": [
+      {
+       "title": "Une fois dans la vie",
+       "body": "Le Hajj est obligatoire une fois dans la vie, pour l'adulte qui a la santé, les moyens et un chemin sûr.",
+       "source": "Coran 3:97 ; Muslim 1337 ; Risala 28.01",
+       "verse": "22:27",
+       "images": [
+        "qibla"
+       ]
+      },
+      {
+       "title": "Repartir à zéro",
+       "body": "« Celui qui fait le Hajj pour Allah, sans propos indécents ni péchés, revient comme au jour où sa mère l'a mis au monde. »",
+       "source": "Bukhari 1521",
+       "images": [
+        "pure"
+       ]
+      },
+      {
+       "title": "Tous égaux",
+       "body": "Riches et pauvres, de tous les pays, portent des habits simples et répondent au même appel.",
+       "source": "Bukhari 1549",
+       "images": [
+        "tents"
+       ],
+       "recite": [
+        "talbiya"
+       ]
+      },
+      {
+       "title": "La Omra",
+       "body": "C'est le petit pèlerinage. Il se fait presque toute l'année : ihram, tours de la Kaaba, marche entre Safa et Marwa, puis on coupe ses cheveux. Une Omra efface les fautes jusqu'à la suivante.",
+       "source": "Bukhari 1773",
+       "images": [
+        "redo"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Combien de fois le Hajj est-il obligatoire ?",
+       "options": [
+        "Chaque année",
+        "Tous les dix ans",
+        "Une fois dans la vie"
+       ],
+       "answer": 2,
+       "why": "Muslim 1337."
+      },
+      {
+       "question": "Une personne pauvre commet-elle un péché en ne partant pas ?",
+       "options": [
+        "Non, il faut en avoir les moyens",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Coran 3:97."
+      }
+     ]
+    },
+    {
+     "id": "hajj2",
+     "title": "Les étapes du Hajj",
+     "summary": "Jour par jour",
+     "image": "tents",
+     "steps": [
+      {
+       "title": "Se préparer : l'ihram",
+       "body": "Avant d'arriver à La Mecque, à un lieu précis, on se lave et on fait l'intention. L'homme porte deux tissus sans couture. On répète la talbiya : « Labbayka… »",
+       "source": "Risala 28.02",
+       "images": [
+        "cover"
+       ]
+      },
+      {
+       "title": "La Kaaba, Safa et Marwa",
+       "body": "On fait sept tours autour de la Kaaba, qui reste à sa gauche. On prie deux rakaas, puis on fait sept trajets entre Safa et Marwa.",
+       "source": "Risala 28.04 et 28.05",
+       "images": [
+        "qibla"
+       ]
+      },
+      {
+       "title": "Le grand jour : Arafat",
+       "body": "Le 8 dhou al-hijja, on va à Mina. Le 9, on reste à Arafat jusqu'au coucher du soleil, à invoquer Allah. C'est le cœur du Hajj. On passe la nuit à Mouzdalifa.",
+       "source": "Risala 28.06 à 28.08 ; Muslim 1348",
+       "images": [
+        "mountain"
+       ]
+      },
+      {
+       "title": "Les derniers jours",
+       "body": "Le 10, on lance sept cailloux, on sacrifie une bête si on la doit, on se rase la tête (la femme coupe une petite mèche) et on refait sept tours de la Kaaba. On reste à Mina deux ou trois jours, puis on fait les tours d'adieu.\n\nAvant de partir, suivez une formation avec votre mosquée ou votre agence.",
+       "source": "Risala 28.09 à 28.12",
+       "images": [
+        "tents"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Où les pèlerins passent-ils la journée du 9 dhou al-hijja ?",
+       "options": [
+        "À Arafat",
+        "À Mouzdalifa toute la journée",
+        "À Médine"
+       ],
+       "answer": 0,
+       "why": "Risala 28.07."
+      },
+      {
+       "question": "Combien de tours fait-on autour de la Kaaba ?",
+       "options": [
+        "Sept",
+        "Trois",
+        "Dix"
+       ],
+       "answer": 0,
+       "why": "Risala 28.04."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prophete",
+   "title": "Le Prophète ﷺ",
+   "summary": "Sa vie et son exemple",
+   "image": "mosque",
+   "lessons": [
+    {
+     "id": "enfance",
+     "title": "Un enfant de La Mecque",
+     "summary": "De la naissance à quarante ans",
+     "image": "house",
+     "steps": [
+      {
+       "title": "Un orphelin",
+       "body": "Mouhammad ﷺ est né à La Mecque, un lundi, vers l'an 570. Son père était déjà mort et il perdit sa mère tout petit. Son grand-père, puis son oncle, prirent soin de lui.",
+       "source": "Muslim 1162 (le lundi) ; récits de la Sira",
+       "verse": "93:6-8",
+       "images": [
+        "house"
+       ]
+      },
+      {
+       "title": "Berger, puis commerçant",
+       "body": "Enfant, il gardait des moutons, comme les autres prophètes. Adulte, il fit du commerce. Il était connu pour son honnêteté.",
+       "source": "Bukhari 2262 ; récits de la Sira",
+       "images": [
+        "tree"
+       ]
+      },
+      {
+       "title": "Khadija",
+       "body": "Il épousa Khadija, une commerçante respectée. Elle fut son soutien et la première à croire en lui.",
+       "source": "Bukhari 3 ; récits de la Sira",
+       "images": [
+        "heart"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quel métier a-t-il fait dans sa jeunesse ?",
+       "options": [
+        "Pêcheur",
+        "Forgeron",
+        "Berger"
+       ],
+       "answer": 2,
+       "why": "Bukhari 2262."
+      },
+      {
+       "question": "Qui était Khadija ?",
+       "options": [
+        "Sa sœur",
+        "Son épouse et la première à croire en lui",
+        "Une reine"
+       ],
+       "answer": 1,
+       "why": "Elle l'a rassuré dès la première révélation (Bukhari 3)."
+      }
+     ]
+    },
+    {
+     "id": "revelation",
+     "title": "La première révélation",
+     "summary": "La grotte de Hira",
+     "image": "mountain",
+     "steps": [
+      {
+       "title": "Seul dans la montagne",
+       "body": "Il aimait se retirer dans la grotte de Hira, près de La Mecque, pour adorer Allah. Il avait quarante ans.",
+       "source": "Bukhari 3 et 3851",
+       "images": [
+        "mountain"
+       ]
+      },
+      {
+       "title": "« Lis ! »",
+       "body": "L'ange Jibril vint à lui et lui dit : « Lis ! » Il répondit : « Je ne sais pas lire. » L'ange le serra très fort, trois fois, puis récita ces versets, les premiers révélés.",
+       "source": "Bukhari 3",
+       "verse": "96:1-5",
+       "images": [
+        "book"
+       ]
+      },
+      {
+       "title": "Les mots de Khadija",
+       "body": "Il rentra en tremblant : « Couvrez-moi ! » Khadija lui dit qu'Allah ne l'humilierait jamais : il gardait les liens de famille, aidait les faibles et accueillait ses hôtes.",
+       "source": "Bukhari 3",
+       "images": [
+        "house"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quel est le premier mot révélé ?",
+       "options": [
+        "« Lis ! »",
+        "« Pars ! »",
+        "« Prie ! »"
+       ],
+       "answer": 0,
+       "why": "Sourate 96, verset 1 (Bukhari 3)."
+      },
+      {
+       "question": "À quel âge a-t-il reçu la révélation ?",
+       "options": [
+        "Quarante ans",
+        "Soixante ans",
+        "Vingt ans"
+       ],
+       "answer": 0,
+       "why": "Bukhari 3851."
+      }
+     ]
+    },
+    {
+     "id": "mecque",
+     "title": "Treize ans de patience",
+     "summary": "L'appel à La Mecque",
+     "image": "path",
+     "steps": [
+      {
+       "title": "Un appel mal reçu",
+       "body": "Il appela les gens à adorer Allah seul. Quelques-uns crurent. Beaucoup se moquèrent, puis firent souffrir les musulmans.",
+       "source": "Bukhari 3851 ; récits de la Sira",
+       "verse": "94:5-6",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "Il refuse la vengeance",
+       "body": "Un jour, rejeté et blessé, il reçut la visite d'un ange qui proposa d'écraser ses ennemis entre deux montagnes. Il refusa : il espérait que leurs enfants adoreraient Allah.",
+       "source": "Bukhari 3231",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Le voyage de nuit",
+       "body": "Une nuit, Allah le fit voyager de La Mecque à Jérusalem, puis monter aux cieux. C'est là que les cinq prières furent données.",
+       "source": "Bukhari 3887",
+       "verse": "17:1",
+       "images": [
+        "stars"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'a-t-il fait quand on lui a proposé de punir ses ennemis ?",
+       "options": [
+        "Il a refusé et espéré leur bien",
+        "Il a accepté",
+        "Il a quitté l'Arabie"
+       ],
+       "answer": 0,
+       "why": "Bukhari 3231."
+      },
+      {
+       "question": "Qu'a-t-il reçu pendant le voyage de nuit ?",
+       "options": [
+        "La zakat",
+        "Les cinq prières",
+        "Le jeûne"
+       ],
+       "answer": 1,
+       "why": "Bukhari 3887."
+      }
+     ]
+    },
+    {
+     "id": "hijra",
+     "title": "L'Hégire",
+     "summary": "Le départ vers Médine",
+     "image": "tents",
+     "steps": [
+      {
+       "title": "Partir pour croire librement",
+       "body": "Vers 622, les musulmans quittèrent La Mecque pour Médine. C'est l'Hégire, point de départ du calendrier musulman.",
+       "source": "Bukhari 3851 ; récits de la Sira",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "Dans la grotte",
+       "body": "Poursuivi, il se cacha dans une grotte avec Abou Bakr, qui s'inquiétait. Il lui dit : « Que penses-tu de deux personnes dont Allah est le troisième ? »",
+       "source": "Bukhari 3653 ; Coran 9:40",
+       "images": [
+        "mountain"
+       ]
+      },
+      {
+       "title": "Une mosquée et des frères",
+       "body": "À Médine, il construisit une mosquée. Puis il fit de chaque habitant le frère d'un exilé, pour qu'ils s'entraident.",
+       "source": "Bukhari 428 et 3781",
+       "verse": "49:10",
+       "images": [
+        "mosque"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'est-ce que l'Hégire ?",
+       "options": [
+        "Une fête",
+        "Une prière",
+        "Le départ de La Mecque vers Médine"
+       ],
+       "answer": 2,
+       "why": "Elle marque le début du calendrier musulman."
+      },
+      {
+       "question": "Qui était avec lui dans la grotte ?",
+       "options": [
+        "Omar",
+        "Son oncle",
+        "Abou Bakr"
+       ],
+       "answer": 2,
+       "why": "Bukhari 3653."
+      }
+     ]
+    },
+    {
+     "id": "medine",
+     "title": "De Médine à La Mecque",
+     "summary": "Une communauté naît",
+     "image": "handshake",
+     "steps": [
+      {
+       "title": "Vivre ensemble",
+       "body": "À Médine naît une communauté. Le jeûne du Ramadan, la zakat et le changement de Qibla y sont établis.",
+       "source": "Coran 2:144 et 2:183 ; récits de la Sira",
+       "verse": "2:144",
+       "images": [
+        "mosque"
+       ]
+      },
+      {
+       "title": "Des années difficiles",
+       "body": "Les Mecquois attaquèrent plusieurs fois. Il y eut des combats, des blessés et des traités de paix. Même en guerre, le Prophète ﷺ interdisait de tuer les femmes et les enfants.",
+       "source": "Bukhari 3015 ; récits de la Sira",
+       "images": [
+        "mountain"
+       ]
+      },
+      {
+       "title": "Le retour",
+       "body": "Vers 630, il revint à La Mecque avec les siens. Il promit la sécurité à ceux qui restaient chez eux et enleva les idoles autour de la Kaaba.",
+       "source": "Muslim 1780 ; Bukhari 4287",
+       "images": [
+        "qibla"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'a-t-il enlevé autour de la Kaaba ?",
+       "options": [
+        "Les arbres",
+        "Les tentes",
+        "Les idoles"
+       ],
+       "answer": 2,
+       "why": "Bukhari 4287."
+      },
+      {
+       "question": "Que devenaient les gens de La Mecque restés chez eux ?",
+       "options": [
+        "Ils étaient chassés",
+        "Ils étaient en sécurité"
+       ],
+       "answer": 1,
+       "why": "Muslim 1780."
+      }
+     ]
+    },
+    {
+     "id": "adieu",
+     "title": "Le pèlerinage d'adieu",
+     "summary": "Ses derniers conseils",
+     "image": "tents",
+     "steps": [
+      {
+       "title": "Le sermon d'Arafat",
+       "body": "Il dit que le sang et les biens de chacun sont sacrés, que l'usure est abolie, qu'il faut craindre Allah dans la façon de traiter les femmes, et de tenir ferme au Livre d'Allah.",
+       "source": "Muslim 1218",
+       "images": [
+        "voice"
+       ]
+      },
+      {
+       "title": "Sa mort",
+       "body": "Il mourut à Médine à soixante-trois ans, chez Aïcha, sa tête contre elle.",
+       "source": "Bukhari 4449 et 3536",
+       "images": [
+        "house"
+       ]
+      },
+      {
+       "title": "Le message reste",
+       "body": "Les gens étaient bouleversés. Abou Bakr rappela que Mouhammad ﷺ était un messager, et qu'Allah, Lui, est vivant et ne meurt pas.",
+       "source": "Bukhari 1241",
+       "verse": "3:144",
+       "images": [
+        "light"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "À quoi a-t-il demandé de tenir ferme ?",
+       "options": [
+        "À sa maison",
+        "À ses vêtements",
+        "Au Livre d'Allah"
+       ],
+       "answer": 2,
+       "why": "Muslim 1218."
+      },
+      {
+       "question": "Qu'a rappelé Abou Bakr ?",
+       "options": [
+        "Que l'islam était fini",
+        "Qu'Allah est vivant et ne meurt pas"
+       ],
+       "answer": 1,
+       "why": "Bukhari 1241."
+      }
+     ]
+    },
+    {
+     "id": "caractere",
+     "title": "Son caractère",
+     "summary": "Le meilleur exemple",
+     "image": "heart",
+     "steps": [
+      {
+       "title": "À la maison",
+       "body": "Aïcha raconte qu'il aidait sa famille dans les travaux de la maison, et partait prier quand venait l'heure.",
+       "source": "Bukhari 676",
+       "images": [
+        "house"
+       ]
+      },
+      {
+       "title": "Doux et juste",
+       "body": "Il n'a jamais frappé une femme ni un serviteur. Entre deux choses permises, il choisissait la plus facile. Il ne se vengeait pas pour lui-même.",
+       "source": "Muslim 2328 ; Bukhari 3560",
+       "verse": "3:159",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Un modèle pour nous",
+       "body": "Chaque jour, essayez une chose de lui : sourire, saluer le premier, aider chez vous, pardonner.",
+       "verse": "33:21",
+       "images": [
+        "steps"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que faisait-il chez lui ?",
+       "options": [
+        "Il se faisait servir",
+        "Il aidait sa famille"
+       ],
+       "answer": 1,
+       "why": "Bukhari 676."
+      },
+      {
+       "question": "Entre deux choses permises, laquelle choisissait-il ?",
+       "options": [
+        "La plus facile",
+        "La plus dure"
+       ],
+       "answer": 0,
+       "why": "Bukhari 3560."
+      }
+     ]
+    },
+    {
+     "id": "aimer",
+     "title": "L'aimer et prier sur lui",
+     "summary": "Un amour qui se montre",
+     "image": "beads",
+     "steps": [
+      {
+       "title": "L'aimer plus que tout",
+       "body": "« Aucun de vous n'est croyant tant qu'il ne m'aime pas plus que son père, ses enfants et tous les gens. »",
+       "source": "Bukhari 15",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Prier sur lui",
+       "body": "Quand on entend son nom, on dit « salla llâhu ʿalayhi wa sallam » : que la prière et le salut d'Allah soient sur lui. C'est ce que veut dire le signe ﷺ. Pour une prière sur lui, Allah prie dix fois sur vous.",
+       "source": "Muslim 408",
+       "verse": "33:56",
+       "images": [
+        "voice"
+       ]
+      },
+      {
+       "title": "Sans exagérer",
+       "body": "Il a dit : « Ne m'élevez pas trop haut. Dites : le serviteur d'Allah et Son messager. » On l'aime et on le suit, mais on ne lui adresse pas nos prières.",
+       "source": "Bukhari 3445",
+       "images": [
+        "fine"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que dit-on en entendant son nom ?",
+       "options": [
+        "« Salla llâhu ʿalayhi wa sallam »",
+        "Rien",
+        "« Amin »"
+       ],
+       "answer": 0,
+       "why": "Coran 33:56."
+      },
+      {
+       "question": "Peut-on adorer le Prophète ﷺ ?",
+       "options": [
+        "Oui",
+        "Non, seul Allah est adoré"
+       ],
+       "answer": 1,
+       "why": "Il est le serviteur et le messager d'Allah (Bukhari 3445)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prophetes",
+   "title": "Les autres prophètes",
+   "summary": "Des histoires pour aujourd'hui",
+   "image": "path",
+   "lessons": [
+    {
+     "id": "adam",
+     "title": "Adam",
+     "summary": "L'erreur et le pardon",
+     "image": "tree",
+     "steps": [
+      {
+       "title": "Le premier homme",
+       "body": "Allah créa Adam de terre, puis son épouse, et les fit vivre au Paradis. Satan, par orgueil, refusa de l'honorer.",
+       "source": "Coran 2:30-36, 3:59, 7:11-12",
+       "verse": "3:59",
+       "images": [
+        "tree"
+       ]
+      },
+      {
+       "title": "L'erreur",
+       "body": "Ils mangèrent de l'arbre interdit. Mais ils reconnurent leur faute et demandèrent pardon. Allah leur pardonna.",
+       "source": "Coran 2:35-37",
+       "verse": "7:23",
+       "images": [
+        "dua"
+       ]
+      },
+      {
+       "title": "La leçon",
+       "body": "Satan s'est entêté, Adam s'est repenti. Se tromper est humain. Ce qui compte, c'est de revenir à Allah. Et personne ne porte la faute d'Adam.",
+       "source": "Coran 2:37 et 53:38",
+       "images": [
+        "redo"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'a fait Adam après son erreur ?",
+       "options": [
+        "Il a demandé pardon",
+        "Il s'est entêté",
+        "Il a accusé Allah"
+       ],
+       "answer": 0,
+       "why": "Coran 7:23."
+      },
+      {
+       "question": "Naît-on coupable de la faute d'Adam ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Nul ne porte la faute d'un autre (Coran 53:38)."
+      }
+     ]
+    },
+    {
+     "id": "nouh",
+     "title": "Nouh (Noé)",
+     "summary": "Tenir bon longtemps",
+     "image": "boat",
+     "steps": [
+      {
+       "title": "Des siècles d'appel",
+       "body": "Nouh appela son peuple à Allah pendant neuf cent cinquante ans, nuit et jour. Peu le crurent.",
+       "source": "Coran 29:14, 11:40",
+       "verse": "71:5-6",
+       "images": [
+        "voice"
+       ]
+      },
+      {
+       "title": "L'arche",
+       "body": "Allah lui ordonna de construire un bateau. On se moqua de lui. Puis l'eau monta, et les croyants furent sauvés.",
+       "source": "Coran 11:37-44",
+       "verse": "11:37",
+       "images": [
+        "boat"
+       ]
+      },
+      {
+       "title": "La leçon",
+       "body": "Le succès ne se mesure pas au nombre. On fait sa part, avec patience, même quand les autres rient.",
+       "source": "Coran 11:36-38",
+       "images": [
+        "steps"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'a construit Nouh ?",
+       "options": [
+        "Une mosquée",
+        "Une tour",
+        "Un bateau"
+       ],
+       "answer": 2,
+       "why": "Coran 11:37."
+      },
+      {
+       "question": "Quelle leçon retenir ?",
+       "options": [
+        "Rester patient même si peu de gens suivent",
+        "Abandonner si on se moque"
+       ],
+       "answer": 0,
+       "why": "Il a appelé pendant neuf cent cinquante ans (Coran 29:14)."
+      }
+     ]
+    },
+    {
+     "id": "ibrahim",
+     "title": "Ibrahim (Abraham)",
+     "summary": "La confiance totale",
+     "image": "flame",
+     "steps": [
+      {
+       "title": "Seul contre les idoles",
+       "body": "Jeune, il montra à son peuple que les idoles ne parlent pas et n'aident personne. On le jeta au feu. Allah le sauva.",
+       "source": "Coran 21:51-70",
+       "verse": "21:69",
+       "images": [
+        "flame"
+       ]
+      },
+      {
+       "title": "Le sacrifice",
+       "body": "Il vit en rêve qu'il devait sacrifier son fils. Tous deux acceptèrent d'obéir. Allah remplaça l'enfant par un animal. C'est ce que rappelle la fête du sacrifice.",
+       "source": "Coran 37:102-107",
+       "verse": "37:102",
+       "images": [
+        "sheep"
+       ]
+      },
+      {
+       "title": "La Kaaba",
+       "body": "Avec son fils Ismaïl, il construisit la Kaaba, vers laquelle nous prions.",
+       "verse": "2:127",
+       "images": [
+        "qibla"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que rappelle la fête du sacrifice ?",
+       "options": [
+        "L'Hégire",
+        "L'obéissance d'Ibrahim et de son fils",
+        "La fin du Ramadan"
+       ],
+       "answer": 1,
+       "why": "Coran 37:102-107."
+      },
+      {
+       "question": "Avec qui a-t-il construit la Kaaba ?",
+       "options": [
+        "Nouh",
+        "Son fils Ismaïl",
+        "Moussa"
+       ],
+       "answer": 1,
+       "why": "Coran 2:127."
+      }
+     ]
+    },
+    {
+     "id": "youssouf",
+     "title": "Youssouf (Joseph)",
+     "summary": "Du puits au palais",
+     "image": "well",
+     "steps": [
+      {
+       "title": "Trahi",
+       "body": "Ses frères, jaloux, le jetèrent dans un puits. Il fut vendu comme esclave en Égypte.",
+       "source": "Coran 12:8-20",
+       "images": [
+        "well"
+       ]
+      },
+      {
+       "title": "Fidèle",
+       "body": "Une femme puissante voulut le séduire. Il refusa et préféra la prison à la faute.",
+       "source": "Coran 12:23-35",
+       "verse": "12:33",
+       "images": [
+        "nope"
+       ]
+      },
+      {
+       "title": "Il pardonne",
+       "body": "Il devint ministre. Quand ses frères vinrent, affamés, il aurait pu se venger. Il leur pardonna.",
+       "source": "Coran 12:54-92",
+       "verse": "12:92",
+       "images": [
+        "handshake"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'a fait Youssouf quand il a eu le pouvoir sur ses frères ?",
+       "options": [
+        "Il les a mis en prison",
+        "Il leur a pardonné"
+       ],
+       "answer": 1,
+       "why": "Coran 12:92."
+      },
+      {
+       "question": "Pourquoi est-il allé en prison ?",
+       "options": [
+        "Il avait volé",
+        "Il a refusé de commettre une faute"
+       ],
+       "answer": 1,
+       "why": "Coran 12:33."
+      }
+     ]
+    },
+    {
+     "id": "moussa",
+     "title": "Moussa (Moïse)",
+     "summary": "Face au tyran",
+     "image": "sea",
+     "steps": [
+      {
+       "title": "Un bébé sur le fleuve",
+       "body": "Pharaon tuait les fils des Israélites. Allah inspira à la mère de Moussa de le poser sur le fleuve, et le lui rendit.",
+       "source": "Coran 28:4-13",
+       "verse": "28:7",
+       "images": [
+        "river"
+       ]
+      },
+      {
+       "title": "Allah lui parle",
+       "body": "Près d'une montagne, Allah lui parla et l'envoya vers Pharaon avec son frère Haroun (Aaron), en lui demandant de parler avec douceur.",
+       "source": "Coran 20:9-44",
+       "verse": "20:44",
+       "images": [
+        "mountain"
+       ]
+      },
+      {
+       "title": "La mer s'ouvre",
+       "body": "Poursuivi, il ne perdit pas confiance : « Mon Seigneur est avec moi. » La mer s'ouvrit et son peuple fut sauvé. On jeûne le jour d'Achoura en souvenir.",
+       "source": "Coran 26:61-67 ; Bukhari 2004",
+       "verse": "26:62-63",
+       "images": [
+        "sea"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Comment devait-il parler à Pharaon ?",
+       "options": [
+        "En criant",
+        "Avec douceur"
+       ],
+       "answer": 1,
+       "why": "Coran 20:44."
+      },
+      {
+       "question": "Que rappelle le jour d'Achoura ?",
+       "options": [
+        "Le salut de Moussa et de son peuple",
+        "La naissance de Nouh"
+       ],
+       "answer": 0,
+       "why": "Bukhari 2004."
+      }
+     ]
+    },
+    {
+     "id": "issa",
+     "title": "ʿIssa (Jésus) et Maryam",
+     "summary": "Un grand prophète et sa mère",
+     "image": "light",
+     "steps": [
+      {
+       "title": "Maryam",
+       "body": "Pure et pieuse, elle eut un enfant sans père, par la volonté d'Allah. Une sourate entière porte son nom.",
+       "source": "Coran 3:45-47 et 19:16-34",
+       "verse": "3:45",
+       "images": [
+        "light"
+       ]
+      },
+      {
+       "title": "Un prophète",
+       "body": "Bébé, il parla pour défendre sa mère. Adulte, il guérit des malades par la permission d'Allah et appela à L'adorer seul.",
+       "source": "Coran 19:29-33 et 3:49-51",
+       "verse": "19:30",
+       "images": [
+        "medicine"
+       ]
+      },
+      {
+       "title": "Ce que croient les musulmans",
+       "body": "Il est un messager, pas le fils de Dieu. Il n'a pas été crucifié : Allah l'a élevé vers Lui. Il reviendra avant la fin des temps.",
+       "source": "Coran 4:157-158 et 4:171 ; Bukhari 3448",
+       "images": [
+        "book"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Pour les musulmans, qui est Jésus ?",
+       "options": [
+        "Le fils de Dieu",
+        "Un grand messager d'Allah",
+        "Un simple sage"
+       ],
+       "answer": 1,
+       "why": "Coran 4:171."
+      },
+      {
+       "question": "Quelle sourate porte le nom de sa mère ?",
+       "options": [
+        "Yassine",
+        "Al-Fatiha",
+        "Maryam"
+       ],
+       "answer": 2,
+       "why": "C'est la sourate 19."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coeur",
+   "title": "Un beau caractère",
+   "summary": "Soigner son cœur et sa langue",
+   "image": "heart",
+   "lessons": [
+    {
+     "id": "repentir",
+     "title": "Le repentir",
+     "summary": "Revenir, toujours",
+     "image": "redo",
+     "steps": [
+      {
+       "title": "La porte est ouverte",
+       "body": "Tout le monde fait des fautes. Allah se réjouit de celui qui revient à Lui, plus qu'un voyageur qui retrouve sa monture perdue dans le désert.",
+       "source": "Muslim 2747",
+       "verse": "4:110",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Comment se repentir ?",
+       "body": "Arrêter la faute.\nLa regretter.\nDécider de ne pas recommencer.\nSi on a fait du tort à quelqu'un, réparer ou rendre ce qu'on a pris.",
+       "source": "Conditions données par les savants ; Coran 3:135",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Et si je retombe ?",
+       "body": "On recommence, sincèrement. Même le Prophète ﷺ demandait pardon plus de soixante-dix fois par jour. Ne racontez pas vos fautes : Allah les a cachées, gardez-les cachées.",
+       "source": "Bukhari 6307 et 6069",
+       "images": [
+        "redo"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quelle est la première étape du repentir ?",
+       "options": [
+        "Arrêter la faute",
+        "En parler à tout le monde"
+       ],
+       "answer": 0,
+       "why": "On arrête, on regrette, on décide de ne pas recommencer."
+      },
+      {
+       "question": "J'ai volé un objet. Regretter suffit-il ?",
+       "options": [
+        "Oui",
+        "Non, il faut aussi le rendre"
+       ],
+       "answer": 1,
+       "why": "Le droit des autres doit être réparé."
+      }
+     ]
+    },
+    {
+     "id": "patience",
+     "title": "Patience et gratitude",
+     "summary": "Gagner dans tous les cas",
+     "image": "light",
+     "steps": [
+      {
+       "title": "Le cas étonnant du croyant",
+       "body": "Tout est un bien pour lui : heureux, il remercie ; éprouvé, il patiente. Dans les deux cas, il est gagnant.",
+       "source": "Muslim 2999",
+       "images": [
+        "scales"
+       ]
+      },
+      {
+       "title": "Dire merci",
+       "body": "On remercie Allah avec le cœur, avec la langue (« al-hamdu lillâh ») et en utilisant bien ce qu'Il donne. On remercie aussi les gens. Regardez celui qui a moins, pas celui qui a plus.",
+       "source": "Abou Daoud 4811 ; Muslim 2963",
+       "verse": "14:7",
+       "images": [
+        "gift"
+       ]
+      },
+      {
+       "title": "Tenir dans l'épreuve",
+       "body": "La patience n'interdit ni de pleurer ni de chercher une solution. C'est ne pas se révolter contre Allah. Si la tristesse dure, parlez-en à un proche et à un médecin.",
+       "source": "Coran 2:155-157 ; Risala 20.01",
+       "verse": "2:153",
+       "images": [
+        "heart"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Un croyant patient a-t-il le droit de pleurer ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 1,
+       "why": "Risala 20.01. On évite seulement de crier contre le destin."
+      },
+      {
+       "question": "Que fait le croyant quand il est heureux ?",
+       "options": [
+        "Il remercie Allah",
+        "Il oublie Allah"
+       ],
+       "answer": 0,
+       "why": "Muslim 2999."
+      }
+     ]
+    },
+    {
+     "id": "langue",
+     "title": "Garder sa langue",
+     "summary": "Vérité, silence, douceur",
+     "image": "voice",
+     "steps": [
+      {
+       "title": "Dire la vérité",
+       "body": "« La vérité mène au bien, et le bien mène au Paradis. » Le mensonge, même répété pour rire, abîme la confiance.",
+       "source": "Bukhari 6094",
+       "verse": "33:70",
+       "images": [
+        "voice"
+       ]
+      },
+      {
+       "title": "La médisance",
+       "body": "C'est dire de son frère, en son absence, une chose vraie qu'il n'aimerait pas entendre. Si elle est fausse, c'est de la calomnie, plus grave encore. Cela vaut aussi pour les messages et les réseaux.",
+       "source": "Muslim 2589",
+       "verse": "49:12",
+       "images": [
+        "nope"
+       ]
+      },
+      {
+       "title": "Bien ou silence",
+       "body": "« Que celui qui croit en Allah et au Jour dernier dise du bien ou se taise. » Avant de partager une nouvelle, vérifiez-la.",
+       "source": "Bukhari 6018",
+       "verse": "49:6",
+       "images": [
+        "doubt"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Dire une chose vraie mais blessante sur un absent, c'est…",
+       "options": [
+        "De l'honnêteté",
+        "De la médisance"
+       ],
+       "answer": 1,
+       "why": "Muslim 2589."
+      },
+      {
+       "question": "Que faire avant de partager une nouvelle ?",
+       "options": [
+        "La vérifier",
+        "La partager vite"
+       ],
+       "answer": 0,
+       "why": "Coran 49:6."
+      }
+     ]
+    },
+    {
+     "id": "colere",
+     "title": "Colère et pardon",
+     "summary": "La vraie force",
+     "image": "flame",
+     "steps": [
+      {
+       "title": "Le conseil du Prophète ﷺ",
+       "body": "Un homme demanda un conseil. Il répondit : « Ne te mets pas en colère », et le répéta plusieurs fois.",
+       "source": "Bukhari 6116",
+       "images": [
+        "flame"
+       ]
+      },
+      {
+       "title": "Qui est fort ?",
+       "body": "« Le fort n'est pas celui qui terrasse les autres, c'est celui qui se maîtrise quand il est en colère. »",
+       "source": "Bukhari 6114",
+       "verse": "3:134",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Que faire sur le moment ?",
+       "body": "Dire « aʿûdhu billâhi mina sh-shaytâni r-rajîm » (je cherche refuge auprès d'Allah contre Satan). Se taire, s'asseoir, s'éloigner un peu. Reprendre la discussion plus tard.",
+       "source": "Bukhari 6115 ; Abou Daoud 4782",
+       "images": [
+        "sit"
+       ]
+      },
+      {
+       "title": "Pardonner",
+       "body": "Pardonner ne rabaisse pas : Allah élève celui qui pardonne. Pardonner n'oblige pas à rester en danger : si l'on vous fait du mal, protégez-vous et demandez de l'aide.",
+       "source": "Muslim 2588",
+       "verse": "41:34",
+       "images": [
+        "handshake"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qui est vraiment fort ?",
+       "options": [
+        "Celui qui frappe le plus fort",
+        "Celui qui se maîtrise dans la colère"
+       ],
+       "answer": 1,
+       "why": "Bukhari 6114."
+      },
+      {
+       "question": "Que dire quand la colère monte ?",
+       "options": [
+        "Tout ce que l'on pense",
+        "« Aʿûdhu billâhi mina sh-shaytâni r-rajîm »"
+       ],
+       "answer": 1,
+       "why": "Bukhari 6115."
+      }
+     ]
+    },
+    {
+     "id": "humilite",
+     "title": "Orgueil et jalousie",
+     "summary": "Deux maladies du cœur",
+     "image": "human",
+     "steps": [
+      {
+       "title": "L'orgueil",
+       "body": "« C'est rejeter la vérité et mépriser les gens. » Aimer être bien habillé n'est pas de l'orgueil : Allah est beau et Il aime la beauté.",
+       "source": "Muslim 91",
+       "verse": "31:18",
+       "images": [
+        "human"
+       ]
+      },
+      {
+       "title": "Le racisme",
+       "body": "Aucun peuple ne vaut mieux qu'un autre. Le plus noble est celui qui craint le plus Allah.",
+       "verse": "49:13",
+       "images": [
+        "handshake"
+       ]
+      },
+      {
+       "title": "La jalousie",
+       "body": "L'envieux voudrait que l'autre perde ce qu'il a. Le remède : demander à Allah de Sa bonté, et souhaiter du bien à l'autre.",
+       "source": "Muslim 2564 ; Bukhari 13",
+       "verse": "4:32",
+       "images": [
+        "heart"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Aimer les beaux vêtements, est-ce de l'orgueil ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "answer": 1,
+       "why": "L'orgueil, c'est rejeter la vérité et mépriser les gens (Muslim 91)."
+      },
+      {
+       "question": "Qui est le plus noble auprès d'Allah ?",
+       "options": [
+        "Celui d'un certain peuple",
+        "Celui qui Le craint le plus",
+        "Le plus riche"
+       ],
+       "answer": 1,
+       "why": "Coran 49:13."
+      }
+     ]
+    },
+    {
+     "id": "generosite",
+     "title": "Générosité",
+     "summary": "Donner sans être riche",
+     "image": "gift",
+     "steps": [
+      {
+       "title": "Donner n'appauvrit pas",
+       "body": "« L'aumône ne diminue pas un bien. » On donne ce que l'on peut, sans rappeler ensuite ce que l'on a donné.",
+       "source": "Muslim 2588",
+       "verse": "2:261",
+       "images": [
+        "gift"
+       ]
+      },
+      {
+       "title": "Tout bien est une aumône",
+       "body": "Sourire à son frère, guider celui qui est perdu, enlever un obstacle du chemin, dire une bonne parole : ce sont des aumônes.",
+       "source": "Bukhari 6021 et 2989 ; Tirmidhi 1956",
+       "images": [
+        "handshake"
+       ]
+      },
+      {
+       "title": "Ce qui continue après nous",
+       "body": "Quand une personne meurt, trois choses continuent : une aumône durable (un puits, un arbre…), un savoir utile, et un enfant pieux qui prie pour elle.",
+       "source": "Muslim 1631",
+       "images": [
+        "tree"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Un sourire peut-il être une aumône ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "answer": 0,
+       "why": "Tirmidhi 1956."
+      },
+      {
+       "question": "Laquelle de ces actions continue après la mort ?",
+       "options": [
+        "Un savoir utile",
+        "Une belle voiture"
+       ],
+       "answer": 0,
+       "why": "Muslim 1631."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autres",
+   "title": "Vivre avec les autres",
+   "summary": "Famille, voisins, société",
+   "image": "handshake",
+   "lessons": [
+    {
+     "id": "parents",
+     "title": "Ses parents",
+     "summary": "Juste après Allah",
+     "image": "family",
+     "steps": [
+      {
+       "title": "Un ordre d'Allah",
+       "body": "Allah ordonne la bonté envers les parents juste après Son adoration. Pas même un signe d'agacement.",
+       "verse": "17:23-24",
+       "images": [
+        "family"
+       ]
+      },
+      {
+       "title": "Ta mère",
+       "body": "Un homme demanda : « Qui mérite le plus ma bonne compagnie ? — Ta mère. — Et ensuite ? — Ta mère. — Et ensuite ? — Ta mère. — Et ensuite ? — Ton père. »",
+       "source": "Bukhari 5971",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "S'ils ne sont pas musulmans",
+       "body": "On reste bon et respectueux avec eux. On ne leur obéit pas si leur demande est un péché, et on le dit avec douceur.",
+       "source": "Risala 40.25",
+       "verse": "31:15",
+       "images": [
+        "handshake"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Combien de fois le Prophète ﷺ a-t-il répondu « Ta mère » ?",
+       "options": [
+        "Trois",
+        "Une",
+        "Cinq"
+       ],
+       "answer": 0,
+       "why": "Puis il a dit « Ton père » (Bukhari 5971)."
+      },
+      {
+       "question": "Mes parents ne sont pas musulmans. Dois-je être bon avec eux ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "answer": 0,
+       "why": "Coran 31:15."
+      }
+     ]
+    },
+    {
+     "id": "mariage",
+     "title": "Le mariage",
+     "summary": "Affection et respect",
+     "image": "house",
+     "steps": [
+      {
+       "title": "Un signe d'Allah",
+       "body": "Le mariage est une demeure de paix, d'affection et de tendresse.",
+       "verse": "30:21",
+       "images": [
+        "house"
+       ]
+      },
+      {
+       "title": "Ce qui le rend valable",
+       "body": "Il faut l'accord des deux époux, un tuteur (wali) pour la femme, une dot pour elle et des témoins. Le Prophète ﷺ a demandé que la femme soit consultée : on ne marie pas quelqu'un de force. Faites aussi le mariage civil : il protège vos droits.",
+       "source": "Risala 32.01 ; Bukhari 5136",
+       "images": [
+        "writing"
+       ]
+      },
+      {
+       "title": "Choisir, puis bien vivre",
+       "body": "On cherche d'abord la religion et le bon caractère. « Les meilleurs d'entre vous sont les meilleurs envers leurs femmes. » On se parle, on s'aide, on garde les secrets de l'autre.",
+       "source": "Bukhari 5090 ; Tirmidhi 1162",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Quand ça va mal",
+       "body": "On discute, puis on demande conseil à des proches sages ou à un imam. Le divorce est permis, dans le respect. La violence n'a pas d'excuse : si vous êtes en danger, mettez-vous à l'abri et demandez de l'aide.",
+       "source": "Coran 4:35 et 2:229 ; Muslim 2328",
+       "images": [
+        "doubt"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Peut-on marier une personne sans son accord ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Le Prophète ﷺ a demandé que la femme soit consultée (Bukhari 5136)."
+      },
+      {
+       "question": "À qui appartient la dot ?",
+       "options": [
+        "À la mariée",
+        "Au mari",
+        "À son père"
+       ],
+       "answer": 0,
+       "why": "Coran 4:4."
+      }
+     ]
+    },
+    {
+     "id": "enfants",
+     "title": "Les enfants",
+     "summary": "Une confiance",
+     "image": "family",
+     "steps": [
+      {
+       "title": "Tendresse d'abord",
+       "body": "Un homme dit n'avoir jamais embrassé ses dix enfants. Le Prophète ﷺ répondit : « Celui qui n'est pas miséricordieux, on ne lui fait pas miséricorde. »",
+       "source": "Bukhari 5997",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Ce qu'on leur transmet",
+       "body": "L'amour d'Allah, la prière, le bon comportement. On leur montre l'exemple avant de leur faire des leçons.",
+       "source": "Coran 66:6",
+       "verse": "31:17-18",
+       "images": [
+        "family"
+       ]
+      },
+      {
+       "title": "Une responsabilité",
+       "body": "« Chacun de vous est un berger, responsable de son troupeau. » Traitez vos enfants avec justice, filles et garçons.",
+       "source": "Bukhari 2554 et 2587",
+       "images": [
+        "path"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'a fait le Prophète ﷺ avec son petit-fils ?",
+       "options": [
+        "Il l'a embrassé",
+        "Il l'a ignoré"
+       ],
+       "answer": 0,
+       "why": "Bukhari 5997."
+      },
+      {
+       "question": "Peut-on favoriser un enfant sur les autres ?",
+       "options": [
+        "Oui",
+        "Non, on est juste"
+       ],
+       "answer": 1,
+       "why": "Bukhari 2587."
+      }
+     ]
+    },
+    {
+     "id": "voisins",
+     "title": "Famille et voisins",
+     "summary": "Garder les liens",
+     "image": "house",
+     "steps": [
+      {
+       "title": "Les liens du sang",
+       "body": "Garder le lien, ce n'est pas seulement rendre une visite. C'est aussi faire le premier pas vers celui qui a coupé.",
+       "source": "Bukhari 5991 et 5986",
+       "images": [
+        "family"
+       ]
+      },
+      {
+       "title": "Le voisin",
+       "body": "L'ange Jibril a tellement recommandé le voisin que le Prophète ﷺ crut qu'il allait devenir un héritier. Musulman ou non, on ne lui fait pas de tort : bruit, déchets, mauvaises paroles.",
+       "source": "Bukhari 6014 et 6018",
+       "verse": "4:36",
+       "images": [
+        "house"
+       ]
+      },
+      {
+       "title": "L'invité",
+       "body": "Honorer son invité fait partie de la foi, selon ses moyens.",
+       "source": "Bukhari 6018",
+       "images": [
+        "plate"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qui garde vraiment les liens de famille ?",
+       "options": [
+        "Celui qui revient vers ceux qui ont coupé",
+        "Celui qui rend juste ce qu'il reçoit"
+       ],
+       "answer": 0,
+       "why": "Bukhari 5991."
+      },
+      {
+       "question": "Les droits du voisin concernent-ils aussi le non-musulman ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 1,
+       "why": "Le Coran cite le voisin proche ou éloigné (4:36)."
+      }
+     ]
+    },
+    {
+     "id": "freres",
+     "title": "Frères et sœurs en islam",
+     "summary": "Le salam et l'entraide",
+     "image": "handshake",
+     "steps": [
+      {
+       "title": "Le salam",
+       "body": "On dit « as-salâmu ʿalaykum » (que la paix soit sur vous). Répondre est obligatoire : « wa ʿalaykumu s-salâm ». Le plus jeune salue l'aîné, celui qui marche salue celui qui est assis.",
+       "source": "Risala 43.01 ; Bukhari 6234",
+       "verse": "4:86",
+       "images": [
+        "handshake"
+       ]
+      },
+      {
+       "title": "Cinq droits",
+       "body": "Rendre le salut, visiter le malade, suivre l'enterrement, accepter l'invitation, et répondre à celui qui éternue. S'il dit « al-hamdu lillâh », on répond « yarhamuka llâh » (qu'Allah te fasse miséricorde).",
+       "source": "Bukhari 1240",
+       "images": [
+        "star5"
+       ]
+      },
+      {
+       "title": "Un seul corps",
+       "body": "Les croyants sont comme un corps : quand un membre souffre, tout le corps souffre. On aime pour son frère ce qu'on aime pour soi, et on ne reste pas fâché plus de trois jours.",
+       "source": "Bukhari 6011, 13 et 6077",
+       "verse": "49:10",
+       "images": [
+        "heart"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Répondre au salam est…",
+       "options": [
+        "Facultatif",
+        "Obligatoire"
+       ],
+       "answer": 1,
+       "why": "Risala 43.01."
+      },
+      {
+       "question": "Que dit-on à celui qui éternue et loue Allah ?",
+       "options": [
+        "« Yarhamuka llâh »",
+        "« Allâhu akbar »"
+       ],
+       "answer": 0,
+       "why": "Qu'Allah te fasse miséricorde (Bukhari 1240 et 6224)."
+      },
+      {
+       "question": "Combien de temps au plus peut-on rester fâché ?",
+       "options": [
+        "Un an",
+        "Trois jours"
+       ],
+       "answer": 1,
+       "why": "Bukhari 6077."
+      }
+     ]
+    },
+    {
+     "id": "nonmus",
+     "title": "Avec les non-musulmans",
+     "summary": "Bonté et justice",
+     "image": "handshake",
+     "steps": [
+      {
+       "title": "Bonté et équité",
+       "body": "Allah aime que l'on soit bon et juste avec ceux qui vivent en paix avec nous : collègues, amis, voisins, famille.",
+       "verse": "60:8",
+       "images": [
+        "handshake"
+       ]
+      },
+      {
+       "title": "Pas de contrainte",
+       "body": "On ne force personne à croire. On explique l'islam par son comportement, avec de belles paroles.",
+       "source": "Coran 2:256 et 16:125",
+       "verse": "16:125",
+       "images": [
+        "voice"
+       ]
+      },
+      {
+       "title": "La justice pour tous",
+       "body": "Même la colère contre un groupe ne permet pas l'injustice. Tuer une personne protégée par un accord est un crime très grave. On respecte ses engagements et les lois du pays où l'on vit.",
+       "source": "Bukhari 3166",
+       "verse": "5:8",
+       "images": [
+        "scales"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Peut-on forcer quelqu'un à devenir musulman ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Coran 2:256."
+      },
+      {
+       "question": "Peut-on être injuste envers des gens que l'on n'aime pas ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Coran 5:8."
+      }
+     ]
+    },
+    {
+     "id": "nature",
+     "title": "Les animaux et la terre",
+     "summary": "Des créatures d'Allah",
+     "image": "tree",
+     "steps": [
+      {
+       "title": "Le chien assoiffé",
+       "body": "Un homme descendit dans un puits pour donner à boire à un chien assoiffé. Allah lui pardonna.",
+       "source": "Bukhari 2466",
+       "images": [
+        "well"
+       ]
+      },
+      {
+       "title": "Interdit de faire souffrir",
+       "body": "Une femme fut punie pour avoir enfermé un chat jusqu'à ce qu'il meure de faim.",
+       "source": "Bukhari 2365",
+       "images": [
+        "nope"
+       ]
+      },
+      {
+       "title": "Prendre soin de la terre",
+       "body": "Celui qui plante un arbre a une récompense chaque fois qu'un homme ou un animal en mange. On ne gaspille ni l'eau, ni la nourriture.",
+       "source": "Bukhari 2320",
+       "verse": "7:31",
+       "images": [
+        "tree"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Pourquoi l'homme au puits a-t-il été pardonné ?",
+       "options": [
+        "Il a donné à boire à un chien",
+        "Il a creusé le puits"
+       ],
+       "answer": 0,
+       "why": "Bukhari 2466."
+      },
+      {
+       "question": "Planter un arbre peut-il être une aumône ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 1,
+       "why": "Bukhari 2320."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quotidien",
+   "title": "La vie de tous les jours",
+   "summary": "Manger, travailler, voyager",
+   "image": "house",
+   "lessons": [
+    {
+     "id": "manger",
+     "title": "Manger et boire",
+     "summary": "Le halal et les bonnes manières",
+     "image": "plate",
+     "steps": [
+      {
+       "title": "Presque tout est permis",
+       "body": "Sont interdits : le porc, le sang, la bête morte sans être égorgée, celle offerte à un autre qu'Allah, l'alcool et tout ce qui enivre.",
+       "source": "Coran 2:173 ; Muslim 2003",
+       "verse": "2:168",
+       "images": [
+        "plate"
+       ]
+      },
+      {
+       "title": "Alcool, drogues, jeux d'argent",
+       "body": "Ils sont interdits, même en petite quantité. Si vous êtes dépendant, ce n'est pas une raison d'arrêter de prier : demandez de l'aide, à un médecin aussi.",
+       "source": "Muslim 2003",
+       "verse": "5:90",
+       "images": [
+        "nope"
+       ]
+      },
+      {
+       "title": "À table",
+       "body": "On dit « bismillâh », on mange de la main droite et devant soi, sans excès. À la fin : « al-hamdu lillâh ».",
+       "source": "Bukhari 5376 ; Muslim 2734 ; Risala 42.01-42.02",
+       "images": [
+        "dua"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que dit-on avant de manger ?",
+       "options": [
+        "« Amin »",
+        "« Bismillâh »",
+        "« As-salâmu ʿalaykum »"
+       ],
+       "answer": 1,
+       "why": "Bukhari 5376."
+      },
+      {
+       "question": "De quelle main mange-t-on ?",
+       "options": [
+        "La gauche",
+        "La droite"
+       ],
+       "answer": 1,
+       "why": "Bukhari 5376."
+      },
+      {
+       "question": "Boire un peu d'alcool, sans être ivre, est-ce permis ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "answer": 1,
+       "why": "Tout ce qui enivre est interdit (Muslim 2003)."
+      }
+     ]
+    },
+    {
+     "id": "argent",
+     "title": "Travail et argent",
+     "summary": "Gagner proprement",
+     "image": "coins",
+     "steps": [
+      {
+       "title": "Le travail est honorable",
+       "body": "« Nul n'a mangé de meilleure nourriture que celle gagnée par le travail de ses mains. »",
+       "source": "Bukhari 2072",
+       "images": [
+        "tools"
+       ]
+      },
+      {
+       "title": "Honnêteté",
+       "body": "On ne cache pas un défaut, on ne ment pas sur un produit, on respecte ses horaires et sa parole. « Celui qui trompe n'est pas des nôtres. »",
+       "source": "Muslim 102",
+       "verse": "4:29",
+       "images": [
+        "scales"
+       ]
+      },
+      {
+       "title": "L'usure (riba)",
+       "body": "Prêter de l'argent en demandant plus en retour est interdit. Le commerce, lui, est permis. Pour un crédit, une assurance ou un placement, demandez à une personne compétente.",
+       "source": "Coran 2:275 ; Risala 34.01",
+       "verse": "2:278",
+       "images": [
+        "nope"
+       ]
+      },
+      {
+       "title": "Les dettes",
+       "body": "On les note, on les rend à temps. Celui qui emprunte avec l'intention de rendre, Allah l'aide.",
+       "source": "Coran 2:282 ; Bukhari 2387",
+       "images": [
+        "writing"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Je vends un objet abîmé. Que faire ?",
+       "options": [
+        "Me taire",
+        "Le dire à l'acheteur"
+       ],
+       "answer": 1,
+       "why": "Muslim 102."
+      },
+      {
+       "question": "Qu'est-ce que le riba ?",
+       "options": [
+        "Un impôt",
+        "Une prière",
+        "L'usure, l'intérêt sur un prêt"
+       ],
+       "answer": 2,
+       "why": "Coran 2:275."
+      }
+     ]
+    },
+    {
+     "id": "pudeur",
+     "title": "La pudeur",
+     "summary": "Regard, vêtements, relations",
+     "image": "cover",
+     "steps": [
+      {
+       "title": "Pour tous",
+       "body": "Le Coran parle d'abord aux hommes : baisser le regard et rester chaste. Puis il s'adresse aux femmes de la même façon.",
+       "source": "Coran 24:30-31",
+       "verse": "24:30",
+       "images": [
+        "focus"
+       ]
+      },
+      {
+       "title": "S'habiller",
+       "body": "L'homme couvre au moins ce qui est entre le nombril et les genoux. Devant les hommes qui ne sont pas de sa proche famille, la femme couvre son corps et ses cheveux, sauf le visage et les mains. Les vêtements ne sont ni transparents ni moulants. On avance à son rythme, avec foi et sans se décourager.",
+       "source": "Coran 24:31 et 33:59 ; Abou Daoud 4104 et 4114 ; Risala 41.05",
+       "images": [
+        "cover"
+       ]
+      },
+      {
+       "title": "Les relations",
+       "body": "Les rapports intimes sont réservés au mariage. On évite ce qui y mène, comme s'isoler à deux ou regarder des images indécentes. Qui est tombé peut toujours se repentir.",
+       "source": "Bukhari 3006",
+       "verse": "17:32",
+       "images": [
+        "house"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "À qui le Coran demande-t-il de baisser le regard ?",
+       "options": [
+        "Aux femmes seulement",
+        "Aux hommes et aux femmes"
+       ],
+       "answer": 1,
+       "why": "Coran 24:30-31."
+      },
+      {
+       "question": "Les rapports intimes hors mariage sont-ils permis ?",
+       "options": [
+        "Non",
+        "Oui, si on s'aime"
+       ],
+       "answer": 0,
+       "why": "Coran 17:32."
+      }
+     ]
+    },
+    {
+     "id": "proprete",
+     "title": "La propreté",
+     "summary": "La moitié de la foi",
+     "image": "shower",
+     "steps": [
+      {
+       "title": "Un signe de foi",
+       "body": "« La propreté est la moitié de la foi. » On garde propres son corps, ses habits, sa maison et la rue.",
+       "source": "Muslim 223",
+       "images": [
+        "clean"
+       ]
+      },
+      {
+       "title": "Prendre soin de soi",
+       "body": "Couper ses ongles, tailler sa moustache, enlever les poils des aisselles et du pubis, se brosser les dents. La circoncision des garçons en fait aussi partie : elle se fait par un médecin.",
+       "source": "Bukhari 5889 ; Risala 41.01",
+       "images": [
+        "shower"
+       ]
+      },
+      {
+       "title": "Aux toilettes",
+       "body": "On se cache des regards, on se nettoie bien avec de l'eau ou du papier, de la main gauche, puis on se lave les mains.",
+       "source": "Muslim 262 ; Bukhari 154",
+       "images": [
+        "toilet"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que représente la propreté dans l'islam ?",
+       "options": [
+        "La moitié de la foi",
+        "Un simple détail"
+       ],
+       "answer": 0,
+       "why": "Muslim 223."
+      },
+      {
+       "question": "De quelle main se nettoie-t-on aux toilettes ?",
+       "options": [
+        "La gauche",
+        "La droite"
+       ],
+       "answer": 0,
+       "why": "Muslim 262."
+      }
+     ]
+    },
+    {
+     "id": "maladie",
+     "title": "La maladie",
+     "summary": "Se soigner et garder espoir",
+     "image": "medicine",
+     "steps": [
+      {
+       "title": "Se soigner",
+       "body": "« Allah n'a pas créé de maladie sans créer son remède. » Aller chez le médecin fait partie de la confiance en Allah. On peut aussi réciter le Coran et invoquer.",
+       "source": "Bukhari 5678 et 5735",
+       "images": [
+        "medicine"
+       ]
+      },
+      {
+       "title": "Une fatigue qui purifie",
+       "body": "Aucune fatigue, tristesse ou douleur ne touche le musulman, même une épine, sans qu'Allah efface par elle des fautes.",
+       "source": "Bukhari 5641",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Prier malade",
+       "body": "Debout si possible, sinon assis, sinon couché sur le côté, en bougeant la tête. Si l'eau est nuisible, on fait le tayammum.",
+       "source": "Bukhari 1117 ; Risala 12.07",
+       "images": [
+        "sit"
+       ]
+      },
+      {
+       "title": "Visiter les malades",
+       "body": "C'est un droit de chacun. Une visite courte, une invocation, un service rendu.",
+       "source": "Bukhari 1240 ; Risala 43.02",
+       "images": [
+        "handshake"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Je ne peux pas me lever pour prier. Que faire ?",
+       "options": [
+        "Prier assis ou couché",
+        "Ne plus prier"
+       ],
+       "answer": 0,
+       "why": "Bukhari 1117."
+      },
+      {
+       "question": "Se soigner est-il contraire à la confiance en Allah ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Bukhari 5678."
+      }
+     ]
+    },
+    {
+     "id": "voyage",
+     "title": "Le voyage",
+     "summary": "La prière raccourcie",
+     "image": "path",
+     "steps": [
+      {
+       "title": "Un cadeau d'Allah",
+       "body": "En voyage, les prières de quatre rakaas en font deux : Dhuhr, Asr et Isha. Fajr et Maghrib ne changent pas.",
+       "source": "Muslim 686 ; Risala 14.01",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "À partir de quand ?",
+       "body": "En école malikite, pour un trajet d'environ 80 km ou plus. On raccourcit après avoir quitté sa ville, jusqu'au retour. Si l'on compte rester quatre jours ou plus au même endroit, on prie normalement.",
+       "source": "Risala 14.01",
+       "images": [
+        "calendar"
+       ]
+      },
+      {
+       "title": "Bien voyager",
+       "body": "On fait l'invocation du voyage, on choisit de bons compagnons, on paie ses dettes et on prévient ses proches. Le voyageur peut aussi ne pas jeûner et rattraper.",
+       "source": "Muslim 1342 ; Risala 23.10",
+       "verse": "43:13-14",
+       "images": [
+        "boat"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "En voyage, combien de rakaas pour Dhuhr ?",
+       "options": [
+        "Deux",
+        "Quatre",
+        "Trois"
+       ],
+       "answer": 0,
+       "why": "Muslim 686."
+      },
+      {
+       "question": "Raccourcit-on Maghrib ?",
+       "options": [
+        "Oui",
+        "Non"
+       ],
+       "answer": 1,
+       "why": "Il reste à trois rakaas (Risala 14.01)."
+      }
+     ]
+    },
+    {
+     "id": "mort",
+     "title": "La mort et le deuil",
+     "summary": "Accompagner avec dignité",
+     "image": "path",
+     "steps": [
+      {
+       "title": "Près du mourant",
+       "body": "On reste doux et on lui rappelle « lâ ilâha illa llâh », sans insister. Après la mort, on ferme ses yeux.",
+       "source": "Muslim 916 ; Risala 20.01",
+       "verse": "21:35",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Ce que l'on fait",
+       "body": "On lave le corps, on l'enveloppe dans un linceul, on prie sur lui, puis on l'enterre, tourné vers la Qibla. C'est un devoir de la communauté : votre mosquée vous aidera.",
+       "source": "Risala 20.02 à 20.08",
+       "images": [
+        "mosque"
+       ]
+      },
+      {
+       "title": "La prière funéraire",
+       "body": "Elle se fait debout, sans inclinaison ni prosternation. L'imam dit quatre fois « Allâhu akbar », et on invoque Allah pour le défunt, puis on salue.",
+       "source": "Risala 21.01 ; Bukhari 1325",
+       "images": [
+        "stand"
+       ]
+      },
+      {
+       "title": "Le deuil",
+       "body": "On peut pleurer, sans crier ni déchirer ses vêtements. On dit : « Nous appartenons à Allah et c'est à Lui que nous retournerons. » On soutient la famille et on lui prépare à manger.",
+       "source": "Muslim 918 ; Risala 20.01",
+       "verse": "2:155-157",
+       "images": [
+        "dua"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que dit-on lors d'un malheur ?",
+       "options": [
+        "« C'est injuste »",
+        "« Nous appartenons à Allah et c'est à Lui que nous retournerons »"
+       ],
+       "answer": 1,
+       "why": "Coran 2:156."
+      },
+      {
+       "question": "Y a-t-il une prosternation dans la prière funéraire ?",
+       "options": [
+        "Non",
+        "Oui"
+       ],
+       "answer": 0,
+       "why": "Elle se fait entièrement debout."
+      }
+     ]
+    },
+    {
+     "id": "testament",
+     "title": "Se préparer",
+     "summary": "Dettes, testament, héritage",
+     "image": "writing",
+     "steps": [
+      {
+       "title": "Écrire son testament",
+       "body": "Un musulman qui a quelque chose à transmettre ne devrait pas passer deux nuits sans testament écrit. Notez vos dettes, ce qu'on vous a confié et vos volontés.",
+       "source": "Bukhari 2738",
+       "images": [
+        "writing"
+       ]
+      },
+      {
+       "title": "L'héritage",
+       "body": "Le Coran fixe les parts des proches. On paie d'abord les dettes et les legs. Pour les autres personnes, on ne lègue pas plus du tiers. Demandez l'aide d'un imam et d'un notaire.",
+       "source": "Coran 4:11-12 ; Bukhari 2742",
+       "images": [
+        "scales"
+       ]
+      },
+      {
+       "title": "Vivre prêt",
+       "body": "« Sois dans ce monde comme un étranger ou un passant. » Penser à la mort n'est pas triste : cela aide à choisir ce qui compte.",
+       "source": "Bukhari 6416",
+       "verse": "59:18",
+       "images": [
+        "path"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Que paie-t-on avant de partager un héritage ?",
+       "options": [
+        "Les dettes",
+        "Un repas de fête"
+       ],
+       "answer": 0,
+       "why": "Coran 4:11."
+      },
+      {
+       "question": "Quelle part au plus peut-on léguer hors des héritiers ?",
+       "options": [
+        "La moitié",
+        "Tout",
+        "Un tiers"
+       ],
+       "answer": 2,
+       "why": "Bukhari 2742."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grandir",
+   "title": "Grandir chaque jour",
+   "summary": "Coran, invocations, régularité",
+   "image": "steps",
+   "lessons": [
+    {
+     "id": "lirecoran",
+     "title": "Vivre avec le Coran",
+     "summary": "Un verset à la fois",
+     "image": "book",
+     "steps": [
+      {
+       "title": "Le meilleur d'entre vous",
+       "body": "« Le meilleur d'entre vous est celui qui apprend le Coran et l'enseigne. »",
+       "source": "Bukhari 5027",
+       "images": [
+        "book"
+       ]
+      },
+      {
+       "title": "C'est difficile ?",
+       "body": "Celui qui lit en hésitant, avec effort, a deux récompenses. Chaque lettre lue vaut dix bonnes actions.",
+       "source": "Muslim 798 ; Tirmidhi 2910",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Un plan simple",
+       "body": "Chaque jour : cinq minutes. Écoutez une courte sourate, répétez-la, lisez son sens. Cherchez un professeur pour la prononciation. On tient le livre avec respect et en état d'ablution.",
+       "source": "Coran 73:20 et 56:79 ; Muwatta sur les ablutions",
+       "images": [
+        "calendar"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Je lis le Coran lentement et avec peine. Ai-je une récompense ?",
+       "options": [
+        "Oui, une double récompense",
+        "Non"
+       ],
+       "answer": 0,
+       "why": "Muslim 798."
+      },
+      {
+       "question": "Combien de bonnes actions vaut une lettre lue ?",
+       "options": [
+        "Une",
+        "Dix",
+        "Zéro"
+       ],
+       "answer": 1,
+       "why": "Tirmidhi 2910."
+      }
+     ]
+    },
+    {
+     "id": "doua",
+     "title": "L'invocation",
+     "summary": "Demander à Allah",
+     "image": "dua",
+     "steps": [
+      {
+       "title": "L'invocation, c'est l'adoration",
+       "body": "Demandez tout à Allah, le grand et le petit, dans votre langue.",
+       "source": "Tirmidhi 2969",
+       "verse": "40:60",
+       "images": [
+        "dua"
+       ]
+      },
+      {
+       "title": "Les bons moments",
+       "body": "Pendant la prosternation, au dernier tiers de la nuit, entre l'adhan et l'iqama, le vendredi. L'onglet Prière vous indique le dernier tiers de la nuit.",
+       "source": "Muslim 482 ; Bukhari 1145 ; Abou Daoud 521 ; Bukhari 935",
+       "images": [
+        "prostrate"
+       ]
+      },
+      {
+       "title": "Ne pas se décourager",
+       "body": "« Il est répondu à chacun de vous, tant qu'il ne s'impatiente pas en disant : j'ai invoqué et on ne m'a pas répondu. »",
+       "source": "Muslim 2735",
+       "verse": "2:201",
+       "images": [
+        "heart"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quand est-on le plus proche d'Allah ?",
+       "options": [
+        "Pendant la prosternation",
+        "Pendant le repas"
+       ],
+       "answer": 0,
+       "why": "Muslim 482."
+      },
+      {
+       "question": "Faut-il invoquer uniquement en arabe ?",
+       "options": [
+        "Oui",
+        "Non, on peut parler à Allah dans sa langue"
+       ],
+       "answer": 1,
+       "why": "Hors de la prière, toutes les langues conviennent."
+      }
+     ]
+    },
+    {
+     "id": "dhikr",
+     "title": "Le rappel d'Allah",
+     "summary": "La paix du cœur",
+     "image": "beads",
+     "steps": [
+      {
+       "title": "Un cœur vivant",
+       "body": "Celui qui se rappelle son Seigneur et celui qui ne le fait pas sont comme le vivant et le mort.",
+       "source": "Bukhari 6407",
+       "verse": "13:28",
+       "images": [
+        "heart"
+       ]
+      },
+      {
+       "title": "Deux phrases légères",
+       "body": "Légères sur la langue, lourdes dans la balance : « subhâna llâhi wa bi-hamdih, subhâna llâhi l-ʿadhîm » (Gloire et louange à Allah, gloire à Allah l'Immense).",
+       "source": "Bukhari 6682",
+       "images": [
+        "scales"
+       ]
+      },
+      {
+       "title": "Toute la journée",
+       "body": "Matin, soir et coucher : ouvrez « Invocations ». Et dans les transports, en cuisinant, en attendant, gardez une phrase courte.",
+       "verse": "33:41-42",
+       "images": [
+        "beads"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Où les cœurs trouvent-ils la paix ?",
+       "options": [
+        "Dans le rappel d'Allah",
+        "Dans l'argent"
+       ],
+       "answer": 0,
+       "why": "Coran 13:28."
+      },
+      {
+       "question": "Que veut dire « subhâna llâh » ?",
+       "options": [
+        "Gloire à Allah",
+        "Merci",
+        "Au revoir"
+       ],
+       "answer": 0,
+       "why": "C'est dire qu'Allah est au-dessus de tout défaut."
+      }
+     ]
+    },
+    {
+     "id": "plus",
+     "title": "Aller plus loin",
+     "summary": "Les actes en plus",
+     "image": "stars",
+     "steps": [
+      {
+       "title": "D'abord l'obligatoire",
+       "body": "Ce qu'Allah aime le plus, c'est ce qu'Il a rendu obligatoire. Ensuite, le serviteur se rapproche par les actes en plus, jusqu'à ce qu'Allah l'aime.",
+       "source": "Bukhari 6502",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "La nuit",
+       "body": "Au dernier tiers de la nuit, Allah demande : « Qui M'invoque, que Je lui réponde ? » Commencez par le Witr avant de dormir, puis deux rakaas en plus.",
+       "source": "Bukhari 1145",
+       "images": [
+        "stars"
+       ]
+      },
+      {
+       "title": "Le jeûne en plus",
+       "body": "Le lundi, le jeudi, le jour d'Arafat, Achoura. L'application vous les rappelle dans « Aujourd'hui ».",
+       "source": "Tirmidhi 747 ; Muslim 1162",
+       "images": [
+        "crescent"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Qu'est-ce qui passe en premier ?",
+       "options": [
+        "Les actes obligatoires",
+        "Les actes en plus"
+       ],
+       "answer": 0,
+       "why": "Bukhari 6502."
+      },
+      {
+       "question": "Quel moment de la nuit est spécial ?",
+       "options": [
+        "Juste après Maghrib",
+        "Le dernier tiers"
+       ],
+       "answer": 1,
+       "why": "Bukhari 1145."
+      }
+     ]
+    },
+    {
+     "id": "annee",
+     "title": "L'année du musulman",
+     "summary": "Les grands rendez-vous",
+     "image": "calendar",
+     "steps": [
+      {
+       "title": "Un calendrier lunaire",
+       "body": "L'année hégirienne a douze mois lunaires. Elle est plus courte d'environ onze jours : le Ramadan avance donc chaque année.",
+       "source": "Coran 9:36",
+       "images": [
+        "crescent"
+       ]
+      },
+      {
+       "title": "Les moments forts",
+       "body": "Achoura : 10 mouharram.\nRamadan : le neuvième mois.\nAïd al-Fitr : 1er chawwal.\nArafat : 9 dhou al-hijja.\nAïd al-Adha : 10 dhou al-hijja.",
+       "source": "Muslim 1162 ; Risala, ch. 17 et 23",
+       "images": [
+        "calendar"
+       ]
+      },
+      {
+       "title": "Le sacrifice de l'Aïd",
+       "body": "Celui qui en a les moyens sacrifie un mouton, une chèvre, une vache ou un chameau, après la prière de l'Aïd. On en mange, on en offre et on en donne aux pauvres.",
+       "source": "Risala 29.01-29.02 ; Coran 22:28",
+       "images": [
+        "sheep"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quel est le mois du jeûne ?",
+       "options": [
+        "Ramadan",
+        "Chawwal",
+        "Mouharram"
+       ],
+       "answer": 0,
+       "why": "C'est le neuvième mois."
+      },
+      {
+       "question": "Quand sacrifie-t-on ?",
+       "options": [
+        "Après la prière de l'Aïd al-Adha",
+        "Avant la prière"
+       ],
+       "answer": 0,
+       "why": "Risala 29.02."
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "title": "Apprendre toujours",
+     "summary": "La science et les bons amis",
+     "image": "book",
+     "steps": [
+      {
+       "title": "Un chemin vers le Paradis",
+       "body": "« Celui qui prend un chemin pour chercher une science, Allah lui facilite un chemin vers le Paradis. »",
+       "source": "Muslim 2699",
+       "verse": "20:114",
+       "images": [
+        "path"
+       ]
+      },
+      {
+       "title": "Le devoir de chacun",
+       "body": "Chacun doit savoir ce dont il a besoin : prier, jeûner, travailler honnêtement. Le reste, des spécialistes l'étudient pour la communauté.",
+       "source": "Risala 40.10",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Choisir ses amis",
+       "body": "Le bon ami est comme un vendeur de musc : même sans rien acheter, vous repartez avec une bonne odeur. Le mauvais est comme celui qui souffle sur le feu : il peut brûler vos habits.",
+       "source": "Bukhari 5534",
+       "images": [
+        "handshake"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "À quoi ressemble un bon ami ?",
+       "options": [
+        "À un vendeur de musc",
+        "À un forgeron"
+       ],
+       "answer": 0,
+       "why": "Bukhari 5534."
+      },
+      {
+       "question": "Que doit apprendre chaque musulman ?",
+       "options": [
+        "Ce dont il a besoin pour pratiquer",
+        "Tout, comme un savant"
+       ],
+       "answer": 0,
+       "why": "Risala 40.10."
+      }
+     ]
+    },
+    {
+     "id": "regulier",
+     "title": "Tenir dans la durée",
+     "summary": "Peu, mais chaque jour",
+     "image": "steps",
+     "steps": [
+      {
+       "title": "La régularité",
+       "body": "« L'acte le plus aimé d'Allah est le plus régulier, même s'il est petit. »",
+       "source": "Bukhari 6464",
+       "images": [
+        "steps"
+       ]
+      },
+      {
+       "title": "Sans excès",
+       "body": "« La religion est facile. Celui qui veut la rendre trop dure sera dépassé par elle. » Avancez à votre rythme.",
+       "source": "Bukhari 39",
+       "verse": "94:5-6",
+       "images": [
+        "fine"
+       ]
+      },
+      {
+       "title": "Si le cœur faiblit",
+       "body": "Le Prophète ﷺ disait souvent : « Ô Toi qui retournes les cœurs, affermis mon cœur dans Ta religion. » Si vous avez arrêté, reprenez aujourd'hui, par une seule prière.",
+       "source": "Tirmidhi 3522",
+       "images": [
+        "dua"
+       ]
+      },
+      {
+       "title": "Et maintenant ?",
+       "body": "Gardez trois choses : les cinq prières, un peu de Coran, une bonne action par jour. Revenez à ces leçons, et posez vos questions à un imam. Qu'Allah vous facilite le chemin.",
+       "source": "Coran 73:20",
+       "verse": "3:8",
+       "images": [
+        "path"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "question": "Quel est l'acte le plus aimé d'Allah ?",
+       "options": [
+        "Le plus régulier, même petit",
+        "Le plus long, fait une seule fois"
+       ],
+       "answer": 0,
+       "why": "Bukhari 6464."
+      },
+      {
+       "question": "J'ai arrêté de prier depuis un mois. Que faire ?",
+       "options": [
+        "Reprendre dès aujourd'hui",
+        "Attendre le Ramadan"
+       ],
+       "answer": 0,
+       "why": "La porte est toujours ouverte (Coran 39:53)."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

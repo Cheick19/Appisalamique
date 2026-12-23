@@ -86,6 +86,8 @@ fun RafiqRoot(model: MainViewModel) {
         var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
         var showSettings by rememberSaveable { mutableStateOf(false) }
         var showGuide by rememberSaveable { mutableStateOf(false) }
+        var showCourse by rememberSaveable { mutableStateOf(false) }
+        val lessonsDone by model.lessonsDone.collectAsStateWithLifecycle()
 
         // Sourate ouverte, et verset où commencer.
         var surah by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -102,6 +104,7 @@ fun RafiqRoot(model: MainViewModel) {
             val act = requested ?: return@LaunchedEffect
             showSettings = false
             showGuide = false
+            showCourse = false
             surah = null
             tab = Tab.TODAY
             openInvocations(act)
@@ -118,6 +121,10 @@ fun RafiqRoot(model: MainViewModel) {
         }
         if (showGuide) {
             GuideScreen(settings.school, onBack = { showGuide = false })
+            return@Surface
+        }
+        if (showCourse) {
+            CourseScreen(lessonsDone, model::finishLesson, onBack = { showCourse = false })
             return@Surface
         }
         surah?.let {
@@ -162,6 +169,8 @@ fun RafiqRoot(model: MainViewModel) {
                             onGuide = { showGuide = true },
                             onInvocations = openInvocations,
                             onQuran = { tab = Tab.QURAN },
+                            lessonsDone = lessonsDone,
+                            onCourse = { showCourse = true },
                             onKahf = { openSurah(18, 1) },
                         )
                         Tab.PRAYER -> TimesScreen(

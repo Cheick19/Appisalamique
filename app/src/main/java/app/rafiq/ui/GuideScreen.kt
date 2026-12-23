@@ -185,19 +185,23 @@ private fun GuidedLesson(lesson: Lesson, padding: PaddingValues, onDone: () -> U
                 }
             }
         }
-        Row(
-            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            val page = pager.currentPage
-            OutlinedButton(
-                { scope.launch { pager.animateScrollToPage(page - 1) } }, Modifier.weight(1f), enabled = page > 0,
-            ) { Text(stringResource(R.string.guide_previous)) }
-            Button(
-                { if (page == pages - 1) onDone() else scope.launch { pager.animateScrollToPage(page + 1) } }, Modifier.weight(1f),
-            ) { Text(stringResource(if (page == pages - 1) R.string.guide_done else R.string.guide_next)) }
-        }
+        val page = pager.currentPage
+        PagerButtons(
+            previous = if (page == 0) null else ({ scope.launch { pager.animateScrollToPage(page - 1) } }),
+            label = stringResource(if (page == pages - 1) R.string.guide_done else R.string.guide_next),
+        ) { if (page == pages - 1) onDone() else scope.launch { pager.animateScrollToPage(page + 1) } }
     }
+}
+
+@Composable
+fun PagerButtons(previous: (() -> Unit)?, label: String, enabled: Boolean = true, onNext: () -> Unit) = Row(
+    Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp, vertical = 12.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+) {
+    OutlinedButton({ previous?.invoke() }, Modifier.weight(1f), enabled = previous != null) {
+        Text(stringResource(R.string.guide_previous))
+    }
+    Button(onNext, Modifier.weight(1f), enabled = enabled) { Text(label) }
 }
 
 /** On suit ces pages les mains mouillées ou en priant : l'écran doit rester allumé. */
