@@ -4,6 +4,10 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import java.util.Locale
+
+/** Récitation d'une sourate ou d'un passage. [path] : fichier chez Wikimedia, null s'il n'existe pas encore. */
+data class Track(val id: String, val path: String?, val megabytes: Int)
 
 /** [audio] : chemin du fichier chez Wikimedia, null si le récitateur n'a pas encore publié la sourate. */
 data class Surah(
@@ -16,7 +20,9 @@ data class Surah(
     val seconds: Int,
     /** Taille approchée du fichier à télécharger. */
     val megabytes: Int,
-)
+) {
+    val track get() = Track("%03d".format(Locale.ROOT, id), audio, megabytes)
+}
 
 data class Verses(val basmala: String?, val list: List<String>)
 
@@ -37,16 +43,18 @@ class Quran private constructor(val surahs: List<Surah>, private val text: Map<I
             private set
 
         suspend fun load(context: Context): Quran = loaded ?: withContext(Dispatchers.IO) {
-            val surahs = JSONArray(context.asset("coran/sourates.json")).objects().map {
-                Surah(
-                    it.getInt("id"), it.getString("name"), it.getString("arabic"), it.getString("meaning"),
-                    it.getInt("verses"), it.text("audio"), it.optInt("seconds"), it.optInt("megabytes"),
-                )
-            }
+            val surahs = context.surahs()
             val text = context.asset("coran/texte.txt").lineSequence()
                 .map { it.split('|') }.filter { it.size == 3 }
                 .groupBy({ it[0].toInt() }, { it[2] })
             Quran(surahs, text).also { loaded = it }
         }
     }
+}
+
+internal fun Context.surahs() = JSONArray(asset("coran/sourates.json")).objects().map {
+    Surah(
+        it.getInt("id"), it.getString("name"), it.getString("arabic"), it.getString("meaning"),
+        it.getInt("verses"), it.text("audio"), it.optInt("seconds"), it.optInt("megabytes"),
+    )
 }

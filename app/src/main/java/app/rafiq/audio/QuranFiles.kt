@@ -5,7 +5,7 @@ import android.content.Context
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.edit
-import app.rafiq.data.Surah
+import app.rafiq.data.Track
 import java.io.File
 
 sealed interface AudioState {
@@ -21,51 +21,51 @@ class QuranFiles(private val context: Context) {
     private val ids = context.getSharedPreferences("downloads", Context.MODE_PRIVATE)
     private val bundled by lazy { context.assets.list(FOLDER).orEmpty().toSet() }
 
-    private fun url(surah: Surah) = Uri.parse(BASE + Uri.encode(surah.audio, "/"))
-    private fun fileName(surah: Surah) = "%03d.%s".format(java.util.Locale.ROOT, surah.id, surah.audio?.substringAfterLast('.'))
-    private fun file(surah: Surah) = context.getExternalFilesDir(FOLDER)?.let { File(it, fileName(surah)) }
+    private fun url(track: Track) = Uri.parse(BASE + Uri.encode(track.path, "/"))
+    private fun fileName(track: Track) = "${track.id}.${track.path?.substringAfterLast('.')}"
+    private fun file(track: Track) = context.getExternalFilesDir(FOLDER)?.let { File(it, fileName(track)) }
 
-    fun state(surah: Surah): AudioState {
-        val asset = "%03d.ogg".format(java.util.Locale.ROOT, surah.id)
+    fun state(track: Track): AudioState {
+        val asset = "${track.id}.ogg"
         if (asset in bundled) return AudioState.Ready(bundled(asset), bundled = true)
-        if (surah.audio == null) return AudioState.Unavailable
+        if (track.path == null) return AudioState.Unavailable
 
-        val row = row(surah)
+        val row = row(track)
         when (row?.status) {
             null, DownloadManager.STATUS_SUCCESSFUL -> Unit
             DownloadManager.STATUS_FAILED -> return AudioState.Missing(failed = true)
             else -> return AudioState.Loading(if (row.total > 0) row.done.toFloat() / row.total else null)
         }
-        val file = file(surah)
+        val file = file(track)
         return if (file != null && file.length() > 0) AudioState.Ready(Uri.fromFile(file).toString(), bundled = false)
         else AudioState.Missing(failed = false)
     }
 
     /** Renvoie false si le téléphone refuse le téléchargement (stockage absent, gestionnaire désactivé). */
-    fun download(surah: Surah, title: String): Boolean {
-        remove(surah)
+    fun download(track: Track, title: String): Boolean {
+        remove(track)
         return runCatching {
             val id = downloads.enqueue(
-                DownloadManager.Request(url(surah))
+                DownloadManager.Request(url(track))
                     .setTitle(title)
                     .addRequestHeader("User-Agent", "Rafiq (application Android)")
-                    .setDestinationInExternalFilesDir(context, FOLDER, fileName(surah)),
+                    .setDestinationInExternalFilesDir(context, FOLDER, fileName(track)),
             )
-            ids.edit { putLong(surah.id.toString(), id) }
+            ids.edit { putLong(track.id, id) }
         }.onFailure { Log.w("QuranFiles", "Téléchargement refusé", it) }.isSuccess
     }
 
     /** Annule un téléchargement en cours ou efface la récitation. */
-    fun remove(surah: Surah) {
-        row(surah)?.let { downloads.remove(it.id) }
-        ids.edit { remove(surah.id.toString()) }
-        file(surah)?.delete()
+    fun remove(track: Track) {
+        row(track)?.let { downloads.remove(it.id) }
+        ids.edit { remove(track.id) }
+        file(track)?.delete()
     }
 
     private class Row(val id: Long, val status: Int, val done: Long, val total: Long)
 
-    private fun row(surah: Surah): Row? {
-        val id = ids.getLong(surah.id.toString(), -1)
+    private fun row(track: Track): Row? {
+        val id = ids.getLong(track.id, -1)
         if (id < 0) return null
         return downloads.query(DownloadManager.Query().setFilterById(id))?.use { c ->
             if (!c.moveToFirst()) return null

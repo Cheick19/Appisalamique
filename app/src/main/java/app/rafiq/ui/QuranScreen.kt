@@ -64,6 +64,7 @@ import app.rafiq.R
 import app.rafiq.audio.AudioState
 import app.rafiq.data.Quran
 import app.rafiq.data.Surah
+import app.rafiq.data.Track
 import app.rafiq.rafiq
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -201,50 +202,69 @@ fun SurahScreen(id: Int, startVerse: Int, onRead: (Int, Int) -> Unit, onBack: ()
     }
 }
 
+/** État d'une récitation ; [refresh] le relit sans attendre après une action. */
+private class AudioFile(val state: AudioState?, val refresh: () -> Unit)
+
 @Composable
-private fun AudioBar(surah: Surah) {
-    val context = LocalContext.current
-    val files = context.rafiq.quranFiles
-    val playback = context.rafiq.playback
-    // Changé après chaque action, pour relire l'état sans attendre.
+private fun rememberAudio(track: Track): AudioFile {
+    val files = LocalContext.current.rafiq.quranFiles
     var turn by remember { mutableIntStateOf(0) }
-    val state = produceState<AudioState?>(null, surah, turn) {
+    val state by produceState<AudioState?>(null, track, turn) {
         do {
-            value = withContext(Dispatchers.IO) { files.state(surah) }
+            value = withContext(Dispatchers.IO) { files.state(track) }
             delay(700)
         } while (value is AudioState.Loading)
-    }.value
-    var refused by remember { mutableStateOf(false) }
+    }
+    return AudioFile(state) { turn++ }
+}
+
+@Composable
+private fun AudioBar(surah: Surah) {
+    val track = surah.track
+    val audio = rememberAudio(track)
+    val app = LocalContext.current.rafiq
 
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)) {
-            when (state) {
-                null -> Unit
-                is AudioState.Ready -> Player(state.uri, surah.name) {
-                    if (!state.bundled) IconButton({ playback.stop(state.uri); files.remove(surah); turn++ }) {
+            val state = audio.state
+            if (state is AudioState.Ready) {
+                Player(state.uri, surah.name) {
+                    if (!state.bundled) IconButton({ app.playback.stop(state.uri); app.quranFiles.remove(track); audio.refresh() }) {
                         Icon(Icons.Default.Delete, stringResource(R.string.audio_delete))
                     }
                 }
-                is AudioState.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(stringResource(R.string.audio_loading))
-                        if (state.progress == null) LinearProgressIndicator(Modifier.fillMaxWidth())
-                        else LinearProgressIndicator({ state.progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
-                    }
-                    TextButton({ files.remove(surah); turn++ }) { Text(stringResource(R.string.audio_cancel)) }
-                }
-                is AudioState.Missing -> {
-                    if (state.failed || refused) {
-                        Text(stringResource(R.string.audio_failed), Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.error)
-                    }
-                    Button({ refused = !files.download(surah, surah.name); turn++ }, Modifier.fillMaxWidth()) {
-                        Icon(painterResource(R.drawable.ic_download), null, Modifier.padding(end = 8.dp))
-                        Text(stringResource(R.string.audio_download, surah.megabytes))
-                    }
-                }
-                AudioState.Unavailable -> Text(stringResource(R.string.audio_unavailable), Modifier.padding(vertical = 8.dp))
+            } else {
+                DownloadPrompt(track, surah.name, audio)
             }
         }
+    }
+}
+
+/** Ce qui remplace le lecteur tant que la récitation n'est pas sur le téléphone. */
+@Composable
+private fun DownloadPrompt(track: Track, title: String, audio: AudioFile) {
+    val files = LocalContext.current.rafiq.quranFiles
+    var refused by remember { mutableStateOf(false) }
+    when (val state = audio.state) {
+        null, is AudioState.Ready -> Unit
+        is AudioState.Loading -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.audio_loading))
+                if (state.progress == null) LinearProgressIndicator(Modifier.fillMaxWidth())
+                else LinearProgressIndicator({ state.progress }, Modifier.fillMaxWidth(), drawStopIndicator = {})
+            }
+            TextButton({ files.remove(track); audio.refresh() }) { Text(stringResource(R.string.audio_cancel)) }
+        }
+        is AudioState.Missing -> {
+            if (state.failed || refused) {
+                Text(stringResource(R.string.audio_failed), Modifier.padding(bottom = 8.dp), color = MaterialTheme.colorScheme.error)
+            }
+            Button({ refused = !files.download(track, title); audio.refresh() }, Modifier.fillMaxWidth()) {
+                Icon(painterResource(R.drawable.ic_download), null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.audio_download, track.megabytes))
+            }
+        }
+        AudioState.Unavailable -> Text(stringResource(R.string.audio_unavailable), Modifier.padding(vertical = 8.dp))
     }
 }
 
@@ -293,7 +313,16 @@ private fun RepeatButton() {
 
 /** « Écouter » sous un texte du guide ou des invocations. Le son s'arrête quand on quitte la page. */
 @Composable
-fun ListenButtons(uri: String, title: String) {
+fun ListenButtons(track: Track, title: String) {
+    val audio = rememberAudio(track)
+    when (val state = audio.state) {
+        is AudioState.Ready -> ListenButtons(state.uri, title)
+        else -> DownloadPrompt(track, title, audio)
+    }
+}
+
+@Composable
+private fun ListenButtons(uri: String, title: String) {
     val playback = LocalContext.current.rafiq.playback
     val active = playback.current == uri
     val playing = active && playback.playing

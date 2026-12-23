@@ -13,17 +13,25 @@ data class Recitation(
     val note: String?,
     val source: String,
     val image: String?,
-    /** Fichier de assets/coran. */
-    val audio: String?,
+    val track: Track?,
 )
 
 /** Textes arabes partagés par le guide de prière et les invocations (assets/textes.json). */
-internal fun Context.recitations(): Map<String, Recitation> = JSONArray(asset("textes.json")).objects().map {
-    Recitation(
-        it.getString("id"), it.getString("title"), it.getString("arabic"), it.getString("phonetic"),
-        it.getString("meaning"), it.text("note"), it.getString("source"), it.text("image"), it.text("audio"),
+internal fun Context.recitations(): Map<String, Recitation> {
+    val surahs = surahs()
+    return JSONArray(asset("textes.json")).objects().map { recitation(it, surahs) }.associateBy { it.id }
+}
+
+private fun recitation(it: JSONObject, surahs: List<Surah>): Recitation {
+    val id = it.getString("id")
+    // Une sourate entière partage son fichier avec l'onglet Coran ; un passage a le sien.
+    val track = if (it.has("surah")) surahs[it.getInt("surah") - 1].track
+    else it.text("audio")?.let { path -> Track(id, path, it.getInt("megabytes")) }
+    return Recitation(
+        id, it.getString("title"), it.getString("arabic"), it.getString("phonetic"),
+        it.getString("meaning"), it.text("note"), it.getString("source"), it.text("image"), track,
     )
-}.associateBy { it.id }
+}
 
 internal fun Context.asset(name: String) = assets.open(name).bufferedReader().use { it.readText() }
 

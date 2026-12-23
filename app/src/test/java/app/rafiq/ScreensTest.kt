@@ -260,6 +260,8 @@ class ScreensTest {
         ui.onNodeWithText("Textes à apprendre").performScrollTo().performClick()
         ui.onAllNodesWithText("Écouter").onFirst().performScrollTo()
         shot("$theme-86-ecouter")
+        ui.onAllNodesWithText("Télécharger l'audio (environ 1 Mo)").onFirst().performScrollTo()
+        shot("$theme-87-telecharger")
         ui.onAllNodesWithText("Écouter").onFirst().performClick()
         ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Erreurs et oublis").performScrollTo().performClick()

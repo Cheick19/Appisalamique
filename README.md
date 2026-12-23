@@ -6,7 +6,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Prière** : horaires pour tous les jours, dernier tiers de la nuit
 - **Apprendre à prier** : ablutions, grand lavage, tayammum, prière pas à pas, textes en arabe, oublis (école malikite), avec un dessin à chaque étape
 - **Invocations** : matin, soir et coucher, avec compteur, version courte ou complète
-- **Coran** : les 114 sourates en arabe, reprise de la lecture, écoute avec lecture en boucle (112 sourates ; les courtes sont incluses, les autres se téléchargent)
+- **Coran** : les 114 sourates en arabe, reprise de la lecture, écoute avec lecture en boucle (112 sourates ; six courtes et la Fatiha sont incluses, les autres se téléchargent)
 - **Suivi** : sept derniers jours, régularité sur 30 jours, prières à rattraper
 - **Qibla** : boussole corrigée de la déclinaison magnétique
 - **Notifications** : réglables prière par prière, avec un fichier d'adhan choisi par l'utilisateur ; rappels pour les invocations

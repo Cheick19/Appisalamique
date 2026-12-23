@@ -16,7 +16,7 @@
     "meaning": "Louange à Allah, Seigneur de l'univers, Le Tout Miséricordieux, le Très Miséricordieux, Maître du Jour de la rétribution, C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours, Guide-nous dans le droit chemin, le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
     "note": "Dans la prière obligatoire, les malikites commencent par « al-hamdu lillâh », sans dire la basmala. Au Maghreb et en Afrique de l'Ouest, on lit souvent selon Warsh : « maliki » au lieu de « mâliki ». Le texte affiché suit la lecture de Hafs.",
     "source": "Coran, sourate 1. Traduction : Muhammad Hamidullah",
-    "audio": "001.ogg"
+    "surah": 1
   },
   {
     "id": "ikhlas",
@@ -25,7 +25,7 @@
     "phonetic": "Qul huwa llâhu ahad. Allâhu s-samad. Lam yalid wa lam yûlad. Wa lam yakun lahû kufuwan ahad.",
     "meaning": "Dis : « Il est Allah, Unique, Allah, Le Seul à être imploré pour ce que nous désirons, Il n'a jamais engendré, n'a pas été engendré non plus, Et nul n'est égal à Lui ».",
     "source": "Coran, sourate 112. Traduction : Muhammad Hamidullah",
-    "audio": "112.ogg"
+    "surah": 112
   },
   {
     "id": "kawthar",
@@ -34,7 +34,7 @@
     "phonetic": "Innâ aʿtaynâka l-kawthar. Fa-salli li-rabbika wa-nhar. Inna shâni'aka huwa l-abtar.",
     "meaning": "Nous t'avons certes, accordé l'Abondance, Accomplis la Salât pour ton Seigneur et sacrifie, Celui qui te hait sera certes, sans postérité.",
     "source": "Coran, sourate 108. Traduction : Muhammad Hamidullah",
-    "audio": "108.ogg"
+    "surah": 108
   },
   {
     "id": "asr",
@@ -43,7 +43,7 @@
     "phonetic": "Wa l-ʿasr. Inna l-insâna la-fî khusr. Illâ l-ladhîna âmanû wa ʿamilû s-sâlihâti wa tawâsaw bi l-haqqi wa tawâsaw bi s-sabr.",
     "meaning": "Par le Temps, L'homme est certes, en perdition, sauf ceux qui croient et accomplissent les bonnes œuvres, s'enjoignent mutuellement la vérité et s'enjoignent mutuellement l'endurance.",
     "source": "Coran, sourate 103. Traduction : Muhammad Hamidullah",
-    "audio": "103.ogg"
+    "surah": 103
   },
   {
     "id": "falaq",
@@ -52,7 +52,7 @@
     "phonetic": "Qul aʿûdhu bi-rabbi l-falaq. Min sharri mâ khalaq. Wa min sharri ghâsiqin idhâ waqab. Wa min sharri n-naffâthâti fî l-ʿuqad. Wa min sharri hâsidin idhâ hasad.",
     "meaning": "Dis : « Je cherche protection auprès du Seigneur de l'aube naissante, contre le mal des êtres qu'Il a créés, contre le mal de l'obscurité quand elle s'approfondit, contre le mal de celles qui soufflent [les sorcières] sur les nœuds, et contre le mal de l'envieux quand il envie ».",
     "source": "Coran, sourate 113. Traduction : Muhammad Hamidullah",
-    "audio": "113.ogg"
+    "surah": 113
   },
   {
     "id": "nas",
@@ -60,7 +60,8 @@
     "arabic": "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝ مَلِكِ ٱلنَّاسِ ۝ إِلَٰهِ ٱلنَّاسِ ۝ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ۝ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ۝ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
     "phonetic": "Qul aʿûdhu bi-rabbi n-nâs. Maliki n-nâs. Ilâhi n-nâs. Min sharri l-waswâsi l-khannâs. Alladhî yuwaswisu fî sudûri n-nâs. Mina l-jinnati wa n-nâs.",
     "meaning": "Dis : « Je cherche protection auprès du Seigneur des hommes, Le Souverain des hommes, Dieu des hommes, contre le mal du mauvais conseiller, furtif, qui souffle le mal dans les poitrines des hommes, qu'il (le conseiller) soit un djinn, ou un être humain ».",
-    "source": "Coran, sourate 114. Traduction : Muhammad Hamidullah"
+    "source": "Coran, sourate 114. Traduction : Muhammad Hamidullah",
+    "surah": 114
   },
   {
     "id": "ruku",
@@ -159,7 +160,9 @@
     "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءࣲ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ",
     "phonetic": "Allâhu lâ ilâha illâ huwa l-hayyu l-qayyûm. Lâ ta'khudhuhû sinatun wa lâ nawm. Lahû mâ fî s-samâwâti wa mâ fî l-ard. Man dhâ lladhî yashfaʿu ʿindahû illâ bi-idhnih. Yaʿlamu mâ bayna aydîhim wa mâ khalfahum, wa lâ yuhîtûna bi-shay'in min ʿilmihî illâ bi-mâ shâ'. Wasiʿa kursiyyuhu s-samâwâti wa l-ard, wa lâ ya'ûduhû hifdhuhumâ, wa huwa l-ʿaliyyu l-ʿadhîm.",
     "meaning": "Allah! Point de divinité à part Lui, le Vivant, Celui qui subsiste par lui-même « Al-Qayyûm ». Ni somnolence ni sommeil ne Le saisissent. A Lui appartient tout ce qui est dans les cieux et sur la terre. Qui peut intercéder auprès de Lui sans Sa permission ? Il connaît leur passé et leur futur. Et, de Sa science, ils n'embrassent que ce qu'Il veut. Son Trône « Kursiy », déborde les cieux et la terre, dont la garde ne Lui coûte aucune peine. Et Il est le Très Haut, le Très Grand.",
-    "source": "Coran, sourate 2, verset 255. Traduction : Muhammad Hamidullah"
+    "source": "Coran, sourate 2, verset 255. Traduction : Muhammad Hamidullah",
+    "audio": "transcoded/8/88/Throne_Verse_(Al-Baqara,_verse_255).mp3/Throne_Verse_(Al-Baqara,_verse_255).mp3.ogg",
+    "megabytes": 2
   },
   {
     "id": "baqara_fin",
@@ -167,7 +170,9 @@
     "arabic": "ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيۡهِ مِن رَّبِّهِۦ وَٱلۡمُؤۡمِنُونَۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيۡنَ أَحَدࣲ مِّن رُّسُلِهِۦۚ وَقَالُواْ سَمِعۡنَا وَأَطَعۡنَاۖ غُفۡرَانَكَ رَبَّنَا وَإِلَيۡكَ ٱلۡمَصِيرُ ۝ لَا يُكَلِّفُ ٱللَّهُ نَفۡسًا إِلَّا وُسۡعَهَاۚ لَهَا مَا كَسَبَتۡ وَعَلَيۡهَا مَا ٱكۡتَسَبَتۡۗ رَبَّنَا لَا تُؤَاخِذۡنَآ إِن نَّسِينَآ أَوۡ أَخۡطَأۡنَاۚ رَبَّنَا وَلَا تَحۡمِلۡ عَلَيۡنَآ إِصۡرࣰا كَمَا حَمَلۡتَهُۥ عَلَى ٱلَّذِينَ مِن قَبۡلِنَاۚ رَبَّنَا وَلَا تُحَمِّلۡنَا مَا لَا طَاقَةَ لَنَا بِهِۦۖ وَٱعۡفُ عَنَّا وَٱغۡفِرۡ لَنَا وَٱرۡحَمۡنَآۚ أَنتَ مَوۡلَىٰنَا فَٱنصُرۡنَا عَلَى ٱلۡقَوۡمِ ٱلۡكَٰفِرِينَ",
     "phonetic": "Âmana r-rasûlu bi-mâ unzila ilayhi min rabbihî wa l-mu'minûn. Kullun âmana billâhi wa malâ'ikatihî wa kutubihî wa rusulih. Lâ nufarriqu bayna ahadin min rusulih. Wa qâlû samiʿnâ wa ataʿnâ, ghufrânaka rabbanâ wa ilayka l-masîr. Lâ yukallifu llâhu nafsan illâ wusʿahâ. Lahâ mâ kasabat wa ʿalayhâ mâ ktasabat. Rabbanâ lâ tu'âkhidhnâ in nasînâ aw akhta'nâ. Rabbanâ wa lâ tahmil ʿalaynâ isran kamâ hamaltahû ʿalâ lladhîna min qablinâ. Rabbanâ wa lâ tuhammilnâ mâ lâ tâqata lanâ bih. Waʿfu ʿannâ, waghfir lanâ, warhamnâ. Anta mawlânâ fansurnâ ʿalâ l-qawmi l-kâfirîn.",
     "meaning": "Le Messager a cru en ce qu'on a fait descendre vers lui venant de son Seigneur, et aussi les croyants : tous ont cru en Allah, en Ses anges, à Ses livres et en Ses messagers ; (en disant) : « Nous ne faisons aucune distinction entre Ses messagers ». Et ils ont dit : « Nous avons entendu et obéi. Seigneur, nous implorons Ton pardon. C'est à Toi que sera le retour ». Allah n'impose à aucune âme une charge supérieure à sa capacité. Elle sera récompensée du bien qu'elle aura fait, punie du mal qu'elle aura fait. Seigneur, ne nous châtie pas s'il nous arrive d'oublier ou de commettre une erreur. Seigneur! Ne nous charge pas d'un fardeau lourd comme Tu as chargé ceux qui vécurent avant nous. Seigneur! Ne nous impose pas ce que nous ne pouvons supporter, efface nos fautes, pardonne-nous et fais nous miséricorde. Tu es Notre Maître, accorde-nous donc la victoire sur les peuples infidèles.",
-    "source": "Coran, sourate 2, versets 285 et 286. Traduction : Muhammad Hamidullah"
+    "source": "Coran, sourate 2, versets 285 et 286. Traduction : Muhammad Hamidullah",
+    "audio": "transcoded/2/2a/Al-Baqarah_verses_285-286.mp3/Al-Baqarah_verses_285-286.mp3.ogg",
+    "megabytes": 1
   },
   {
     "id": "kafirun",
@@ -175,7 +180,8 @@
     "arabic": "قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ ۝ لَآ أَعۡبُدُ مَا تَعۡبُدُونَ ۝ وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ ۝ وَلَآ أَنَا۠ عَابِدࣱ مَّا عَبَدتُّمۡ ۝ وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ ۝ لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ",
     "phonetic": "Qul yâ ayyuhâ l-kâfirûn. Lâ aʿbudu mâ taʿbudûn. Wa lâ antum ʿâbidûna mâ aʿbud. Wa lâ anâ ʿâbidun mâ ʿabadtum. Wa lâ antum ʿâbidûna mâ aʿbud. Lakum dînukum wa liya dîn.",
     "meaning": "Dis : « O vous les infidèles. Je n'adore pas ce que vous adorez. Et vous n'êtes pas adorateurs de ce que j'adore. Je ne suis pas adorateur de ce que vous adorez. Et vous n'êtes pas adorateurs de ce que j'adore. A vous votre religion, et à moi ma religion ».",
-    "source": "Coran, sourate 109. Traduction : Muhammad Hamidullah"
+    "source": "Coran, sourate 109. Traduction : Muhammad Hamidullah",
+    "surah": 109
   },
   {
     "id": "reveil",

@@ -55,7 +55,6 @@ class QuranTest {
     @Test fun `bundled recitations can be read`() {
         val files = context.assets.list("coran")!!.filter { it.endsWith(".ogg") }
         assertTrue("001.ogg" in files)
-        assertTrue(files.containsAll(context.recitations().values.mapNotNull { it.audio }))
         for (file in files) {
             val item = MediaItem.fromUri(QuranFiles.bundled(file))
             val us = MetadataRetriever.Builder(context, item).build().use { it.retrieveDurationUs().get(20, TimeUnit.SECONDS) }
@@ -67,13 +66,14 @@ class QuranTest {
     @Test fun `long surah is downloaded then removed`() {
         val files = QuranFiles(context)
         val surah = quran.surah(36)
+        val track = surah.track
         val manager = context.getSystemService(DownloadManager::class.java)
-        assertEquals(AudioState.Missing(false), files.state(surah))
+        assertEquals(AudioState.Missing(false), files.state(track))
 
-        assertTrue(files.download(surah, surah.name))
-        assertTrue(files.state(surah) is AudioState.Loading)
+        assertTrue(files.download(track, surah.name))
+        assertTrue(files.state(track) is AudioState.Loading)
         val request = shadowOf(manager).getRequest(
-            context.getSharedPreferences("downloads", Context.MODE_PRIVATE).getLong("36", -1),
+            context.getSharedPreferences("downloads", Context.MODE_PRIVATE).getLong("036", -1),
         )
         assertEquals(
             "https://upload.wikimedia.org/wikipedia/commons/" + surah.audio,
@@ -81,11 +81,11 @@ class QuranTest {
         )
 
         (shadowOf(request) as ShadowDownloadManager.ShadowRequest).setStatus(DownloadManager.STATUS_FAILED)
-        assertEquals(AudioState.Missing(true), files.state(surah))
+        assertEquals(AudioState.Missing(true), files.state(track))
 
-        files.download(surah, surah.name)
-        files.remove(surah)
-        assertEquals(AudioState.Missing(false), files.state(surah))
+        files.download(track, surah.name)
+        files.remove(track)
+        assertEquals(AudioState.Missing(false), files.state(track))
     }
 
     @Test fun `every audio path is a plain file name`() {
@@ -97,9 +97,14 @@ class QuranTest {
         }
     }
 
+    @Test fun `every quran passage can be listened to`() {
+        val ids = context.recitations().values.filter { it.track?.path != null }.map { it.id }.toSet()
+        assertEquals(setOf("fatiha", "ikhlas", "kawthar", "asr", "falaq", "nas", "kafirun", "kursi", "baqara_fin"), ids)
+    }
+
     @Test fun `states without download`() {
         val files = QuranFiles(context)
-        assertEquals(AudioState.Unavailable, files.state(quran.surah(28)))
-        assertTrue((files.state(quran.surah(1)) as AudioState.Ready).bundled)
+        assertEquals(AudioState.Unavailable, files.state(quran.surah(28).track))
+        assertTrue((files.state(quran.surah(1).track) as AudioState.Ready).bundled)
     }
 }

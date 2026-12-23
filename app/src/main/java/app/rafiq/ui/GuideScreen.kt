@@ -59,7 +59,6 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.rafiq.R
-import app.rafiq.audio.QuranFiles
 import app.rafiq.data.Guide
 import app.rafiq.data.Lesson
 import app.rafiq.data.Rank
@@ -248,7 +247,7 @@ fun RecitationBlock(r: Recitation, source: String = r.source, image: String? = n
 ) {
     image?.let { Illustration(it, Modifier.fillMaxWidth().height(110.dp)) }
     Text(r.title, style = MaterialTheme.typography.titleMedium)
-    r.audio?.let { ListenButtons(QuranFiles.bundled(it), r.title) }
+    r.track?.let { ListenButtons(it, r.title) }
     Text(r.arabic, Modifier.fillMaxWidth(), style = arabic)
     Text(r.phonetic, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))
     Text(r.meaning, style = MaterialTheme.typography.bodyMedium)
