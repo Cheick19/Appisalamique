@@ -173,11 +173,32 @@ class ScreensTest {
         for (page in 1..15) {
             waitFor("Étape $page sur 15")
             ui.waitForIdle()
-            if (page in listOf(2, 3, 5, 7, 8, 12, 14)) shot("$theme-${20 + page}-etape")
+            if (page in listOf(2, 3, 5, 7, 8, 12, 13, 14, 15)) shot("$theme-${20 + page}-etape")
             ui.onNodeWithText("Suivant").performClick()
         }
         ui.onNodeWithText("À retenir").assertExists()
         ui.onNodeWithText("Terminer").performClick()
+        ui.onNodeWithText("Les ablutions").performScrollTo().performClick()
+        for (page in 1..10) {
+            waitFor("Étape $page sur 10")
+            ui.waitForIdle()
+            shot("$theme-${70 + page}-ablutions")
+            ui.onNodeWithText("Suivant").performClick()
+        }
+        ui.onNodeWithText("Terminer").performClick()
+        for ((n, title) in listOf("Avant de prier", "Ce qui annule les ablutions", "Le grand lavage", "Les cinq prières").withIndex()) {
+            ui.onNodeWithText(title).performScrollTo().performClick()
+            shot("$theme-${81 + n}-dessins")
+            ui.onNodeWithContentDescription("Retour").performClick()
+        }
+        ui.onNodeWithText("Sans eau : le tayammum").performScrollTo().performClick()
+        ui.onNodeWithText("Suivant").performClick()
+        waitFor("Étape 2 sur 5")
+        ui.waitForIdle()
+        ui.onNodeWithText("Suivant").performClick()
+        waitFor("Étape 3 sur 5")
+        shot("$theme-85-tayammum")
+        ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Erreurs et oublis").performScrollTo().performClick()
         shot("$theme-40-oublis")
         repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }

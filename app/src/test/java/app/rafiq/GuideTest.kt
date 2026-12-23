@@ -3,6 +3,7 @@ package app.rafiq
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import app.rafiq.data.Guide
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -17,6 +18,20 @@ class GuideTest {
         for (lesson in guide.lessons) for (step in lesson.steps) {
             assertTrue("${lesson.id} / ${step.title}", step.source != null || step.recitations.isNotEmpty())
         }
+    }
+
+    @Test fun `every step is illustrated`() {
+        val drawings = JSONObject(ApplicationProvider.getApplicationContext<Context>().assets.open("dessins.json").reader().readText())
+        val used = mutableSetOf<String>()
+        for (lesson in guide.lessons) {
+            used += lesson.image
+            for (step in lesson.steps) {
+                val images = step.images.ifEmpty { step.recitations.mapNotNull { it.image } }
+                assertTrue("${lesson.id} / ${step.title}", images.isNotEmpty() || lesson.id == "texts")
+                used += images
+            }
+        }
+        assertEquals(drawings.keys().asSequence().toSet(), used)
     }
 
     @Test fun `obligations of wudu are all taught`() {

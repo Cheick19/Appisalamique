@@ -5,15 +5,14 @@ import org.json.JSONObject
 
 enum class Rank { OBLIGATORY, SUNNA, RECOMMENDED }
 
-enum class Pose { STAND, RAISE, BOW, PROSTRATE, SIT }
-
 data class Step(
     val title: String,
     val body: String,
     val rank: Rank?,
     val source: String?,
     val recitations: List<Recitation>,
-    val pose: Pose?,
+    /** Dessins de assets/dessins.json ; plusieurs forment une suite. */
+    val images: List<String>,
 )
 
 /** [guided] : une étape par écran, à suivre en pratiquant ; sinon une page à lire. */
@@ -21,6 +20,7 @@ data class Lesson(
     val id: String,
     val title: String,
     val summary: String,
+    val image: String,
     val guided: Boolean,
     val steps: List<Step>,
     val note: String?,
@@ -34,12 +34,12 @@ data class Guide(val reviewed: Boolean, val sources: List<String>, val lessons: 
             val root = JSONObject(context.asset("guide_malikite.json"))
             val lessons = root.getJSONArray("lessons").objects().map { l ->
                 Lesson(
-                    l.getString("id"), l.getString("title"), l.getString("summary"), l.getBoolean("guided"),
+                    l.getString("id"), l.getString("title"), l.getString("summary"), l.getString("image"), l.getBoolean("guided"),
                     l.getJSONArray("steps").objects().map { s ->
                         Step(
                             s.getString("title"), s.optString("body"), s.text("rank")?.let(Rank::valueOf), s.text("source"),
                             s.optJSONArray("recite")?.strings().orEmpty().map(recitations::getValue),
-                            s.text("pose")?.let(Pose::valueOf),
+                            s.optJSONArray("images")?.strings().orEmpty(),
                         )
                     },
                     l.text("note"),

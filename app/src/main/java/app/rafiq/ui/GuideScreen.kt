@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -133,7 +134,7 @@ private fun LessonList(guide: Guide, school: School, padding: PaddingValues, onO
         Modifier.padding(horizontal = 4.dp),
     )
     if (!guide.reviewed) Notice(stringResource(R.string.guide_unreviewed))
-    Panel { guide.lessons.forEach { NavRow(it.title, it.summary) { onOpen(it) } } }
+    Panel { guide.lessons.forEach { NavRow(it.title, it.summary, it.image) { onOpen(it) } } }
     Small(stringResource(R.string.guide_sources) + "\n" + guide.sources.joinToString("\n"), Modifier.padding(horizontal = 4.dp))
 }
 
@@ -143,7 +144,15 @@ private fun ReadLesson(lesson: Lesson, padding: PaddingValues) = Column(
     verticalArrangement = Arrangement.spacedBy(12.dp),
 ) {
     lesson.steps.forEach { step ->
-        Panel { Column(Modifier.padding(horizontal = 18.dp, vertical = 10.dp)) { StepContent(step) } }
+        Panel {
+            Column(Modifier.padding(horizontal = 18.dp, vertical = 10.dp)) {
+                if (step.images.isNotEmpty()) {
+                    val height = if (step.images.size > 1) 80.dp else 130.dp
+                    Illustrations(step.images, Modifier.fillMaxWidth().height(height).padding(bottom = 10.dp))
+                }
+                StepContent(step)
+            }
+        }
     }
     lesson.note?.let { Notice(it) }
 }
@@ -167,7 +176,10 @@ private fun GuidedLesson(lesson: Lesson, padding: PaddingValues, onDone: () -> U
                     SectionTitle(stringResource(R.string.guide_remember), Modifier.padding(bottom = 12.dp))
                     Text(lesson.note.orEmpty(), style = MaterialTheme.typography.bodyLarge)
                 } else {
-                    step.pose?.let { PoseFigure(it, Modifier.fillMaxWidth().height(170.dp).padding(bottom = 16.dp)) }
+                    if (step.images.isNotEmpty()) {
+                        val height = if (step.images.size > 2) 100.dp else 200.dp
+                        Illustrations(step.images, Modifier.fillMaxWidth().height(height).padding(bottom = 16.dp))
+                    }
                     Small(stringResource(R.string.guide_step, page + 1, lesson.steps.size))
                     StepContent(step)
                 }
@@ -199,10 +211,12 @@ fun KeepScreenOn() {
 }
 
 @Composable
-fun NavRow(title: String, summary: String, onClick: () -> Unit) = Row(
+fun NavRow(title: String, summary: String, image: String? = null, onClick: () -> Unit) = Row(
     Modifier.fillMaxWidth().clickable(onClick = onClick).heightIn(min = 64.dp).padding(horizontal = 18.dp, vertical = 8.dp),
     verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(14.dp),
 ) {
+    image?.let { Illustration(it, Modifier.size(64.dp, 44.dp)) }
     Column(Modifier.weight(1f)) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         Text(summary, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -220,16 +234,18 @@ private fun StepContent(step: Step) {
         )
     }
     if (step.body.isNotEmpty()) Text(step.body, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyLarge)
-    step.recitations.forEach { RecitationBlock(it) }
+    // Sans dessin pour l'étape, chaque texte montre la position dans laquelle on le dit.
+    step.recitations.forEach { RecitationBlock(it, image = it.image.takeIf { step.images.isEmpty() }) }
     step.source?.let { Small(it, Modifier.padding(top = 12.dp)) }
 }
 
 @Composable
-fun RecitationBlock(r: Recitation, source: String = r.source) = Column(
+fun RecitationBlock(r: Recitation, source: String = r.source, image: String? = null) = Column(
     Modifier.padding(top = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
         .background(MaterialTheme.colorScheme.surfaceContainerHighest).padding(16.dp),
     verticalArrangement = Arrangement.spacedBy(8.dp),
 ) {
+    image?.let { Illustration(it, Modifier.fillMaxWidth().height(110.dp)) }
     Text(r.title, style = MaterialTheme.typography.titleMedium)
     Text(r.arabic, Modifier.fillMaxWidth(), style = arabic)
     Text(r.phonetic, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))

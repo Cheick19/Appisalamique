@@ -67,7 +67,7 @@ Relu par / date :
 - Les transcriptions phonétiques, et les traductions françaises hors Coran : elles ont été faites pour l'application.
 - La vocalisation du qounout et du tachahhoud.
 - La lecture affichée est celle de Hafs. Faut-il proposer Warsh ?
-- Les silhouettes des positions, volontairement sans visage.
+- Les dessins de chaque étape (`app/src/main/assets/dessins.json`), volontairement sans visage : montrent-ils les bons gestes, surtout l'essuyage de la tête, le lavage du pied jusqu'à la cheville, le tayammum, l'index et le salut vers la droite ?
 - Les droits de la traduction de Muhammad Hamidullah avant toute publication.
 
 ## Invocations du matin, du soir et du coucher

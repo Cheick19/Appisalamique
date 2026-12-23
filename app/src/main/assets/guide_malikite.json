@@ -18,39 +18,58 @@
           "title": "L'heure est entrée",
           "body": "Une prière faite avant son heure ne compte pas. L'onglet Prière vous donne les horaires.",
           "rank": "OBLIGATORY",
-          "source": "Achmawiyya, conditions de la prière"
+          "source": "Achmawiyya, conditions de la prière",
+          "images": [
+            "time"
+          ]
         },
         {
           "title": "Être en état de pureté",
           "body": "Avoir ses ablutions, et avoir fait le grand lavage si on en avait besoin.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, conditions de la prière"
+          "source": "al-Akhdari, conditions de la prière",
+          "images": [
+            "pure"
+          ]
         },
         {
           "title": "Corps, vêtements et lieu propres",
           "body": "Enlever toute impureté (urine, sang…) du corps, des vêtements et de l'endroit où l'on prie. Si vous découvrez après la prière une impureté oubliée, il est recommandé de refaire la prière tant que son temps n'est pas passé.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, conditions de la prière"
+          "source": "al-Akhdari, conditions de la prière",
+          "images": [
+            "clean"
+          ]
         },
         {
           "title": "Être couvert",
           "body": "L'homme couvre au moins ce qui est entre le nombril et les genoux. La femme couvre tout son corps, sauf le visage et les mains.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, conditions de la prière"
+          "source": "al-Akhdari, conditions de la prière",
+          "images": [
+            "cover"
+          ]
         },
         {
           "title": "Se tourner vers la Qibla",
           "body": "L'onglet Qibla vous indique la direction.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, conditions de la prière"
+          "source": "al-Akhdari, conditions de la prière",
+          "images": [
+            "qibla"
+          ]
         },
         {
           "title": "Rester concentré",
           "body": "Pendant la prière, on ne parle pas et on évite les gestes inutiles. Libérez votre cœur de vos soucis : vous êtes devant Allah.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, conditions de la prière"
+          "source": "al-Akhdari, conditions de la prière",
+          "images": [
+            "focus"
+          ]
         }
-      ]
+      ],
+      "image": "qibla"
     },
     {
       "id": "wudu",
@@ -62,55 +81,82 @@
           "title": "L'intention",
           "body": "Dans votre cœur, ayez l'intention de vous purifier pour la prière. Il n'y a rien à prononcer. Il est bon de commencer en disant « Bismillah ».",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, obligations des ablutions"
+          "source": "al-Akhdari, obligations des ablutions",
+          "images": [
+            "intention"
+          ]
         },
         {
           "title": "Laver les mains",
           "body": "Lavez vos mains jusqu'aux poignets, trois fois, avant de les plonger dans l'eau.",
           "rank": "SUNNA",
-          "source": "Risala 4.05"
+          "source": "Risala 4.05",
+          "images": [
+            "wash_hands"
+          ]
         },
         {
           "title": "Rincer la bouche",
           "body": "Faites tourner l'eau dans la bouche puis rejetez-la, trois fois.",
           "rank": "SUNNA",
-          "source": "Risala 4.05"
+          "source": "Risala 4.05",
+          "images": [
+            "mouth"
+          ]
         },
         {
           "title": "Nettoyer le nez",
           "body": "Aspirez un peu d'eau par le nez, puis soufflez-la en tenant le nez avec la main, trois fois.",
           "rank": "SUNNA",
-          "source": "Risala 4.05"
+          "source": "Risala 4.05",
+          "images": [
+            "nose"
+          ]
         },
         {
           "title": "Laver le visage",
           "body": "Du haut du front jusqu'au bas du menton, et d'une oreille à l'autre, en frottant. Une fois est obligatoire, trois fois est mieux. Si la barbe laisse voir la peau, faites passer l'eau à travers.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05"
+          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05",
+          "images": [
+            "face"
+          ]
         },
         {
           "title": "Laver les bras",
           "body": "Le bras droit d'abord, puis le gauche : des doigts jusqu'aux coudes compris, en frottant et en passant entre les doigts. Une fois est obligatoire, trois fois est mieux.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05"
+          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05",
+          "images": [
+            "arm"
+          ]
         },
         {
           "title": "Essuyer la tête",
           "body": "Avec les mains mouillées, essuyez toute la tête, une fois, du front jusqu'à la nuque. C'est la partie obligatoire. Puis ramenez les mains vers le front : c'est une sunna.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05"
+          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05",
+          "images": [
+            "head"
+          ]
         },
         {
           "title": "Essuyer les oreilles",
           "body": "Reprenez un peu d'eau, puis essuyez l'intérieur et l'extérieur des oreilles.",
           "rank": "SUNNA",
-          "source": "al-Akhdari, sunnas des ablutions ; Risala 4.05"
+          "source": "al-Akhdari, sunnas des ablutions ; Risala 4.05",
+          "images": [
+            "ear"
+          ]
         },
         {
           "title": "Laver les pieds",
           "body": "Le pied droit d'abord, puis le gauche : jusqu'aux chevilles comprises, en frottant bien les talons et entre les orteils.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05"
+          "source": "al-Akhdari, obligations des ablutions ; Risala 4.05",
+          "images": [
+            "foot"
+          ]
         },
         {
           "title": "L'invocation finale",
@@ -119,10 +165,14 @@
           "source": "Risala 4.05",
           "recite": [
             "dua_wudu"
+          ],
+          "images": [
+            "said"
           ]
         }
       ],
-      "note": "Deux obligations concernent toutes les étapes : frotter chaque partie lavée avec la main, et enchaîner sans longue pause. Suivre cet ordre est une sunna."
+      "note": "Deux obligations concernent toutes les étapes : frotter chaque partie lavée avec la main, et enchaîner sans longue pause. Suivre cet ordre est une sunna.",
+      "image": "wash_hands"
     },
     {
       "id": "breaks",
@@ -133,29 +183,45 @@
         {
           "title": "Ce qui sort du corps",
           "body": "L'urine, les selles, les gaz, et les liquides qui sortent lors du désir (madhy) ou après l'urine (wady). Pour le madhy, l'homme lave aussi tout le sexe.",
-          "source": "al-Akhdari, annulation des ablutions"
+          "source": "al-Akhdari, annulation des ablutions",
+          "images": [
+            "toilet"
+          ]
         },
         {
           "title": "La perte de conscience",
           "body": "Un sommeil profond, un évanouissement, l'ivresse ou la folie. Un sommeil léger n'annule pas les ablutions.",
-          "source": "al-Akhdari, annulation des ablutions ; Achmawiyya"
+          "source": "al-Akhdari, annulation des ablutions ; Achmawiyya",
+          "images": [
+            "sleep"
+          ]
         },
         {
           "title": "Le contact avec désir",
           "body": "Toucher ou embrasser une personne en cherchant le plaisir ou en l'éprouvant. Un contact sans désir n'annule rien.",
-          "source": "al-Akhdari, annulation des ablutions ; Achmawiyya"
+          "source": "al-Akhdari, annulation des ablutions ; Achmawiyya",
+          "images": [
+            "contact"
+          ]
         },
         {
           "title": "Toucher son sexe",
           "body": "Pour l'homme : directement, avec la paume ou l'intérieur des doigts.",
-          "source": "al-Akhdari, annulation des ablutions"
+          "source": "al-Akhdari, annulation des ablutions",
+          "images": [
+            "palm"
+          ]
         },
         {
           "title": "Le doute",
           "body": "Si vous ne savez plus si vous avez encore vos ablutions, refaites-les. Mais si les doutes vous envahissent souvent, n'en tenez pas compte.",
-          "source": "al-Akhdari, annulation des ablutions"
+          "source": "al-Akhdari, annulation des ablutions",
+          "images": [
+            "doubt"
+          ]
         }
-      ]
+      ],
+      "image": "sleep"
     },
     {
       "id": "ghusl",
@@ -167,58 +233,86 @@
           "title": "Quand le faire",
           "body": "Après un rapport sexuel, même sans éjaculation ; après une éjaculation avec plaisir, même pendant le sommeil ; à la fin des règles ; à la fin des saignements qui suivent un accouchement.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, le grand lavage ; Risala 2.02"
+          "source": "al-Akhdari, le grand lavage ; Risala 2.02",
+          "images": [
+            "calendar"
+          ]
         },
         {
           "title": "Ce qui est obligatoire",
           "body": "Avoir l'intention, laver tout le corps avec les cheveux jusqu'à la racine, frotter, et enchaîner sans longue pause.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, le grand lavage ; Achmawiyya"
+          "source": "al-Akhdari, le grand lavage ; Achmawiyya",
+          "images": [
+            "shower"
+          ]
         },
         {
           "title": "La meilleure manière",
           "body": "Lavez vos mains, enlevez l'impureté, puis lavez les membres des ablutions. Versez l'eau trois fois sur la tête, puis lavez le corps en commençant par le haut et par le côté droit.",
           "rank": "RECOMMENDED",
-          "source": "al-Akhdari, le grand lavage"
+          "source": "al-Akhdari, le grand lavage",
+          "images": [
+            "pour"
+          ]
         }
-      ]
+      ],
+      "image": "shower"
     },
     {
       "id": "tayammum",
       "title": "Sans eau : le tayammum",
       "summary": "Se purifier avec la terre",
-      "guided": false,
+      "guided": true,
       "steps": [
         {
           "title": "Qui peut le faire",
           "body": "Le voyageur qui n'a pas d'eau et le malade qui ne peut pas l'utiliser. Une personne en bonne santé et chez elle peut le faire pour une prière obligatoire si elle craint que l'heure passe, mais pas pour la prière du vendredi.",
-          "source": "al-Akhdari, le tayammum"
+          "source": "al-Akhdari, le tayammum",
+          "images": [
+            "nowater"
+          ]
         },
         {
           "title": "Avec quoi",
           "body": "De la terre, du sable, une pierre ou une autre surface naturelle propre. Pas du bois, ni un tapis.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, le tayammum"
+          "source": "al-Akhdari, le tayammum",
+          "images": [
+            "earth"
+          ]
         },
         {
           "title": "L'intention et le visage",
           "body": "Ayez l'intention de vous purifier pour la prière. Posez les mains sur la terre, puis passez-les sur tout le visage.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, le tayammum"
+          "source": "al-Akhdari, le tayammum",
+          "images": [
+            "strike",
+            "face_dust"
+          ]
         },
         {
           "title": "Les mains",
           "body": "Posez de nouveau les mains sur la terre (sunna). Passez-les sur les mains jusqu'aux poignets (obligatoire), puis jusqu'aux coudes (sunna), la droite avant la gauche.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, le tayammum"
+          "source": "al-Akhdari, le tayammum",
+          "images": [
+            "strike",
+            "wipe_hand"
+          ]
         },
         {
           "title": "À chaque prière obligatoire",
           "body": "Le tayammum se fait quand l'heure est entrée, juste avant de prier. Il en faut un nouveau pour chaque prière obligatoire.",
           "rank": "OBLIGATORY",
-          "source": "al-Akhdari, le tayammum"
+          "source": "al-Akhdari, le tayammum",
+          "images": [
+            "time"
+          ]
         }
-      ]
+      ],
+      "image": "strike"
     },
     {
       "id": "times",
@@ -228,40 +322,62 @@
       "steps": [
         {
           "title": "Fajr (Sobh) : 2 rakaas",
-          "body": "À voix haute. C'est la seule prière avec le qounout.",
-          "source": "Risala 10.01"
+          "body": "À voix haute (ronds pleins). C'est la seule prière avec le qounout.",
+          "source": "Risala 10.01",
+          "images": [
+            "fajr"
+          ]
         },
         {
           "title": "Dhuhr : 4 rakaas",
-          "body": "À voix basse.",
-          "source": "Risala 10.05"
+          "body": "À voix basse (ronds vides).",
+          "source": "Risala 10.05",
+          "images": [
+            "dhuhr"
+          ]
         },
         {
           "title": "Asr : 4 rakaas",
           "body": "À voix basse, avec des sourates courtes.",
-          "source": "Risala 10.06"
+          "source": "Risala 10.06",
+          "images": [
+            "asr"
+          ]
         },
         {
           "title": "Maghrib : 3 rakaas",
           "body": "Les deux premières à voix haute, la dernière à voix basse.",
-          "source": "Risala 10.07"
+          "source": "Risala 10.07",
+          "images": [
+            "maghrib"
+          ]
         },
         {
           "title": "Isha : 4 rakaas",
           "body": "Les deux premières à voix haute, les deux dernières à voix basse.",
-          "source": "Risala 10.08"
+          "source": "Risala 10.08",
+          "images": [
+            "isha"
+          ]
         },
         {
           "title": "Haute ou basse ?",
           "body": "À voix basse, la langue bouge quand même : penser les mots ne suffit pas. À voix haute, on s'entend soi-même et son voisin entend. La femme récite un peu moins fort que l'homme.",
-          "source": "Risala 10.09"
+          "source": "Risala 10.09",
+          "images": [
+            "voice"
+          ]
         },
         {
           "title": "Le vendredi",
           "body": "La prière du vendredi à la mosquée remplace le Dhuhr : 2 rakaas à voix haute, après le sermon.",
-          "source": "Risala, chapitre 15"
+          "source": "Risala, chapitre 15",
+          "images": [
+            "mosque"
+          ]
         }
-      ]
+      ],
+      "image": "time"
     },
     {
       "id": "prayer",
@@ -274,7 +390,9 @@
           "body": "Debout, face à la Qibla. Sachez dans votre cœur quelle prière vous allez faire. Il n'y a rien à prononcer.",
           "rank": "OBLIGATORY",
           "source": "al-Akhdari, obligations de la prière",
-          "pose": "STAND"
+          "images": [
+            "intention"
+          ]
         },
         {
           "title": "Entrer en prière",
@@ -284,7 +402,9 @@
           "recite": [
             "takbir"
           ],
-          "pose": "RAISE"
+          "images": [
+            "raise"
+          ]
         },
         {
           "title": "Réciter la Fatiha",
@@ -294,7 +414,9 @@
           "recite": [
             "fatiha"
           ],
-          "pose": "STAND"
+          "images": [
+            "stand"
+          ]
         },
         {
           "title": "Réciter une sourate",
@@ -304,7 +426,9 @@
           "recite": [
             "ikhlas"
           ],
-          "pose": "STAND"
+          "images": [
+            "stand"
+          ]
         },
         {
           "title": "S'incliner",
@@ -314,7 +438,9 @@
           "recite": [
             "ruku"
           ],
-          "pose": "BOW"
+          "images": [
+            "bow"
+          ]
         },
         {
           "title": "Se relever",
@@ -325,7 +451,9 @@
             "sami",
             "rabbana"
           ],
-          "pose": "STAND"
+          "images": [
+            "stand"
+          ]
         },
         {
           "title": "Se prosterner",
@@ -335,7 +463,9 @@
           "recite": [
             "sujud"
           ],
-          "pose": "PROSTRATE"
+          "images": [
+            "prostrate"
+          ]
         },
         {
           "title": "S'asseoir",
@@ -345,7 +475,9 @@
           "recite": [
             "ighfir"
           ],
-          "pose": "SIT"
+          "images": [
+            "sit"
+          ]
         },
         {
           "title": "Se prosterner une seconde fois",
@@ -355,7 +487,9 @@
           "recite": [
             "sujud"
           ],
-          "pose": "PROSTRATE"
+          "images": [
+            "prostrate"
+          ]
         },
         {
           "title": "Se lever pour la deuxième rakaa",
@@ -365,7 +499,9 @@
           "recite": [
             "takbir"
           ],
-          "pose": "STAND"
+          "images": [
+            "rise"
+          ]
         },
         {
           "title": "Fatiha et sourate",
@@ -376,7 +512,9 @@
             "fatiha",
             "falaq"
           ],
-          "pose": "STAND"
+          "images": [
+            "stand"
+          ]
         },
         {
           "title": "Le qounout (Fajr seulement)",
@@ -386,7 +524,9 @@
           "recite": [
             "qunut"
           ],
-          "pose": "STAND"
+          "images": [
+            "stand"
+          ]
         },
         {
           "title": "Terminer la deuxième rakaa",
@@ -399,7 +539,13 @@
             "rabbana",
             "sujud"
           ],
-          "pose": "BOW"
+          "images": [
+            "bow",
+            "stand",
+            "prostrate",
+            "sit",
+            "prostrate"
+          ]
         },
         {
           "title": "S'asseoir et dire le tachahhoud",
@@ -410,7 +556,10 @@
             "tashahhud",
             "salat_nabi"
           ],
-          "pose": "SIT"
+          "images": [
+            "sit",
+            "index"
+          ]
         },
         {
           "title": "Le salut final",
@@ -420,10 +569,13 @@
           "recite": [
             "salam"
           ],
-          "pose": "SIT"
+          "images": [
+            "salam"
+          ]
         }
       ],
-      "note": "Pour 3 ou 4 rakaas : après la deuxième, asseyez-vous et dites le tachahhoud jusqu'à « ʿabduhû wa rasûluh ». Levez-vous, dites « Allâhu akbar » une fois debout, puis faites les rakaas restantes avec la Fatiha seule, à voix basse. Le salut vient à la fin. La femme prie de la même façon, en gardant les bras et les jambes rapprochés du corps."
+      "note": "Pour 3 ou 4 rakaas : après la deuxième, asseyez-vous et dites le tachahhoud jusqu'à « ʿabduhû wa rasûluh ». Levez-vous, dites « Allâhu akbar » une fois debout, puis faites les rakaas restantes avec la Fatiha seule, à voix basse. Le salut vient à la fin. La femme prie de la même façon, en gardant les bras et les jambes rapprochés du corps.",
+      "image": "prostrate"
     },
     {
       "id": "texts",
@@ -438,6 +590,9 @@
             "fatiha",
             "ikhlas",
             "tashahhud"
+          ],
+          "images": [
+            "book"
           ]
         },
         {
@@ -463,7 +618,8 @@
             "nas"
           ]
         }
-      ]
+      ],
+      "image": "book"
     },
     {
       "id": "mistakes",
@@ -474,39 +630,70 @@
         {
           "title": "Vous avez oublié une obligation",
           "body": "Par exemple la Fatiha, une inclinaison ou une prosternation. Les prosternations de l'oubli ne suffisent pas : il faut refaire ce qui manque. Si vous vous en rendez compte longtemps après la fin, refaites la prière.",
-          "source": "al-Akhdari, l'oubli ; Achmawiyya"
+          "source": "al-Akhdari, l'oubli ; Achmawiyya",
+          "images": [
+            "redo"
+          ]
         },
         {
           "title": "Vous avez oublié des sunnas",
           "body": "Par exemple, vous vous levez sans vous asseoir après la deuxième rakaa. Si vos mains et vos genoux touchent encore le sol, rasseyez-vous. Sinon, continuez, faites deux prosternations avant le salut, puis redites le tachahhoud. Une seule sunna oubliée n'en demande pas, sauf si vous avez récité à voix basse ce qui se dit à voix haute.",
-          "source": "al-Akhdari, l'oubli"
+          "source": "al-Akhdari, l'oubli",
+          "images": [
+            "sit",
+            "prostrate",
+            "prostrate",
+            "salam"
+          ]
         },
         {
           "title": "Vous avez ajouté quelque chose",
           "body": "Sans le vouloir : par exemple une rakaa de trop, quelques mots, ou une récitation à voix haute au lieu de basse. Faites deux prosternations après le salut, dites le tachahhoud et saluez de nouveau.",
-          "source": "al-Akhdari, l'oubli"
+          "source": "al-Akhdari, l'oubli",
+          "images": [
+            "salam",
+            "prostrate",
+            "prostrate",
+            "salam"
+          ]
         },
         {
           "title": "Vous avez oublié et ajouté",
           "body": "Faites les deux prosternations avant le salut.",
-          "source": "al-Akhdari, l'oubli"
+          "source": "al-Akhdari, l'oubli",
+          "images": [
+            "sit",
+            "prostrate",
+            "prostrate",
+            "salam"
+          ]
         },
         {
           "title": "Vous doutez du nombre de rakaas",
           "body": "Gardez le nombre dont vous êtes sûr, complétez, puis faites deux prosternations après le salut. Si les doutes vous envahissent souvent, ne les suivez pas : faites seulement les deux prosternations après le salut.",
-          "source": "al-Akhdari, l'oubli"
+          "source": "al-Akhdari, l'oubli",
+          "images": [
+            "doubt"
+          ]
         },
         {
           "title": "Vous avez oublié un acte recommandé",
           "body": "Par exemple le qounout ou « Âmîn ». Il n'y a rien à faire. Ne faites pas de prosternations pour cela.",
-          "source": "al-Akhdari, l'oubli ; Achmawiyya"
+          "source": "al-Akhdari, l'oubli ; Achmawiyya",
+          "images": [
+            "fine"
+          ]
         },
         {
           "title": "Pensées et distractions",
           "body": "Elles diminuent la récompense mais n'annulent pas la prière. Rire l'annule ; sourire, non.",
-          "source": "al-Akhdari, l'oubli"
+          "source": "al-Akhdari, l'oubli",
+          "images": [
+            "thought"
+          ]
         }
-      ]
+      ],
+      "image": "redo"
     }
   ]
 }

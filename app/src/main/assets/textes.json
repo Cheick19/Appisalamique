@@ -5,7 +5,8 @@
     "arabic": "اللَّهُ أَكْبَرُ",
     "phonetic": "Allâhu akbar",
     "meaning": "Allah est le plus grand.",
-    "source": "Risala 10.01"
+    "source": "Risala 10.01",
+    "image": "raise"
   },
   {
     "id": "fatiha",
@@ -62,7 +63,8 @@
     "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيمِ",
     "phonetic": "Subhâna rabbiya l-ʿadhîm",
     "meaning": "Gloire à mon Seigneur, l'Immense.",
-    "source": "Risala 10.01 ; Muslim 772"
+    "source": "Risala 10.01 ; Muslim 772",
+    "image": "bow"
   },
   {
     "id": "sami",
@@ -70,7 +72,8 @@
     "arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ",
     "phonetic": "Samiʿa llâhu li-man hamidah",
     "meaning": "Allah entend celui qui Le loue.",
-    "source": "Risala 10.01"
+    "source": "Risala 10.01",
+    "image": "rise"
   },
   {
     "id": "rabbana",
@@ -78,7 +81,8 @@
     "arabic": "اللَّهُمَّ رَبَّنَا وَلَكَ الْحَمْدُ",
     "phonetic": "Allâhumma rabbanâ wa laka l-hamd",
     "meaning": "Ô Allah, notre Seigneur, à Toi la louange.",
-    "source": "Risala 10.01"
+    "source": "Risala 10.01",
+    "image": "stand"
   },
   {
     "id": "sujud",
@@ -86,7 +90,8 @@
     "arabic": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
     "phonetic": "Subhâna rabbiya l-aʿlâ",
     "meaning": "Gloire à mon Seigneur, le Très-Haut.",
-    "source": "Muslim 772"
+    "source": "Muslim 772",
+    "image": "prostrate"
   },
   {
     "id": "ighfir",
@@ -94,7 +99,8 @@
     "arabic": "رَبِّ اغْفِرْ لِي",
     "phonetic": "Rabbi ghfir lî",
     "meaning": "Seigneur, pardonne-moi.",
-    "source": "Achmawiyya, étape 7"
+    "source": "Achmawiyya, étape 7",
+    "image": "sit"
   },
   {
     "id": "qunut",
@@ -103,7 +109,8 @@
     "phonetic": "Allâhumma innâ nastaʿînuka wa nastaghfiruka wa nu'minu bika wa natawakkalu ʿalayka wa nakhnaʿu laka wa nakhlaʿu wa natruku man yakfuruk. Allâhumma iyyâka naʿbudu wa laka nusallî wa nasjud, wa ilayka nasʿâ wa nahfid, narjû rahmataka wa nakhâfu ʿadhâbaka l-jidd, inna ʿadhâbaka bi l-kâfirîna mulhiq.",
     "meaning": "Ô Allah, nous implorons Ton aide et Ton pardon, nous croyons en Toi et nous plaçons notre confiance en Toi. Nous nous soumettons à Toi, nous nous détachons de celui qui Te renie et nous le délaissons. Ô Allah, c'est Toi que nous adorons, pour Toi que nous prions et nous prosternons, vers Toi que nous nous empressons. Nous espérons Ta miséricorde et craignons Ton châtiment sévère ; Ton châtiment atteindra les mécréants.",
     "note": "Il existe une version un peu plus longue, donnée par la Achmawiyya. Sans le qounout, la prière reste valable.",
-    "source": "Risala 10.02"
+    "source": "Risala 10.02",
+    "image": "stand"
   },
   {
     "id": "tashahhud",
@@ -121,7 +128,8 @@
     "phonetic": "Allâhumma salli ʿalâ Muhammadin wa ʿalâ âli Muhammad, kamâ sallayta ʿalâ âli Ibrâhîm, wa bârik ʿalâ Muhammadin wa ʿalâ âli Muhammad, kamâ bârakta ʿalâ âli Ibrâhîma fî l-ʿâlamîn, innaka hamîdun majîd.",
     "meaning": "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur la famille d'Ibrahim, et bénis Muhammad et la famille de Muhammad comme Tu as béni la famille d'Ibrahim parmi les mondes. Tu es digne de louange et de gloire.",
     "note": "La Risala donne aussi une version plus longue.",
-    "source": "Muslim 405"
+    "source": "Muslim 405",
+    "image": "index"
   },
   {
     "id": "salam",
@@ -129,7 +137,8 @@
     "arabic": "السَّلَامُ عَلَيْكُمْ",
     "phonetic": "As-salâmu ʿalaykum",
     "meaning": "Que la paix soit sur vous.",
-    "source": "Risala 10.03"
+    "source": "Risala 10.03",
+    "image": "salam"
   },
   {
     "id": "dua_wudu",

@@ -12,13 +12,14 @@ data class Recitation(
     val meaning: String,
     val note: String?,
     val source: String,
+    val image: String?,
 )
 
 /** Textes arabes partagés par le guide de prière et les invocations (assets/textes.json). */
 internal fun Context.recitations(): Map<String, Recitation> = JSONArray(asset("textes.json")).objects().map {
     Recitation(
         it.getString("id"), it.getString("title"), it.getString("arabic"), it.getString("phonetic"),
-        it.getString("meaning"), it.text("note"), it.getString("source"),
+        it.getString("meaning"), it.text("note"), it.getString("source"), it.text("image"),
     )
 }.associateBy { it.id }
 
