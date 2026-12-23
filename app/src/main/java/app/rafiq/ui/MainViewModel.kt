@@ -65,6 +65,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun finishLesson(id: String) = viewModelScope.launch { store.addLesson(id) }
 
+    val namesKnown = store.namesKnown.stateIn(viewModelScope, whileVisible, emptySet())
+
+    fun setNameKnown(name: String, known: Boolean) = viewModelScope.launch { store.setNameKnown(name, known) }
+
     fun setLastRead(surah: Int, verse: Int) = viewModelScope.launch { store.setLastRead(surah, verse) }
 
     /** Série demandée par une notification, jusqu'à ce que l'écran l'ouvre. */

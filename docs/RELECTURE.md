@@ -1,6 +1,6 @@
 # Contenus religieux à faire relire
 
-Quatre ensembles : le programme quotidien, le guide de prière malikite, les invocations et le parcours « Apprendre l'islam » (plus bas).
+Cinq ensembles : le programme quotidien, le guide de prière malikite, les invocations, le parcours « Apprendre l'islam » et les 99 noms d'Allah (plus bas).
 
 **Aucun de ces contenus n'a encore été validé.** Les références Bukhari, Muslim, Tirmidhi et Abou Daoud du tableau ont été comparées à une base de hadiths (numérotation de sunnah.com) : chaque numéro correspond bien au sujet. Restent à vérifier : al-Hakim et al-Bayhaqi pour Al-Kahf, les renvois au Coran, et la pertinence de chaque usage.
 Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règles d'affichage dans `domain/DailyProgram.kt`.
@@ -129,3 +129,12 @@ Points à examiner en priorité :
 8. **Jésus** : élévation et retour avant la fin des temps (Coran 4:157-158, Bukhari 3448).
 9. **Non-musulmans** : la Risala (43.01) déconseille de saluer le premier un juif ou un chrétien ; la leçon n'en parle pas.
 10. **Santé et violence** : les leçons conseillent d'aller voir un médecin, et de se mettre à l'abri en cas de violence dans le couple.
+
+## Les 99 noms d'Allah
+
+Contenu : `app/src/main/assets/noms.json`. Une fois relu, passer `"reviewed"` à `true`.
+
+- La liste et son ordre sont ceux de Tirmidhi 3507, version jugée faible ; l'application le dit. Faut-il garder cette liste ou en suivre une autre ?
+- `"exact": true` : le verset ou le hadith cite le nom lui-même. `false` : il en porte seulement le sens (« Ce texte porte le sens du nom »).
+- Les sens et les conseils « À vivre aujourd'hui » sont rédigés par nous.
+- Certains savants demandent de citer ensemble les noms opposés (al-Mouʿizz et al-Moudhill, ad-Dârr et an-Nâfiʿ) : ajouter une remarque ?

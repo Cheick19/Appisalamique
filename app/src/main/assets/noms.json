@@ -1,0 +1,797 @@
+{
+ "reviewed": false,
+ "names": [
+  {
+   "arabic": "اللَّهُ",
+   "name": "Allah",
+   "meaning": "Dieu, le seul qui mérite d'être adoré",
+   "live": "Commencez votre journée en vous rappelant pour Qui vous vivez.",
+   "verse": "20:14",
+   "exact": true
+  },
+  {
+   "arabic": "الرَّحْمَنُ",
+   "name": "Ar-Rahmân",
+   "meaning": "Le Tout Miséricordieux",
+   "live": "Sa miséricorde touche toutes Ses créatures. Soyez doux avec chacune.",
+   "verse": "1:3",
+   "exact": true
+  },
+  {
+   "arabic": "الرَّحِيمُ",
+   "name": "Ar-Rahîm",
+   "meaning": "Le Très Miséricordieux",
+   "live": "Demandez-Lui Sa miséricorde, pour vous et pour un proche.",
+   "verse": "33:43",
+   "exact": true
+  },
+  {
+   "arabic": "الْمَلِكُ",
+   "name": "Al-Malik",
+   "meaning": "Le Roi",
+   "live": "Tout Lui appartient. Ce que vous avez vous est confié.",
+   "verse": "20:114",
+   "exact": true
+  },
+  {
+   "arabic": "الْقُدُّوسُ",
+   "name": "Al-Quddûs",
+   "meaning": "Le Très Saint, pur de tout défaut",
+   "live": "Gardez votre cœur et votre langue propres.",
+   "verse": "62:1",
+   "exact": true
+  },
+  {
+   "arabic": "السَّلَامُ",
+   "name": "As-Salâm",
+   "meaning": "La Paix, Celui qui est exempt de tout défaut",
+   "live": "Répandez la paix : saluez le premier.",
+   "verse": "59:23",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُؤْمِنُ",
+   "name": "Al-Mu'min",
+   "meaning": "Celui qui donne la sécurité",
+   "live": "Que personne n'ait à craindre votre main ni votre langue.",
+   "verse": "59:23",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُهَيْمِنُ",
+   "name": "Al-Muhaymin",
+   "meaning": "Celui qui veille sur tout",
+   "live": "Rien ne Lui échappe : agissez bien, même seul.",
+   "verse": "59:23",
+   "exact": true
+  },
+  {
+   "arabic": "الْعَزِيزُ",
+   "name": "Al-ʿAzîz",
+   "meaning": "Le Tout-Puissant, que nul ne peut vaincre",
+   "live": "Cherchez votre dignité auprès de Lui, pas dans le regard des gens.",
+   "verse": "26:9",
+   "exact": true
+  },
+  {
+   "arabic": "الْجَبَّارُ",
+   "name": "Al-Jabbâr",
+   "meaning": "Celui dont la volonté s'impose, et qui répare ce qui est brisé",
+   "live": "Confiez-Lui ce qui est cassé dans votre cœur.",
+   "verse": "59:23",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُتَكَبِّرُ",
+   "name": "Al-Mutakabbir",
+   "meaning": "Celui à qui seul revient la grandeur",
+   "live": "La grandeur est à Lui. Restez humble.",
+   "verse": "59:23",
+   "exact": true
+  },
+  {
+   "arabic": "الْخَالِقُ",
+   "name": "Al-Khâliq",
+   "meaning": "Le Créateur",
+   "live": "Regardez une chose de la nature et remerciez Celui qui l'a créée.",
+   "verse": "39:62",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَارِئُ",
+   "name": "Al-Bâri'",
+   "meaning": "Celui qui donne l'existence",
+   "live": "Vous n'êtes pas là par hasard.",
+   "verse": "59:24",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُصَوِّرُ",
+   "name": "Al-Musawwir",
+   "meaning": "Celui qui donne à chacun sa forme",
+   "live": "Ne vous moquez du physique de personne, ni du vôtre.",
+   "verse": "59:24",
+   "exact": true
+  },
+  {
+   "arabic": "الْغَفَّارُ",
+   "name": "Al-Ghaffâr",
+   "meaning": "Celui qui pardonne sans cesse",
+   "live": "Demandez pardon aujourd'hui, même pour une vieille faute.",
+   "verse": "71:10",
+   "exact": true
+  },
+  {
+   "arabic": "الْقَهَّارُ",
+   "name": "Al-Qahhâr",
+   "meaning": "Celui qui domine tout",
+   "live": "Aucun oppresseur ne Lui échappe.",
+   "verse": "38:65",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَهَّابُ",
+   "name": "Al-Wahhâb",
+   "meaning": "Celui qui donne sans compter",
+   "live": "Offrez quelque chose sans rien attendre en retour.",
+   "verse": "3:8",
+   "exact": true
+  },
+  {
+   "arabic": "الرَّزَّاقُ",
+   "name": "Ar-Razzâq",
+   "meaning": "Celui qui donne à chacun sa subsistance",
+   "live": "Travaillez honnêtement et laissez l'inquiétude de côté.",
+   "verse": "51:58",
+   "exact": true
+  },
+  {
+   "arabic": "الْفَتَّاحُ",
+   "name": "Al-Fattâh",
+   "meaning": "Celui qui ouvre et qui juge",
+   "live": "Devant une porte fermée, demandez-Lui d'ouvrir.",
+   "verse": "34:26",
+   "exact": true
+  },
+  {
+   "arabic": "الْعَلِيمُ",
+   "name": "Al-ʿAlîm",
+   "meaning": "Celui qui sait tout",
+   "live": "Il connaît ce que vous n'arrivez pas à dire.",
+   "verse": "2:32",
+   "exact": true
+  },
+  {
+   "arabic": "الْقَابِضُ",
+   "name": "Al-Qâbid",
+   "meaning": "Celui qui retient",
+   "live": "Quand les choses se resserrent, patientez : Il sait pourquoi.",
+   "verse": "2:245",
+   "exact": false
+  },
+  {
+   "arabic": "الْبَاسِطُ",
+   "name": "Al-Bâsit",
+   "meaning": "Celui qui étend Ses bienfaits",
+   "live": "Quand vous avez plus, partagez plus.",
+   "verse": "2:245",
+   "exact": false
+  },
+  {
+   "arabic": "الْخَافِضُ",
+   "name": "Al-Khâfid",
+   "meaning": "Celui qui abaisse",
+   "live": "Ne cherchez pas à vous élever en rabaissant quelqu'un.",
+   "source": "Muslim 179 : Allah abaisse et élève la balance",
+   "exact": false
+  },
+  {
+   "arabic": "الرَّافِعُ",
+   "name": "Ar-Râfiʿ",
+   "meaning": "Celui qui élève",
+   "live": "La foi et la science élèvent plus que l'argent.",
+   "verse": "58:11",
+   "exact": false
+  },
+  {
+   "arabic": "الْمُعِزُّ",
+   "name": "Al-Muʿizz",
+   "meaning": "Celui qui donne la dignité",
+   "live": "Votre valeur ne dépend pas de ce que disent les gens.",
+   "verse": "3:26",
+   "exact": false
+  },
+  {
+   "arabic": "الْمُذِلُّ",
+   "name": "Al-Mudhill",
+   "meaning": "Celui qui humilie qui Il veut",
+   "live": "N'humiliez jamais personne : le jugement appartient à Allah.",
+   "verse": "3:26",
+   "exact": false
+  },
+  {
+   "arabic": "السَّمِيعُ",
+   "name": "As-Samîʿ",
+   "meaning": "Celui qui entend tout",
+   "live": "Il entend même l'invocation dite tout bas.",
+   "verse": "2:127",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَصِيرُ",
+   "name": "Al-Basîr",
+   "meaning": "Celui qui voit tout",
+   "live": "Il voit le bien que personne n'a remarqué.",
+   "verse": "67:19",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَكَمُ",
+   "name": "Al-Hakam",
+   "meaning": "Le Juge",
+   "live": "En cas de désaccord, cherchez ce qu'Il aime, pas à avoir raison.",
+   "verse": "6:114",
+   "exact": true
+  },
+  {
+   "arabic": "الْعَدْلُ",
+   "name": "Al-ʿAdl",
+   "meaning": "Le Juste",
+   "live": "Soyez juste, même contre votre intérêt.",
+   "verse": "6:115",
+   "exact": false
+  },
+  {
+   "arabic": "اللَّطِيفُ",
+   "name": "Al-Latîf",
+   "meaning": "Le Subtil, le Bienveillant",
+   "live": "Cherchez dans votre journée une douceur que vous n'aviez pas vue.",
+   "verse": "67:14",
+   "exact": true
+  },
+  {
+   "arabic": "الْخَبِيرُ",
+   "name": "Al-Khabîr",
+   "meaning": "Celui qui connaît le fond des choses",
+   "live": "Vérifiez votre intention : Lui la connaît.",
+   "verse": "59:18",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَلِيمُ",
+   "name": "Al-Halîm",
+   "meaning": "L'Indulgent, qui ne se hâte pas de punir",
+   "live": "Prenez le temps de respirer avant de répondre.",
+   "verse": "64:17",
+   "exact": true
+  },
+  {
+   "arabic": "الْعَظِيمُ",
+   "name": "Al-ʿAdhîm",
+   "meaning": "L'Immense",
+   "live": "En vous inclinant dans la prière, pensez à Sa grandeur.",
+   "verse": "56:74",
+   "exact": true
+  },
+  {
+   "arabic": "الْغَفُورُ",
+   "name": "Al-Ghafûr",
+   "meaning": "Celui qui pardonne beaucoup",
+   "live": "Ne désespérez pas, quelle que soit la faute.",
+   "verse": "15:49",
+   "exact": true
+  },
+  {
+   "arabic": "الشَّكُورُ",
+   "name": "Ash-Shakûr",
+   "meaning": "Celui qui récompense largement le peu que l'on fait",
+   "live": "Aucun petit bien n'est perdu. Dites merci à quelqu'un.",
+   "verse": "35:30",
+   "exact": true
+  },
+  {
+   "arabic": "الْعَلِيُّ",
+   "name": "Al-ʿAliyy",
+   "meaning": "Le Très-Haut",
+   "live": "Levez vos demandes vers Lui avant de les porter aux gens.",
+   "verse": "42:4",
+   "exact": true
+  },
+  {
+   "arabic": "الْكَبِيرُ",
+   "name": "Al-Kabîr",
+   "meaning": "Le Grand",
+   "live": "« Allâhu akbar » : Il est plus grand que votre souci.",
+   "verse": "13:9",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَفِيظُ",
+   "name": "Al-Hafîdh",
+   "meaning": "Celui qui protège",
+   "live": "Confiez-Lui ceux que vous aimez.",
+   "verse": "11:57",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُقِيتُ",
+   "name": "Al-Muqît",
+   "meaning": "Celui qui nourrit et veille sur tout",
+   "live": "Donnez à manger à quelqu'un, ou à un animal.",
+   "verse": "4:85",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَسِيبُ",
+   "name": "Al-Hasîb",
+   "meaning": "Celui qui tient compte de tout et qui suffit",
+   "live": "Ce soir, faites le bilan de votre journée.",
+   "verse": "4:86",
+   "exact": true
+  },
+  {
+   "arabic": "الْجَلِيلُ",
+   "name": "Al-Jalîl",
+   "meaning": "Le Majestueux",
+   "live": "Prononcez Son nom avec respect.",
+   "verse": "55:27",
+   "exact": false
+  },
+  {
+   "arabic": "الْكَرِيمُ",
+   "name": "Al-Karîm",
+   "meaning": "Le Généreux",
+   "live": "Donnez un peu plus que ce qui est demandé.",
+   "verse": "82:6",
+   "exact": true
+  },
+  {
+   "arabic": "الرَّقِيبُ",
+   "name": "Ar-Raqîb",
+   "meaning": "Celui qui observe",
+   "live": "Faites une bonne action que Lui seul verra.",
+   "verse": "4:1",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُجِيبُ",
+   "name": "Al-Mujîb",
+   "meaning": "Celui qui répond",
+   "live": "Faites une demande précise, avec confiance.",
+   "verse": "11:61",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَاسِعُ",
+   "name": "Al-Wâsiʿ",
+   "meaning": "Celui dont la bonté est immense",
+   "live": "Sa bonté est plus vaste que votre faute.",
+   "verse": "2:115",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَكِيمُ",
+   "name": "Al-Hakîm",
+   "meaning": "Le Sage",
+   "live": "Même sans comprendre, faites confiance à Sa sagesse.",
+   "verse": "57:1",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَدُودُ",
+   "name": "Al-Wadûd",
+   "meaning": "Celui qui aime",
+   "live": "Dites à un proche que vous l'aimez.",
+   "verse": "85:14",
+   "exact": true
+  },
+  {
+   "arabic": "الْمَجِيدُ",
+   "name": "Al-Majîd",
+   "meaning": "Le Très Glorieux",
+   "live": "Louez-Le sans rien demander, juste pour ce qu'Il est.",
+   "verse": "11:73",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَاعِثُ",
+   "name": "Al-Bâʿith",
+   "meaning": "Celui qui ressuscite",
+   "live": "Chaque réveil rappelle le Jour où nous serons relevés.",
+   "verse": "22:7",
+   "exact": false
+  },
+  {
+   "arabic": "الشَّهِيدُ",
+   "name": "Ash-Shahîd",
+   "meaning": "Le Témoin",
+   "live": "Dites la vérité, même quand elle coûte.",
+   "verse": "85:9",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَقُّ",
+   "name": "Al-Haqq",
+   "meaning": "Le Vrai",
+   "live": "Tout passe. Attachez-vous à ce qui est vrai.",
+   "verse": "22:6",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَكِيلُ",
+   "name": "Al-Wakîl",
+   "meaning": "Celui à qui l'on se confie",
+   "live": "Faites votre part, puis remettez-Lui le résultat.",
+   "verse": "3:173",
+   "exact": true
+  },
+  {
+   "arabic": "الْقَوِيُّ",
+   "name": "Al-Qawiyy",
+   "meaning": "Le Fort",
+   "live": "Demandez-Lui la force quand la vôtre s'épuise.",
+   "verse": "42:19",
+   "exact": true
+  },
+  {
+   "arabic": "الْمَتِينُ",
+   "name": "Al-Matîn",
+   "meaning": "L'Inébranlable",
+   "live": "Appuyez-vous sur Lui : Il ne faiblit jamais.",
+   "verse": "51:58",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَلِيُّ",
+   "name": "Al-Waliyy",
+   "meaning": "L'Allié, le Protecteur",
+   "live": "Vous n'êtes jamais seul.",
+   "verse": "42:28",
+   "exact": true
+  },
+  {
+   "arabic": "الْحَمِيدُ",
+   "name": "Al-Hamîd",
+   "meaning": "Celui qui mérite toute louange",
+   "live": "Trouvez trois choses pour dire « al-hamdu lillâh ».",
+   "verse": "35:15",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُحْصِي",
+   "name": "Al-Muhsî",
+   "meaning": "Celui qui compte tout",
+   "live": "Chaque effort est compté.",
+   "verse": "72:28",
+   "exact": false
+  },
+  {
+   "arabic": "الْمُبْدِئُ",
+   "name": "Al-Mubdi'",
+   "meaning": "Celui qui commence la création",
+   "live": "Commencez aujourd'hui un bien que vous repoussez.",
+   "verse": "85:13",
+   "exact": false
+  },
+  {
+   "arabic": "الْمُعِيدُ",
+   "name": "Al-Muʿîd",
+   "meaning": "Celui qui recommence la création",
+   "live": "On peut toujours repartir de zéro avec Lui.",
+   "verse": "85:13",
+   "exact": false
+  },
+  {
+   "arabic": "الْمُحْيِي",
+   "name": "Al-Muhyî",
+   "meaning": "Celui qui donne la vie",
+   "live": "Il fait revivre la terre sèche : Il peut faire revivre un cœur.",
+   "verse": "30:50",
+   "exact": false
+  },
+  {
+   "arabic": "الْمُمِيتُ",
+   "name": "Al-Mumît",
+   "meaning": "Celui qui donne la mort",
+   "live": "Priez pour un défunt que vous aimez.",
+   "verse": "57:2",
+   "exact": false
+  },
+  {
+   "arabic": "الْحَيُّ",
+   "name": "Al-Hayy",
+   "meaning": "Le Vivant",
+   "live": "Tous nous quittent un jour, sauf Lui.",
+   "verse": "40:65",
+   "exact": true
+  },
+  {
+   "arabic": "الْقَيُّومُ",
+   "name": "Al-Qayyûm",
+   "meaning": "Celui qui fait tout subsister",
+   "live": "Tout tient par Lui, à chaque instant.",
+   "verse": "3:2",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَاجِدُ",
+   "name": "Al-Wâjid",
+   "meaning": "Celui qui trouve ce qu'Il veut et ne manque de rien",
+   "live": "Il a trouvé et comblé Son Prophète ﷺ. Il sait où vous en êtes.",
+   "verse": "93:8",
+   "exact": false
+  },
+  {
+   "arabic": "الْمَاجِدُ",
+   "name": "Al-Mâjid",
+   "meaning": "Le Noble, le Glorieux",
+   "live": "Cherchez la noblesse dans le caractère, pas dans l'apparence.",
+   "verse": "85:15",
+   "exact": false
+  },
+  {
+   "arabic": "الْوَاحِدُ",
+   "name": "Al-Wâhid",
+   "meaning": "L'Unique",
+   "live": "N'adorez que Lui, ne craignez que Lui.",
+   "verse": "2:163",
+   "exact": true
+  },
+  {
+   "arabic": "الصَّمَدُ",
+   "name": "As-Samad",
+   "meaning": "Celui dont tous ont besoin et qui n'a besoin de personne",
+   "live": "Pour chaque besoin, commencez par Lui.",
+   "verse": "112:2",
+   "exact": true
+  },
+  {
+   "arabic": "الْقَادِرُ",
+   "name": "Al-Qâdir",
+   "meaning": "Celui qui peut tout",
+   "live": "Ce qui vous semble impossible ne l'est pas pour Lui.",
+   "verse": "86:8",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُقْتَدِرُ",
+   "name": "Al-Muqtadir",
+   "meaning": "Celui dont le pouvoir est total",
+   "live": "Ne vous laissez pas écraser par la peur d'un homme.",
+   "verse": "54:55",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُقَدِّمُ",
+   "name": "Al-Muqaddim",
+   "meaning": "Celui qui met en avant",
+   "live": "Avancez vers le bien sans attendre les autres.",
+   "source": "Bukhari 1120 : « Tu es Celui qui met en avant et Celui qui met en retrait »",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُؤَخِّرُ",
+   "name": "Al-Mu'akhkhir",
+   "meaning": "Celui qui met en retrait",
+   "live": "Un retard peut cacher un bien. Patientez.",
+   "source": "Bukhari 1120 : « Tu es Celui qui met en avant et Celui qui met en retrait »",
+   "exact": true
+  },
+  {
+   "arabic": "الْأَوَّلُ",
+   "name": "Al-Awwal",
+   "meaning": "Le Premier, sans commencement",
+   "live": "Mettez-Le en premier dans votre journée.",
+   "verse": "57:3",
+   "exact": true
+  },
+  {
+   "arabic": "الْآخِرُ",
+   "name": "Al-Âkhir",
+   "meaning": "Le Dernier, sans fin",
+   "live": "Gardez une bonne action pour ce qui dure.",
+   "verse": "57:3",
+   "exact": true
+  },
+  {
+   "arabic": "الظَّاهِرُ",
+   "name": "Adh-Dhâhir",
+   "meaning": "L'Apparent, au-dessus de tout",
+   "live": "Ses signes sont partout. Regardez-en un vraiment.",
+   "verse": "57:3",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَاطِنُ",
+   "name": "Al-Bâtin",
+   "meaning": "Le Caché, proche de tout",
+   "live": "On ne Le voit pas, mais Il est proche.",
+   "verse": "57:3",
+   "exact": true
+  },
+  {
+   "arabic": "الْوَالِي",
+   "name": "Al-Wâlî",
+   "meaning": "Celui qui gouverne tout",
+   "live": "Prenez soin de ceux dont vous êtes responsable.",
+   "verse": "13:11",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُتَعَالِي",
+   "name": "Al-Mutaʿâlî",
+   "meaning": "Le Très Élevé",
+   "live": "Il est au-dessus de tout ce que l'on imagine.",
+   "verse": "13:9",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَرُّ",
+   "name": "Al-Barr",
+   "meaning": "Le Bienfaisant",
+   "live": "Faites un geste de bonté envers vos parents.",
+   "verse": "52:28",
+   "exact": true
+  },
+  {
+   "arabic": "التَّوَّابُ",
+   "name": "At-Tawwâb",
+   "meaning": "Celui qui accueille sans cesse le repentir",
+   "live": "Revenez à Lui, même pour la centième fois.",
+   "verse": "2:37",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُنْتَقِمُ",
+   "name": "Al-Muntaqim",
+   "meaning": "Celui qui punit les criminels",
+   "live": "Laissez-Lui la vengeance et gardez le cœur léger.",
+   "verse": "32:22",
+   "exact": true
+  },
+  {
+   "arabic": "الْعَفُوُّ",
+   "name": "Al-ʿAfuww",
+   "meaning": "Celui qui efface les fautes",
+   "live": "Effacez une rancune aujourd'hui.",
+   "verse": "4:149",
+   "exact": true
+  },
+  {
+   "arabic": "الرَّؤُوفُ",
+   "name": "Ar-Ra'ûf",
+   "meaning": "Le Compatissant",
+   "live": "Allez vers quelqu'un qui souffre.",
+   "verse": "24:20",
+   "exact": true
+  },
+  {
+   "arabic": "مَالِكُ الْمُلْكِ",
+   "name": "Mâlik al-Mulk",
+   "meaning": "Le Maître du royaume",
+   "live": "Un poste, un titre, cela se prête. Restez juste.",
+   "verse": "3:26",
+   "exact": true
+  },
+  {
+   "arabic": "ذُو الْجَلَالِ وَالْإِكْرَامِ",
+   "name": "Dhû l-Jalâl wa l-Ikrâm",
+   "meaning": "Celui qui a la majesté et la générosité",
+   "live": "Appelez-Le par ce nom dans vos invocations.",
+   "verse": "55:78",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُقْسِطُ",
+   "name": "Al-Muqsit",
+   "meaning": "L'Équitable",
+   "live": "Partagez de façon juste, chez vous et au travail.",
+   "verse": "3:18",
+   "exact": false
+  },
+  {
+   "arabic": "الْجَامِعُ",
+   "name": "Al-Jâmiʿ",
+   "meaning": "Celui qui rassemble",
+   "live": "Rapprochez deux personnes fâchées.",
+   "verse": "3:9",
+   "exact": true
+  },
+  {
+   "arabic": "الْغَنِيُّ",
+   "name": "Al-Ghaniyy",
+   "meaning": "Celui qui se suffit à Lui-même",
+   "live": "Il n'a pas besoin de nous. Nous avons besoin de Lui.",
+   "verse": "35:15",
+   "exact": true
+  },
+  {
+   "arabic": "الْمُغْنِي",
+   "name": "Al-Mughnî",
+   "meaning": "Celui qui enrichit",
+   "live": "Demandez-Lui la richesse du cœur.",
+   "verse": "53:48",
+   "exact": false
+  },
+  {
+   "arabic": "الْمَانِعُ",
+   "name": "Al-Mâniʿ",
+   "meaning": "Celui qui empêche",
+   "live": "Ce qu'Il retient, personne ne peut le donner.",
+   "source": "Bukhari 844 : « Nul ne peut empêcher ce que Tu donnes, ni donner ce que Tu empêches »",
+   "exact": false
+  },
+  {
+   "arabic": "الضَّارُّ",
+   "name": "Ad-Dârr",
+   "meaning": "Celui sans qui aucun mal n'arrive",
+   "live": "Dans le malheur, tournez-vous d'abord vers Lui.",
+   "verse": "10:107",
+   "exact": false
+  },
+  {
+   "arabic": "النَّافِعُ",
+   "name": "An-Nâfiʿ",
+   "meaning": "Celui qui est utile, de qui vient tout bien",
+   "live": "Soyez utile à quelqu'un aujourd'hui.",
+   "source": "Tirmidhi 2516 : rien ne peut vous être utile sans qu'Allah l'ait écrit",
+   "exact": false
+  },
+  {
+   "arabic": "النُّورُ",
+   "name": "An-Nûr",
+   "meaning": "La Lumière",
+   "live": "Demandez-Lui d'éclairer votre cœur et votre chemin.",
+   "verse": "24:35",
+   "exact": true
+  },
+  {
+   "arabic": "الْهَادِي",
+   "name": "Al-Hâdî",
+   "meaning": "Le Guide",
+   "live": "« Guide-nous dans le droit chemin » : dites-le avec attention dans la Fatiha.",
+   "verse": "25:31",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَدِيعُ",
+   "name": "Al-Badîʿ",
+   "meaning": "Celui qui crée sans modèle",
+   "live": "Émerveillez-vous d'une chose ordinaire.",
+   "verse": "2:117",
+   "exact": true
+  },
+  {
+   "arabic": "الْبَاقِي",
+   "name": "Al-Bâqî",
+   "meaning": "Celui qui demeure",
+   "live": "Investissez dans ce qui reste : une bonne action.",
+   "verse": "55:27",
+   "exact": false
+  },
+  {
+   "arabic": "الْوَارِثُ",
+   "name": "Al-Wârith",
+   "meaning": "Celui à qui tout revient",
+   "live": "Nous laisserons tout. Que laisserez-vous de bien ?",
+   "verse": "15:23",
+   "exact": true
+  },
+  {
+   "arabic": "الرَّشِيدُ",
+   "name": "Ar-Rashîd",
+   "meaning": "Celui qui dirige vers le bien",
+   "live": "Avant une décision, priez pour bien choisir.",
+   "verse": "18:10",
+   "exact": false
+  },
+  {
+   "arabic": "الصَّبُورُ",
+   "name": "As-Sabûr",
+   "meaning": "Le Très Patient",
+   "live": "Il patiente avec nous. Patientez avec les autres.",
+   "source": "Bukhari 6099 : nul n'est plus patient qu'Allah face à ce qu'Il entend",
+   "exact": false
+  }
+ ]
+}

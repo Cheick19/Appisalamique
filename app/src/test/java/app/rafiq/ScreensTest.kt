@@ -111,6 +111,7 @@ class ScreensTest {
         shot("$theme-5-programme")
         invocations(theme)
         course(theme)
+        names(theme)
         quran(theme)
 
         ui.onNodeWithText("Prière").performClick()
@@ -213,6 +214,26 @@ class ScreensTest {
         waitFor("Leçons suivies : 1 sur 63")
         ui.onNodeWithContentDescription("Retour").performClick()
         waitFor("Prochaine leçon : Qu'est-ce que l'islam ?")
+    }
+
+    private fun names(theme: String) {
+        val today = hasText("Nom du jour", substring = true)
+        ui.onNode(today).performScrollTo()
+        shot("$theme-110-nom-carte")
+        ui.onNode(today).performClick()
+        waitFor("Je le connais")
+        waitFor("À vivre aujourd'hui")
+        ui.waitForIdle()
+        shot("$theme-111-nom")
+        ui.onNodeWithText("Je le connais").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Noms connus : 1 sur 99")
+        shot("$theme-112-noms")
+        ui.onNodeWithText("Cacher le sens").performClick()
+        ui.waitForIdle()
+        shot("$theme-113-cacher")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Prochaine prière")
     }
 
     private fun quran(theme: String) {

@@ -224,7 +224,7 @@ private fun PageContent(page: CoursePage) {
 }
 
 @Composable
-private fun VerseBlock(ref: VerseRef) {
+fun VerseBlock(ref: VerseRef) {
     val quran = rememberQuran() ?: return
     val verses = quran.verses(ref.surah).list
     val meanings = quran.meanings(ref.surah)

@@ -78,6 +78,7 @@ fun TodayScreen(
     onQuran: () -> Unit,
     lessonsDone: Set<String>,
     onCourse: () -> Unit,
+    onName: (Int) -> Unit,
     onKahf: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
@@ -112,6 +113,7 @@ fun TodayScreen(
 
         if (settings.profile == Profile.NEW_MUSLIM) GuideCard(onGuide)
         CourseCard(lessonsDone, onCourse)
+        NameCard(civilDate, onName)
 
         SectionTitle(
             if (day == civilDate) stringResource(R.string.my_prayers) else stringResource(R.string.prayers_of, formatDate(day)),

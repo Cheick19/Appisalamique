@@ -41,6 +41,13 @@ class SettingsStore(private val context: Context) {
 
     suspend fun addLesson(id: String) { context.dataStore.edit { it[LESSONS] = it[LESSONS].orEmpty() + id } }
 
+    /** Noms d'Allah marqués comme connus. */
+    val namesKnown: Flow<Set<String>> = context.dataStore.data.map { it[NAMES].orEmpty() }
+
+    suspend fun setNameKnown(name: String, known: Boolean) {
+        context.dataStore.edit { it[NAMES] = if (known) it[NAMES].orEmpty() + name else it[NAMES].orEmpty() - name }
+    }
+
     /** Dernière lecture du Coran : sourate et verset. */
     val lastRead: Flow<Pair<Int, Int>?> = context.dataStore.data.map { p -> p[READ_SURAH]?.let { it to (p[READ_VERSE] ?: 1) } }
 
@@ -112,6 +119,7 @@ class SettingsStore(private val context: Context) {
         val HIJRI = intPreferencesKey("hijri_offset")
         val TRANSLATION = booleanPreferencesKey("quran_translation")
         val LESSONS = stringSetPreferencesKey("lessons_done")
+        val NAMES = stringSetPreferencesKey("names_known")
         val READ_SURAH = intPreferencesKey("read_surah")
         val READ_VERSE = intPreferencesKey("read_verse")
         val ADHAN = stringPreferencesKey("adhan_uri")

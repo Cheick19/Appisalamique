@@ -15,7 +15,7 @@ L'application répond chaque jour à deux questions : **que dois-je faire mainte
 1. **Pratique quotidienne** (faite, 0.1) : Aujourd'hui, horaires, adhan, Qibla, suivi
 2. **Prier** : guide pas à pas des ablutions et de la prière (école malikite : fait en 0.2.0, à relire), invocations du matin, du soir et du coucher (fait en 0.3.0, à relire ; rappels en 0.4.0)
 3. **Coran** : lecture arabe et audio (fait en 0.6.0 ; récitation à faire écouter), traduction (fait en 0.7.0) ; reste : phonétique, lecture de Warsh, sourates 28 et 89 en audio
-4. **Apprendre** : parcours de 63 leçons avec quiz (fait en 0.8.0 ; à faire relire)
+4. **Apprendre** : parcours de 63 leçons avec quiz (fait en 0.8.0) et 99 noms d'Allah (fait en 0.9.0) ; à faire relire
 5. **Approfondir** : mémorisation, mode Ramadan, zakat
 6. **Élargir** : Hajj et Omra, espace famille, autres langues
 
