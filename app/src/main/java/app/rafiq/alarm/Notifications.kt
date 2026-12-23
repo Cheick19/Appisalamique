@@ -12,12 +12,14 @@ import androidx.core.app.NotificationManagerCompat
 import app.rafiq.MainActivity
 import app.rafiq.R
 import app.rafiq.domain.Act
+import app.rafiq.domain.FastTimes
 import app.rafiq.domain.NotificationMode
 import app.rafiq.domain.PrayerSlot
 import app.rafiq.domain.Settings
 import app.rafiq.ui.label
 import app.rafiq.ui.formatTime
 import java.time.Duration
+import java.time.Instant
 
 object Notifications {
     const val PRAYER_ID = 1
@@ -70,16 +72,23 @@ object Notifications {
     }
 
     /** Rappel d'invocations : le toucher ouvre la série. Il s'efface seul une fois son moment passé. */
-    fun remind(c: Context, act: Act) = show(
+    fun remind(c: Context, act: Act) = remind(c, act, c.getString(act.title), c.getString(R.string.reminder_body), REMINDER_LIFE)
+
+    fun remindSuhur(c: Context, times: FastTimes, s: Settings) = remind(
+        c, Act.FAST_RAMADAN, c.getString(R.string.suhur_title),
+        c.getString(R.string.suhur_body, formatTime(times.suhurEnd, s.place.zone)), Duration.between(Instant.now(), times.suhurEnd),
+    )
+
+    private fun remind(c: Context, act: Act, title: String, body: String, life: Duration) = show(
         c,
         NotificationCompat.Builder(c, REMINDER)
             .setSmallIcon(R.drawable.ic_beads)
-            .setContentTitle(c.getString(act.title))
-            .setContentText(c.getString(R.string.reminder_body))
+            .setContentTitle(title)
+            .setContentText(body)
             .setContentIntent(open(c, act))
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
-            .setTimeoutAfter(REMINDER_LIFE.toMillis())
+            .setTimeoutAfter(life.toMillis())
             .build(),
         reminderId(act),
     )

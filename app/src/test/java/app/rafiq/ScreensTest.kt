@@ -1,5 +1,17 @@
 package app.rafiq
 
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
+import app.rafiq.data.FastStatus
+import app.rafiq.domain.Ramadan
+import app.rafiq.ui.RafiqTheme
+import app.rafiq.ui.RamadanCard
+import app.rafiq.ui.RamadanScreen
+import app.rafiq.ui.Remaining
+import java.time.LocalDate
 import android.content.ComponentName
 import android.content.Intent
 import android.graphics.Bitmap
@@ -51,10 +63,10 @@ import org.robolectric.annotation.GraphicsMode
 class ScreensTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
-    @Test @Config(sdk = [32], qualifiers = "w400dp-h860dp-xhdpi")
+    @Test @Config(sdk = [32], qualifiers = "fr-w400dp-h860dp-xhdpi")
     fun light() = walk("clair")
 
-    @Test @Config(sdk = [32], qualifiers = "w360dp-h700dp-night-xhdpi")
+    @Test @Config(sdk = [32], qualifiers = "fr-w360dp-h700dp-night-xhdpi")
     fun dark() = walk("sombre")
 
     private fun shot(name: String) {
@@ -112,6 +124,7 @@ class ScreensTest {
         invocations(theme)
         course(theme)
         names(theme)
+        ramadan(theme)
         quran(theme)
 
         ui.onNodeWithText("Prière").performClick()
@@ -127,11 +140,11 @@ class ScreensTest {
 
         ui.onNodeWithText("Suivi").performClick()
         // Hier : les cinq prières sont passées.
-        ui.onAllNodesWithText("0/5")[5].performClick()
-        ui.onAllNodesWithText("Fajr").onFirst().performClick()
+        ui.onAllNodesWithText("0/5")[5].performScrollTo().performClick()
+        ui.onAllNodesWithText("Fajr").onFirst().performScrollTo().performClick()
         shot("$theme-7-etat")
         ui.onNodeWithText("À l'heure, en groupe").performClick()
-        ui.onAllNodesWithText("Non renseignée").onFirst().performClick()
+        ui.onAllNodesWithText("Non renseignée").onFirst().performScrollTo().performClick()
         ui.onNodeWithText("À rattraper").performClick()
         waitFor("1/5")
         ui.waitUntil(10_000) { ui.onAllNodes(hasText("J'en ai rattrapé une") and isEnabled()).fetchSemanticsNodes().size == 1 }
@@ -147,6 +160,7 @@ class ScreensTest {
         ui.onNodeWithText("Maroc (19°/17°)").performClick()
         waitFor("Maroc (19°/17°)")
         reminders(theme)
+        duringRamadan(theme)
     }
 
     /** Ouvre la série du coucher depuis le programme, la suit jusqu'au bout et vérifie que l'acte est coché. */
@@ -214,6 +228,71 @@ class ScreensTest {
         waitFor("Leçons suivies : 1 sur 63")
         ui.onNodeWithContentDescription("Retour").performClick()
         waitFor("Prochaine leçon : Qu'est-ce que l'islam ?")
+    }
+
+    /** Même écran, un après-midi de Ramadan. */
+    private fun duringRamadan(theme: String) {
+        val settings = Settings(onboarded = true)
+        val month = Ramadan.currentOrNext(LocalDate.of(2027, 1, 1), 0)
+        val now = month.days[11].atTime(16, 0).atZone(settings.place.zone).toInstant()
+        val fasts = month.days.take(11).withIndex().associate { (i, d) ->
+            d.toEpochDay() to if (i in 4..5) FastStatus.TO_MAKE_UP else FastStatus.FASTED
+        }
+        ui.activity.runOnUiThread {
+            ui.activity.setContent {
+                RafiqTheme {
+                    Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+                        RamadanCard(now, settings, 2) {}
+                        RamadanScreen(now, settings, fasts, Remaining(2, 2), { _, _ -> }, {}, {}, {}, {}) {}
+                    }
+                }
+            }
+        }
+        waitFor("Ramadan, jour 12")
+        ui.waitForIdle()
+        shot("$theme-125-pendant")
+        ui.onNodeWithText("Jours jeûnés notés : 9").performScrollTo()
+        shot("$theme-126-pendant")
+    }
+
+    private fun ramadan(theme: String) {
+        // La carte n'apparaît qu'à l'approche du mois : on passe par le suivi, toujours disponible.
+        ui.onNodeWithText("Suivi").performClick()
+        ui.onNodeWithText("Ramadan et jeûne").performScrollTo().performClick()
+        waitFor("Mes jours de jeûne")
+        waitFor("Lire tout le Coran")
+        shot("$theme-120-ramadan")
+        ui.onNodeWithText("Calculer ma zakat").performClick()
+        ui.onNodeWithText("Prix d'un gramme d'or").performTextInput("100")
+        ui.onNodeWithText("Argent").performTextInput("10 000")
+        waitFor("250")
+        shot("$theme-121-zakat")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Horaires du mois").performClick()
+        ui.waitForIdle()
+        shot("$theme-122-horaires")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onAllNodes(hasContentDescription("non noté", substring = true))[0].performScrollTo().performClick()
+        ui.onNodeWithText("Pas jeûné, à rattraper").performClick()
+        waitFor("1 jour")
+        ui.onNodeWithText("J'en ai rattrapé un").performScrollTo()
+        shot("$theme-123-suivi")
+        ui.onNodeWithText("J'en ai rattrapé un").performClick()
+        waitFor("0 jour")
+        ui.onNodeWithText("1 mois").performScrollTo().performClick()
+        waitFor("Partie 1 sur 30")
+        ui.onNodeWithText("J'ai lu cette partie").performScrollTo().performClick()
+        waitFor("Partie 2 sur 30")
+        ui.onNodeWithText("Lire").performScrollTo()
+        shot("$theme-124-plan")
+        ui.onNodeWithText("Lire").performClick()
+        waitFor("Al-Baqarah")
+        // Le retour de la sourate ramène au Ramadan, puis au suivi.
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Partie 2 sur 30")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Aujourd'hui").performClick()
+        waitFor("Prochaine prière")
     }
 
     private fun names(theme: String) {

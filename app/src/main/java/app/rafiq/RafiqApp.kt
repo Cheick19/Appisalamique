@@ -11,7 +11,9 @@ import app.rafiq.data.SettingsStore
 
 class RafiqApp : Application() {
     val settings by lazy { SettingsStore(this) }
-    val journal by lazy { Room.databaseBuilder(this, RafiqDatabase::class.java, "rafiq.db").build().journal() }
+    private val database by lazy { Room.databaseBuilder(this, RafiqDatabase::class.java, "rafiq.db").build() }
+    val journal by lazy { database.journal() }
+    val fasts by lazy { database.fasts() }
 
     val playback by lazy { Playback(this) }
     val quranFiles by lazy { QuranFiles(this) }

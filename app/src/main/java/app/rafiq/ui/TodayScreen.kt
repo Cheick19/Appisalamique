@@ -79,6 +79,8 @@ fun TodayScreen(
     lessonsDone: Set<String>,
     onCourse: () -> Unit,
     onName: (Int) -> Unit,
+    fastsToMakeUp: Int,
+    onRamadan: () -> Unit,
     onKahf: () -> Unit,
 ) {
     val resources = LocalContext.current.resources
@@ -111,6 +113,7 @@ fun TodayScreen(
             NextPrayerCard(now, next, times, settings)
         }
 
+        RamadanCard(now, settings, fastsToMakeUp, onRamadan)
         if (settings.profile == Profile.NEW_MUSLIM) GuideCard(onGuide)
         CourseCard(lessonsDone, onCourse)
         NameCard(civilDate, onName)
@@ -132,6 +135,7 @@ fun TodayScreen(
                     val open = when {
                         act.hasInvocations -> ({ onInvocations(act) })
                         act == Act.QURAN -> onQuran
+                        act == Act.FAST_RAMADAN -> onRamadan
                         act == Act.FRIDAY_KAHF -> onKahf
                         else -> null
                     }

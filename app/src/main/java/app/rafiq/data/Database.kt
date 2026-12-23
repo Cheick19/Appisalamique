@@ -1,5 +1,6 @@
 package app.rafiq.data
 
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -24,6 +25,16 @@ data class ActDone(val epochDay: Long, val act: Act)
 /** Prières à rattraper antérieures à l'utilisation de l'application, saisies à la main. */
 @Entity
 data class Backlog(@PrimaryKey val prayer: Prayer, val count: Int)
+
+/** TO_MAKE_UP passe à MADE_UP une fois rattrapé. FED : jour remplacé par un repas donné à un pauvre. */
+enum class FastStatus { FASTED, TO_MAKE_UP, MADE_UP, FED }
+
+@Entity
+data class FastLog(@PrimaryKey val epochDay: Long, val status: FastStatus)
+
+/** Jours de jeûne à rattraper saisis à la main. Une seule ligne. */
+@Entity
+data class FastBacklog(val count: Int, @PrimaryKey val id: Int = 0)
 
 data class MissedCount(val prayer: Prayer, val count: Int)
 
@@ -80,7 +91,46 @@ abstract class JournalDao {
     }
 }
 
-@Database(entities = [PrayerLog::class, ActDone::class, Backlog::class], version = 1)
+@Dao
+abstract class FastDao {
+    @Query("SELECT * FROM FastLog")
+    abstract fun logs(): Flow<List<FastLog>>
+
+    @Query("SELECT count FROM FastBacklog")
+    abstract fun backlog(): Flow<Int?>
+
+    @Upsert
+    abstract suspend fun setLog(log: FastLog)
+
+    @Query("DELETE FROM FastLog WHERE epochDay = :day")
+    abstract suspend fun clearLog(day: Long)
+
+    @Upsert
+    protected abstract suspend fun setBacklog(b: FastBacklog)
+
+    @Query("SELECT count FROM FastBacklog")
+    protected abstract suspend fun backlogNow(): Int?
+
+    @Query("SELECT * FROM FastLog WHERE status = 'TO_MAKE_UP' ORDER BY epochDay")
+    protected abstract suspend fun missed(): List<FastLog>
+
+    /** Un jour rattrapé : même règle que pour les prières, l'ancien retard d'abord. */
+    @Transaction
+    open suspend fun makeUpOne() {
+        val old = backlogNow() ?: 0
+        if (old > 0) setBacklog(FastBacklog(old - 1))
+        else missed().firstOrNull()?.let { setLog(it.copy(status = FastStatus.MADE_UP)) }
+    }
+
+    @Transaction
+    open suspend fun setRemaining(total: Int) = setBacklog(FastBacklog((total - missed().size).coerceAtLeast(0)))
+}
+
+@Database(
+    entities = [PrayerLog::class, ActDone::class, Backlog::class, FastLog::class, FastBacklog::class],
+    version = 2, autoMigrations = [AutoMigration(1, 2)],
+)
 abstract class RafiqDatabase : RoomDatabase() {
     abstract fun journal(): JournalDao
+    abstract fun fasts(): FastDao
 }

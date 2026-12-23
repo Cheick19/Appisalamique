@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
@@ -53,6 +54,7 @@ fun TrackingScreen(
     onStatus: (LocalDate, Prayer, PrayerStatus?) -> Unit,
     onMadeUp: (Prayer) -> Unit,
     onSetRemaining: (Prayer, Int) -> Unit,
+    onRamadan: () -> Unit,
 ) {
     var daysAgo by rememberSaveable { mutableIntStateOf(0) }
     val date = day.minusDays(daysAgo.toLong())
@@ -92,11 +94,14 @@ fun TrackingScreen(
             stringResource(R.string.to_make_up_hint), Modifier.padding(horizontal = 4.dp),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        EntryCard(
+            painterResource(R.drawable.ic_moon), stringResource(R.string.ramadan_title), stringResource(R.string.ramadan_summary), onRamadan,
+        )
     }
 
     editing?.let { p -> StatusDialog(p, date, logs[date.toEpochDay() to p], onStatus) { editing = null } }
     counting?.let { p ->
-        CountDialog(p, remaining[p] ?: Remaining(0, 0), { onSetRemaining(p, it); counting = null }) { counting = null }
+        CountDialog(stringResource(R.string.edit_remaining, stringResource(p.label())), remaining[p] ?: Remaining(0, 0), { onSetRemaining(p, it); counting = null }) { counting = null }
     }
 }
 
@@ -143,13 +148,13 @@ private fun MonthPanel(day: LocalDate, logs: Logs) {
 }
 
 @Composable
-private fun CountDialog(prayer: Prayer, current: Remaining, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
+fun CountDialog(title: String, current: Remaining, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
     var text by remember { mutableStateOf(current.total.toString()) }
     val value = text.toIntOrNull()
     val valid = value != null && value >= current.fromJournal
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.edit_remaining, stringResource(prayer.label()))) },
+        title = { Text(title) },
         text = {
             OutlinedTextField(
                 text, { new -> text = new.filter(Char::isDigit).take(6) },

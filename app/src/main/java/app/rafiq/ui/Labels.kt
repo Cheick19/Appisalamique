@@ -3,7 +3,9 @@ package app.rafiq.ui
 import android.content.res.Resources
 import androidx.annotation.StringRes
 import app.rafiq.R
+import app.rafiq.data.FastStatus
 import app.rafiq.data.PrayerStatus
+import app.rafiq.domain.Act
 import app.rafiq.domain.HighLatitude
 import app.rafiq.domain.Hijri
 import app.rafiq.domain.Method
@@ -26,6 +28,8 @@ private val dateFormat = DateTimeFormatter.ofPattern("EEEE d MMMM", locale)
 
 fun formatTime(t: Instant, zone: ZoneId): String = timeFormat.format(t.atZone(zone))
 fun formatDate(d: LocalDate): String = dateFormat.format(d)
+private val shortFormat = DateTimeFormatter.ofPattern("EEE d MMM", locale)
+fun formatShortDate(d: LocalDate): String = shortFormat.format(d)
 fun formatDuration(d: Duration): String {
     val minutes = (d.seconds + 59) / 60
     val h = minutes / 60
@@ -95,3 +99,15 @@ val NotificationMode.label get() = when (this) {
     NotificationMode.SOUND -> R.string.mode_sound
     NotificationMode.ADHAN -> R.string.mode_adhan
 }
+
+@get:StringRes
+val FastStatus.label get() = when (this) {
+    FastStatus.FASTED -> R.string.fast_done
+    FastStatus.TO_MAKE_UP -> R.string.fast_missed
+    FastStatus.MADE_UP -> R.string.fast_made_up
+    FastStatus.FED -> R.string.fast_fed
+}
+
+/** Le rappel du jeûne est en fait celui du souhour. */
+@get:StringRes
+val Act.reminderTitle get() = if (this == Act.FAST_RAMADAN) R.string.suhur_reminder else title

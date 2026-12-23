@@ -182,7 +182,7 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
 
             Label(R.string.section_reminders)
             Panel {
-                Reminders.acts.forEach { act -> Item(act.title, reminderLabel(settings.reminder(act))) { reminding = act } }
+                Reminders.acts.forEach { act -> Item(act.reminderTitle, reminderLabel(settings.reminder(act))) { reminding = act } }
             }
             Text(
                 stringResource(R.string.reminders_note), Modifier.padding(horizontal = 4.dp),
@@ -217,7 +217,7 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
     }
     reminding?.let { act ->
         ChoiceDialog(
-            stringResource(act.title), listOf(null) + ReminderTime.entries.filter { it.act == act }, settings.reminder(act),
+            stringResource(act.reminderTitle), listOf(null) + ReminderTime.entries.filter { it.act == act }, settings.reminder(act),
             { reminderLabel(it) },
             onPick = { v -> update { it.copy(reminders = it.reminders + (act to v)) }; reminding = null },
             onDismiss = { reminding = null },
@@ -241,6 +241,7 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
 private fun reminderLabel(time: ReminderTime?): String = when {
     time == null -> stringResource(R.string.reminder_off)
     time.prayer == null -> "%02d:%02d".format(Locale.ROOT, time.minutes / 60, time.minutes % 60)
+    time.minutes < 0 -> stringResource(R.string.reminder_before, -time.minutes, stringResource(time.prayer.label()))
     else -> stringResource(R.string.reminder_after, time.minutes, stringResource(time.prayer.label()))
 }
 

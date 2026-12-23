@@ -1,6 +1,6 @@
 # Contenus religieux à faire relire
 
-Cinq ensembles : le programme quotidien, le guide de prière malikite, les invocations, le parcours « Apprendre l'islam » et les 99 noms d'Allah (plus bas).
+Six ensembles : le programme quotidien, le guide de prière malikite, les invocations, le parcours « Apprendre l'islam », les 99 noms d'Allah et le Ramadan (plus bas).
 
 **Aucun de ces contenus n'a encore été validé.** Les références Bukhari, Muslim, Tirmidhi et Abou Daoud du tableau ont été comparées à une base de hadiths (numérotation de sunnah.com) : chaque numéro correspond bien au sujet. Restent à vérifier : al-Hakim et al-Bayhaqi pour Al-Kahf, les renvois au Coran, et la pertinence de chaque usage.
 Les textes affichés sont dans `app/src/main/res/values/strings.xml`, les règles d'affichage dans `domain/DailyProgram.kt`.
@@ -138,3 +138,18 @@ Contenu : `app/src/main/assets/noms.json`. Une fois relu, passer `"reviewed"` à
 - `"exact": true` : le verset ou le hadith cite le nom lui-même. `false` : il en porte seulement le sens (« Ce texte porte le sens du nom »).
 - Les sens et les conseils « À vivre aujourd'hui » sont rédigés par nous.
 - Certains savants demandent de citer ensemble les noms opposés (al-Mouʿizz et al-Moudhill, ad-Dârr et an-Nâfiʿ) : ajouter une remarque ?
+
+## Ramadan, jeûne et zakat
+
+Textes dans `strings.xml` (`ramadan_…`, `fast…`, `zakat_…`), calculs dans `domain/Ramadan.kt` et `domain/Zakat.kt`.
+
+1. **Fin du souhour** : affichée à l'heure exacte du Fajr calculé, sans marge de prudence. Faut-il en ajouter une ?
+2. **Retard de rattrapage** : la Risala (23.05) demande un moudd par jour quand le Ramadan suivant arrive. Le texte renvoie à l'imam en cas d'empêchement.
+3. **Jour rompu exprès** : l'application renvoie à la leçon pour l'expiation.
+4. **« Remplacé par un repas donné »** : proposé pour une incapacité durable (Coran 2:184, Risala 23.04).
+5. **Seuil de la zakat sur l'argent** : 85 g d'or. Le seuil plus bas, sur l'argent-métal, est signalé.
+6. **Or porté** : non compté en école malikite (Risala 25.08). Les autres écoles ne sont pas détaillées.
+7. **Dettes** : enlevées seulement si les autres biens ne peuvent pas les couvrir (Risala 25.05).
+8. **Zakat de fin de jeûne** : rappelée du 28 Ramadan au jour de l'Aïd (Bukhari 1503).
+9. **Nuit du Destin** : proposée chaque soir à partir du 20 au soir (Bukhari 2020).
+10. **Invocation de l'iftar** : Abou Daoud 2357 (jugé bon) ; celle du numéro 2358, jugée faible, n'est pas proposée.

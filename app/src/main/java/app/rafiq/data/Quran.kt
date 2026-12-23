@@ -28,6 +28,15 @@ data class Surah(
 /** Sens d'un verset. Les appels de note, comme [1], renvoient à [notes]. */
 data class Meaning(val text: String, val notes: String?)
 
+/** Lecture complète du Coran en [parts] parties, une par jour. */
+data class ReadingPlan(val parts: Int, val done: Int) {
+    val isFinished get() = done >= parts
+}
+
+data class VersePlace(val surah: Int, val verse: Int) : Comparable<VersePlace> {
+    override fun compareTo(other: VersePlace) = compareValuesBy(this, other, { it.surah }, { it.verse })
+}
+
 data class Verses(val basmala: String?, val list: List<String>)
 
 /** Texte de Tanzil, dans assets/coran/texte.txt : sa licence interdit de le modifier. */
@@ -37,6 +46,20 @@ class Quran private constructor(
     private val french: List<List<Meaning>>,
 ) {
     fun surah(id: Int) = surahs[id - 1]
+
+    /** Chaque verset, avec la longueur de texte cumulée jusqu'à sa fin. */
+    private val places: List<Pair<VersePlace, Int>> by lazy {
+        var length = 0
+        surahs.flatMap { s -> text.getValue(s.id).mapIndexed { i, verse -> length += verse.length; VersePlace(s.id, i + 1) to length } }
+    }
+
+    /** Partie [index] (à partir de 0) d'une lecture en [parts] parties de longueur proche, sans couper de verset. */
+    fun portion(index: Int, parts: Int): Pair<VersePlace, VersePlace> {
+        val total = places.last().second.toLong()
+        fun end(part: Int) = places.indexOfFirst { it.second >= total * part / parts }
+        val first = if (index == 0) 0 else end(index) + 1
+        return places[first].first to places[end(index + 1)].first
+    }
 
     /** Traduction de Rachid Maach (assets/coran/traduction.json) : QuranEnc interdit aussi de la modifier. */
     fun meanings(id: Int) = french[id - 1]

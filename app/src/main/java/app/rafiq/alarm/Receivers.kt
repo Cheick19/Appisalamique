@@ -4,6 +4,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import app.rafiq.R
+import app.rafiq.domain.Act
+import app.rafiq.domain.FastTimes
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.PrayerCalculator
 import app.rafiq.domain.PrayerSlot
@@ -58,7 +60,11 @@ class ReminderReceiver : BroadcastReceiver() {
             if (Duration.between(time, Instant.now()) > MAX_DELAY) return@async
             val today = PrayerCalculator.worshipDate(time, s).toEpochDay()
             val done = context.rafiq.journal.actsOn(today).first().any { it.act == act }
-            if (!done) Notifications.remind(context, act)
+            if (done) return@async
+            if (act == Act.FAST_RAMADAN) {
+                // Après le Fajr, ce rappel n'a plus de sens.
+                FastTimes.next(time, s)?.takeIf { Instant.now() < it.suhurEnd }?.let { Notifications.remindSuhur(context, it, s) }
+            } else Notifications.remind(context, act)
         }
     }
 

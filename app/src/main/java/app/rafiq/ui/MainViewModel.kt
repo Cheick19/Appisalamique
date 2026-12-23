@@ -6,8 +6,11 @@ import androidx.lifecycle.viewModelScope
 import app.rafiq.alarm.Notifications
 import app.rafiq.alarm.PrayerScheduler
 import app.rafiq.data.ActDone
+import app.rafiq.data.FastLog
+import app.rafiq.data.FastStatus
 import app.rafiq.data.PrayerLog
 import app.rafiq.data.PrayerStatus
+import app.rafiq.data.ReadingPlan
 import app.rafiq.domain.Act
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.Settings
@@ -31,6 +34,7 @@ data class Remaining(val total: Int, val fromJournal: Int)
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val store = app.rafiq.settings
     private val journal = app.rafiq.journal
+    private val fasts = app.rafiq.fasts
     private val whileVisible = SharingStarted.WhileSubscribed(5_000)
 
     /** null tant que les réglages ne sont pas lus, pour ne pas afficher l'accueil à tort. */
@@ -46,6 +50,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val actsDone = day.filterNotNull()
         .flatMapLatest { journal.actsOn(it.toEpochDay()) }
         .map { list -> list.map { it.act }.toSet() }
+        // Le jeûne du Ramadan a son propre journal.
+        .let { acts -> combine(acts, day, fasts.logs()) { done, date, logs ->
+            if (logs.any { it.epochDay == date?.toEpochDay() && it.status == FastStatus.FASTED }) done + Act.FAST_RAMADAN else done
+        } }
         .stateIn(viewModelScope, whileVisible, emptySet())
 
     val remaining = combine(journal.backlog(), journal.missedCounts()) { old, missed ->
@@ -69,6 +77,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setNameKnown(name: String, known: Boolean) = viewModelScope.launch { store.setNameKnown(name, known) }
 
+    val fastLogs = fasts.logs().map { list -> list.associate { it.epochDay to it.status } }
+        .stateIn(viewModelScope, whileVisible, emptyMap())
+
+    val fastsToMakeUp = combine(fasts.backlog(), fasts.logs()) { old, logs ->
+        val noted = logs.count { it.status == FastStatus.TO_MAKE_UP }
+        Remaining((old ?: 0) + noted, noted)
+    }.stateIn(viewModelScope, whileVisible, Remaining(0, 0))
+
+    fun setFast(date: LocalDate, status: FastStatus?) = viewModelScope.launch {
+        if (status == null) fasts.clearLog(date.toEpochDay()) else fasts.setLog(FastLog(date.toEpochDay(), status))
+    }
+
+    fun makeUpFast() = viewModelScope.launch { fasts.makeUpOne() }
+
+    fun setFastsToMakeUp(total: Int) = viewModelScope.launch { fasts.setRemaining(total) }
+
+    val readingPlan = store.readingPlan.stateIn(viewModelScope, whileVisible, null)
+
+    fun setReadingPlan(plan: ReadingPlan?) = viewModelScope.launch { store.setReadingPlan(plan) }
+
     fun setLastRead(surah: Int, verse: Int) = viewModelScope.launch { store.setLastRead(surah, verse) }
 
     /** Série demandée par une notification, jusqu'à ce que l'écran l'ouvre. */
@@ -90,7 +118,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         else journal.setLog(PrayerLog(date.toEpochDay(), prayer, status))
     }
 
-    fun setAct(date: LocalDate, act: Act, done: Boolean) = viewModelScope.launch {
+    fun setAct(date: LocalDate, act: Act, done: Boolean) = if (act == Act.FAST_RAMADAN) setFast(date, FastStatus.FASTED.takeIf { done }) else viewModelScope.launch {
         if (done) Notifications.cancelReminder(getApplication(), act)
         if (done) journal.addAct(ActDone(date.toEpochDay(), act)) else journal.removeAct(date.toEpochDay(), act)
     }

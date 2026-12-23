@@ -48,6 +48,15 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { it[NAMES] = if (known) it[NAMES].orEmpty() + name else it[NAMES].orEmpty() - name }
     }
 
+    /** Plan de lecture du Coran, null si aucun n'est commencé. */
+    val readingPlan: Flow<ReadingPlan?> = context.dataStore.data.map { p -> p[PLAN_PARTS]?.let { ReadingPlan(it, p[PLAN_DONE] ?: 0) } }
+
+    suspend fun setReadingPlan(plan: ReadingPlan?) {
+        context.dataStore.edit {
+            if (plan == null) { it.remove(PLAN_PARTS); it.remove(PLAN_DONE) } else { it[PLAN_PARTS] = plan.parts; it[PLAN_DONE] = plan.done }
+        }
+    }
+
     /** Dernière lecture du Coran : sourate et verset. */
     val lastRead: Flow<Pair<Int, Int>?> = context.dataStore.data.map { p -> p[READ_SURAH]?.let { it to (p[READ_VERSE] ?: 1) } }
 
@@ -120,6 +129,8 @@ class SettingsStore(private val context: Context) {
         val TRANSLATION = booleanPreferencesKey("quran_translation")
         val LESSONS = stringSetPreferencesKey("lessons_done")
         val NAMES = stringSetPreferencesKey("names_known")
+        val PLAN_PARTS = intPreferencesKey("plan_parts")
+        val PLAN_DONE = intPreferencesKey("plan_done")
         val READ_SURAH = intPreferencesKey("read_surah")
         val READ_VERSE = intPreferencesKey("read_verse")
         val ADHAN = stringPreferencesKey("adhan_uri")

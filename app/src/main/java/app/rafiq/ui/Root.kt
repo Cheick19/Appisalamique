@@ -87,6 +87,8 @@ fun RafiqRoot(model: MainViewModel) {
         var showSettings by rememberSaveable { mutableStateOf(false) }
         var showGuide by rememberSaveable { mutableStateOf(false) }
         var showCourse by rememberSaveable { mutableStateOf(false) }
+        var showRamadan by rememberSaveable { mutableStateOf(false) }
+        val fastsToMakeUp by model.fastsToMakeUp.collectAsStateWithLifecycle()
         // Nom d'Allah ouvert depuis la carte du jour.
         var name by rememberSaveable { mutableStateOf<Int?>(null) }
         val lessonsDone by model.lessonsDone.collectAsStateWithLifecycle()
@@ -95,6 +97,11 @@ fun RafiqRoot(model: MainViewModel) {
         var surah by rememberSaveable { mutableStateOf<Int?>(null) }
         var verse by rememberSaveable { mutableIntStateOf(1) }
         val openSurah = { id: Int, from: Int -> surah = id; verse = from }
+        val lastRead by model.lastRead.collectAsStateWithLifecycle()
+        val readingPlan = @Composable {
+            val plan by model.readingPlan.collectAsStateWithLifecycle()
+            ReadingPlanPanel(plan, lastRead, { model.setReadingPlan(it) }, openSurah)
+        }
 
         // Écran des invocations : fermé, ouvert sur la liste, ou ouvert sur un acte du programme.
         var showInvocations by rememberSaveable { mutableStateOf(false) }
@@ -110,7 +117,8 @@ fun RafiqRoot(model: MainViewModel) {
             name = null
             surah = null
             tab = Tab.TODAY
-            openInvocations(act)
+            showRamadan = act == Act.FAST_RAMADAN
+            if (showRamadan) showInvocations = false else openInvocations(act)
             model.requested.value = null
         }
 
@@ -140,6 +148,20 @@ fun RafiqRoot(model: MainViewModel) {
             SurahScreen(it, verse, french, model::setShowTranslation, onRead = model::setLastRead, onBack = { surah = null })
             return@Surface
         }
+        // Après la sourate : le plan de lecture l'ouvre par-dessus cet écran.
+        if (showRamadan) screens.SaveableStateProvider("ramadan") {
+            val fasts by model.fastLogs.collectAsStateWithLifecycle()
+            RamadanScreen(
+                now, settings, fasts, fastsToMakeUp,
+                onFast = { date, status -> model.setFast(date, status) },
+                onMadeUp = { model.makeUpFast() },
+                onSetRemaining = { model.setFastsToMakeUp(it) },
+                onSettings = { showSettings = true },
+                onBack = { showRamadan = false; screens.removeState("ramadan") },
+                readingPlan = readingPlan,
+            )
+        }
+        if (showRamadan) return@Surface
         if (showInvocations) {
             key(invocationsOf) {
                 InvocationsScreen(
@@ -180,6 +202,8 @@ fun RafiqRoot(model: MainViewModel) {
                             lessonsDone = lessonsDone,
                             onCourse = { showCourse = true },
                             onName = { name = it },
+                            fastsToMakeUp = fastsToMakeUp.total,
+                            onRamadan = { showRamadan = true },
                             onKahf = { openSurah(18, 1) },
                         )
                         Tab.PRAYER -> TimesScreen(
@@ -189,14 +213,14 @@ fun RafiqRoot(model: MainViewModel) {
                             onInvocations = { openInvocations(null) },
                         )
                         Tab.QURAN -> {
-                            val lastRead by model.lastRead.collectAsStateWithLifecycle()
-                            QuranScreen(lastRead, openSurah)
+                            QuranScreen(lastRead, openSurah, readingPlan)
                         }
                         Tab.TRACKING -> TrackingScreen(
                             now, day, settings, logs, remaining,
                             onStatus = model::setStatus,
                             onMadeUp = { model.makeUpOne(it) },
                             onSetRemaining = { p, n -> model.setRemaining(p, n) },
+                            onRamadan = { showRamadan = true },
                         )
                         Tab.QIBLA -> QiblaScreen(settings.place)
                     }

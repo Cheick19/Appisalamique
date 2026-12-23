@@ -39,11 +39,11 @@ class AlarmTest {
         ShadowAlarmManager.setCanScheduleExactAlarms(true)
         PrayerScheduler.schedule(app, settings)
         PrayerScheduler.schedule(app, settings)
-        assertEquals(8, alarms.scheduledAlarms.size)
-        assertEquals(8, alarms.scheduledAlarms.map { it.triggerAtMs }.filter { it > System.currentTimeMillis() }.toSet().size)
+        assertEquals(9, alarms.scheduledAlarms.size)
+        assertEquals(9, alarms.scheduledAlarms.map { it.triggerAtMs }.filter { it > System.currentTimeMillis() }.toSet().size)
 
         PrayerScheduler.schedule(app, settings.copy(notifications = mapOf(Prayer.FAJR to NotificationMode.OFF)))
-        assertEquals(7, alarms.scheduledAlarms.size)
+        assertEquals(8, alarms.scheduledAlarms.size)
         PrayerScheduler.schedule(app, settings.copy(reminders = Reminders.acts.associateWith { null }))
         assertEquals(5, alarms.scheduledAlarms.size)
         PrayerScheduler.schedule(app, settings.copy(onboarded = false))
@@ -59,7 +59,7 @@ class AlarmTest {
 
         fire(Instant.now().minusSeconds(3600))
         assertNull(manager.getNotification(1))
-        assertEquals(8, alarms.scheduledAlarms.size)
+        assertEquals(9, alarms.scheduledAlarms.size)
 
         fire(Instant.now())
         assertNotNull(manager.getNotification(1))

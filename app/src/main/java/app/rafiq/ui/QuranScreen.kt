@@ -5,6 +5,7 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -93,7 +94,7 @@ private fun List<Surah>.matching(query: String): List<Surah> {
 }
 
 @Composable
-fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit) {
+fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit, readingPlan: @Composable () -> Unit) {
     val quran = rememberQuran() ?: return
     var query by rememberSaveable { mutableStateOf("") }
     val found = remember(query) { quran.surahs.matching(query) }
@@ -118,6 +119,7 @@ fun QuranScreen(lastRead: Pair<Int, Int>?, onOpen: (Int, Int) -> Unit) {
                     stringResource(R.string.quran_place, quran.surah(id).name, verse),
                 ) { onOpen(id, verse) }
             }
+            if (query.isBlank()) item { Box(Modifier.padding(vertical = 12.dp)) { readingPlan() } }
             if (found.isEmpty()) item { Text(stringResource(R.string.quran_none), Modifier.padding(4.dp)) }
             items(found, key = { it.id }) { SurahRow(it) { onOpen(it.id, 1) } }
             item { Credits() }

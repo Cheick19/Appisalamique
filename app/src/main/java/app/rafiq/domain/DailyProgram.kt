@@ -19,6 +19,7 @@ enum class Moment(@StringRes val label: Int) {
  */
 enum class Act(val moment: Moment, @StringRes val title: Int, @StringRes val source: Int) {
     FAST_RAMADAN(Moment.MORNING, R.string.act_fast_ramadan, R.string.src_fast_ramadan),
+    ZAKAT_FITR(Moment.MORNING, R.string.act_zakat_fitr, R.string.src_zakat_fitr),
     EID_PRAYER(Moment.MORNING, R.string.act_eid, R.string.src_eid),
     MORNING_ADHKAR(Moment.MORNING, R.string.act_morning_adhkar, R.string.src_adhkar),
     DUHA(Moment.MORNING, R.string.act_duha, R.string.src_duha),
@@ -34,6 +35,7 @@ enum class Act(val moment: Moment, @StringRes val title: Int, @StringRes val sou
     FAMILY(Moment.EVENING, R.string.act_family, R.string.src_family),
     EVENING_ADHKAR(Moment.EVENING, R.string.act_evening_adhkar, R.string.src_adhkar),
     TARAWIH(Moment.NIGHT, R.string.act_tarawih, R.string.src_tarawih),
+    LAYLAT_QADR(Moment.NIGHT, R.string.act_qadr, R.string.src_qadr),
     WITR(Moment.NIGHT, R.string.act_witr, R.string.src_witr),
     SLEEP(Moment.NIGHT, R.string.act_sleep, R.string.src_sleep),
 }
@@ -43,6 +45,9 @@ object DailyProgram {
         add(Act.QURAN)
         add(Act.SLEEP)
         if (hijri.isRamadan) { add(Act.FAST_RAMADAN); add(Act.TARAWIH) }
+        // Les dix dernières nuits : la nuit du 21 est celle qui suit le vingtième jour.
+        if (hijri.isRamadan && hijri.day >= 20) add(Act.LAYLAT_QADR)
+        if (hijri.isEidFitr || (hijri.isRamadan && hijri.day >= 28)) add(Act.ZAKAT_FITR)
         if (hijri.isEidFitr || hijri.isEidAdha) add(Act.EID_PRAYER)
         if (date.dayOfWeek == DayOfWeek.FRIDAY) { add(Act.FRIDAY_GHUSL); add(Act.FRIDAY_SALAT_NABI) }
         if (profile == Profile.PARENT) add(Act.FAMILY)
