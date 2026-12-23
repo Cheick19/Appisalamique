@@ -5,15 +5,17 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import app.rafiq.domain.Act
 import app.rafiq.domain.NotificationMode
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.PrayerCalculator
+import app.rafiq.domain.Reminders
 import app.rafiq.domain.Settings
 import java.time.Instant
 
 /**
- * Programme la prochaine occurrence de chaque prière. Chaque alarme reprogramme l'ensemble :
- * si l'une est perdue, les quatre autres relancent la suite.
+ * Programme la prochaine occurrence de chaque prière et de chaque rappel d'invocations. Chaque alarme reprogramme l'ensemble :
+ * si l'une est perdue, les autres relancent la suite.
  */
 object PrayerScheduler {
     fun canBeExact(c: Context): Boolean =
@@ -25,13 +27,29 @@ object PrayerScheduler {
             val slot = if (s.onboarded && s.notification(prayer) != NotificationMode.OFF) {
                 PrayerCalculator.nextOf(prayer, now, s)
             } else null
-            val intent = pending(c, prayer, slot?.time)
-            alarms.cancel(intent)
-            if (slot == null) continue
-            val at = slot.time.toEpochMilli()
-            if (canBeExact(c)) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
-            else alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent)
+            alarms.replace(c, pending(c, prayer, slot?.time), slot?.time)
         }
+        for (act in Reminders.acts) {
+            val time = if (s.onboarded) Reminders.next(act, now, s) else null
+            alarms.replace(c, pending(c, act, time), time)
+        }
+    }
+
+    private fun AlarmManager.replace(c: Context, intent: PendingIntent, time: Instant?) {
+        cancel(intent)
+        if (time == null) return
+        if (canBeExact(c)) setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time.toEpochMilli(), intent)
+        else setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time.toEpochMilli(), intent)
+    }
+
+    private fun pending(c: Context, act: Act, time: Instant?): PendingIntent {
+        val intent = Intent(c, ReminderReceiver::class.java)
+            .setAction("app.rafiq.REMINDER")
+            .putExtra(ReminderReceiver.ACT, act.name)
+            .putExtra(ReminderReceiver.TIME, time?.toEpochMilli() ?: 0L)
+        return PendingIntent.getBroadcast(
+            c, act.ordinal, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
     }
 
     private fun pending(c: Context, prayer: Prayer, time: Instant?): PendingIntent {

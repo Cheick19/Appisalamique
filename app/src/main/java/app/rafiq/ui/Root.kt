@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -88,6 +89,16 @@ fun RafiqRoot(model: MainViewModel) {
         var invocationsOf by rememberSaveable { mutableStateOf<Act?>(null) }
         val openInvocations = { act: Act? -> invocationsOf = act; showInvocations = true }
 
+        val requested by model.requested.collectAsStateWithLifecycle()
+        LaunchedEffect(requested) {
+            val act = requested ?: return@LaunchedEffect
+            showSettings = false
+            showGuide = false
+            tab = Tab.TODAY
+            openInvocations(act)
+            model.requested.value = null
+        }
+
         if (showSettings) {
             BackHandler { showSettings = false }
             SettingsScreen(settings, model::updateSettings, onBack = { showSettings = false })
@@ -98,11 +109,13 @@ fun RafiqRoot(model: MainViewModel) {
             return@Surface
         }
         if (showInvocations) {
-            InvocationsScreen(
-                invocationsOf, settings.profile,
-                onDone = { model.setAct(day, it, true) },
-                onBack = { showInvocations = false },
-            )
+            key(invocationsOf) {
+                InvocationsScreen(
+                    invocationsOf, settings.profile,
+                    onDone = { model.setAct(day, it, true) },
+                    onBack = { showInvocations = false },
+                )
+            }
             return@Surface
         }
         BackHandler(tab != Tab.TODAY) { tab = Tab.TODAY }

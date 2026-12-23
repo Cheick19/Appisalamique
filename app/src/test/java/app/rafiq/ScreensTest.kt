@@ -1,12 +1,13 @@
 package app.rafiq
 
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.hasContentDescription
-import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
+import androidx.compose.ui.test.isOff
 import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -18,15 +19,19 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.test.platform.app.InstrumentationRegistry
+import app.rafiq.domain.Act
+import app.rafiq.domain.ReminderTime
 import app.rafiq.domain.Settings
+import java.io.File
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /** Parcourt l'application réelle ; les captures vont dans app/build/screens. */
 @RunWith(RobolectricTestRunner::class)
@@ -109,6 +114,7 @@ class ScreensTest {
         ui.onNodeWithText("Méthode de calcul").performScrollTo().performClick()
         ui.onNodeWithText("Maroc (19°/17°)").performClick()
         waitFor("Maroc (19°/17°)")
+        reminders(theme)
     }
 
     /** Ouvre la série du coucher depuis le programme, la suit jusqu'au bout et vérifie que l'acte est coché. */
@@ -134,6 +140,30 @@ class ScreensTest {
         ui.onNode(box).performScrollTo().performClick()
         ui.waitUntil(10_000) { ui.onAllNodes(box and isOff()).fetchSemanticsNodes().isNotEmpty() }
         shot("$theme-59-programme")
+    }
+
+    private fun reminders(theme: String) {
+        ui.onNodeWithText("Invocations du soir").performScrollTo().performClick()
+        shot("$theme-61-choix")
+        ui.onNodeWithText("20 min après Maghrib").performClick()
+        waitFor("20 min après Maghrib")
+        ui.onNodeWithText("Invocations du coucher").performScrollTo().performClick()
+        ui.onNodeWithText("Désactivé").performClick()
+        waitFor("Désactivé")
+        shot("$theme-62-rappels")
+        val saved = runBlocking { ui.activity.rafiq.settings.current() }
+        assertEquals(ReminderTime.MAGHRIB_20, saved.reminder(Act.EVENING_ADHKAR))
+        assertEquals(null, saved.reminder(Act.SLEEP))
+
+        // Toucher la notification quitte les réglages et ouvre la bonne série.
+        ui.runOnUiThread {
+            InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(
+                ui.activity, Intent().putExtra(MainActivity.OPEN_ACT, Act.EVENING_ADHKAR.name),
+            )
+        }
+        waitFor("Le soir")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Prochaine prière")
     }
 
     private fun guide(theme: String) {

@@ -3,6 +3,7 @@ package app.rafiq.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import app.rafiq.alarm.Notifications
 import app.rafiq.alarm.PrayerScheduler
 import app.rafiq.data.ActDone
 import app.rafiq.data.PrayerLog
@@ -54,6 +55,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }.stateIn(viewModelScope, whileVisible, emptyMap())
 
+    /** Série demandée par une notification, jusqu'à ce que l'écran l'ouvre. */
+    val requested = MutableStateFlow<Act?>(null)
+
+    fun open(act: Act) { requested.value = act }
+
     fun showDay(date: LocalDate) { day.value = date }
 
     fun updateSettings(change: (Settings) -> Settings) = viewModelScope.launch {
@@ -69,6 +75,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setAct(date: LocalDate, act: Act, done: Boolean) = viewModelScope.launch {
+        if (done) Notifications.cancelReminder(getApplication(), act)
         if (done) journal.addAct(ActDone(date.toEpochDay(), act)) else journal.removeAct(date.toEpochDay(), act)
     }
 

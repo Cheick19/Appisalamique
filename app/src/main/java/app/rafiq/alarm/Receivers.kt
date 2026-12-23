@@ -5,10 +5,13 @@ import android.content.Context
 import android.content.Intent
 import app.rafiq.R
 import app.rafiq.domain.Prayer
+import app.rafiq.domain.PrayerCalculator
 import app.rafiq.domain.PrayerSlot
+import app.rafiq.domain.Reminders
 import app.rafiq.rafiq
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
@@ -42,6 +45,27 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         const val PRAYER = "prayer"
         const val TIME = "time"
         private val MAX_DELAY = Duration.ofMinutes(20)
+    }
+}
+
+class ReminderReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val act = Reminders.acts.firstOrNull { it.name == intent.getStringExtra(ACT) } ?: return
+        val time = Instant.ofEpochMilli(intent.getLongExtra(TIME, 0))
+        async {
+            val s = context.rafiq.settings.current()
+            PrayerScheduler.schedule(context, s)
+            if (Duration.between(time, Instant.now()) > MAX_DELAY) return@async
+            val today = PrayerCalculator.worshipDate(time, s).toEpochDay()
+            val done = context.rafiq.journal.actsOn(today).first().any { it.act == act }
+            if (!done) Notifications.remind(context, act)
+        }
+    }
+
+    companion object {
+        const val ACT = "act"
+        const val TIME = "time"
+        private val MAX_DELAY = Duration.ofHours(1)
     }
 }
 

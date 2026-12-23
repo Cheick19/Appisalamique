@@ -48,13 +48,17 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.rafiq.R
 import app.rafiq.alarm.Notifications
 import app.rafiq.alarm.PrayerScheduler
+import app.rafiq.domain.Act
 import app.rafiq.domain.HighLatitude
 import app.rafiq.domain.Method
 import app.rafiq.domain.NotificationMode
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.Profile
+import app.rafiq.domain.ReminderTime
+import app.rafiq.domain.Reminders
 import app.rafiq.domain.School
 import app.rafiq.domain.Settings
+import java.util.Locale
 
 private enum class Choice { PROFILE, SCHOOL, METHOD, HIGH_LATITUDE }
 
@@ -64,6 +68,7 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
     val context = LocalContext.current
     var choice by remember { mutableStateOf<Choice?>(null) }
     var notifying by remember { mutableStateOf<Prayer?>(null) }
+    var reminding by remember { mutableStateOf<Act?>(null) }
     var pickingPlace by remember { mutableStateOf(false) }
     var allowed by remember { mutableStateOf(true) }
     var exact by remember { mutableStateOf(true) }
@@ -174,6 +179,15 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
                     )
                 }
             }
+
+            Label(R.string.section_reminders)
+            Panel {
+                Reminders.acts.forEach { act -> Item(act.title, reminderLabel(settings.reminder(act))) { reminding = act } }
+            }
+            Text(
+                stringResource(R.string.reminders_note), Modifier.padding(horizontal = 4.dp),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Text(
                 stringResource(R.string.about), Modifier.padding(4.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -201,6 +215,14 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
             onPick = { v -> update { it.copy(highLatitude = v) }; close() }, onDismiss = close,
         )
     }
+    reminding?.let { act ->
+        ChoiceDialog(
+            stringResource(act.title), listOf(null) + ReminderTime.entries.filter { it.act == act }, settings.reminder(act),
+            { reminderLabel(it) },
+            onPick = { v -> update { it.copy(reminders = it.reminders + (act to v)) }; reminding = null },
+            onDismiss = { reminding = null },
+        )
+    }
     notifying?.let { p ->
         ChoiceDialog(
             stringResource(p.label()), NotificationMode.entries, settings.notification(p), { stringResource(it.label) },
@@ -213,6 +235,13 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
             { notifying = null },
         )
     }
+}
+
+@Composable
+private fun reminderLabel(time: ReminderTime?): String = when {
+    time == null -> stringResource(R.string.reminder_off)
+    time.prayer == null -> "%02d:%02d".format(Locale.ROOT, time.minutes / 60, time.minutes % 60)
+    else -> stringResource(R.string.reminder_after, time.minutes, stringResource(time.prayer.label()))
 }
 
 private fun Context.open(intent: Intent) {

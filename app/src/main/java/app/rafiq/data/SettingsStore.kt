@@ -10,7 +10,10 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.rafiq.domain.Place
+import app.rafiq.domain.Act
 import app.rafiq.domain.Prayer
+import app.rafiq.domain.ReminderTime
+import app.rafiq.domain.Reminders
 import app.rafiq.domain.Settings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -41,6 +44,9 @@ class SettingsStore(private val context: Context) {
             hijriOffset = p[HIJRI] ?: 0,
             notifications = Prayer.entries.associateWith { enumOr(p[notifyKey(it)], d.notification(it)) },
             adhanUri = p[ADHAN],
+            reminders = Reminders.acts.mapNotNull { act ->
+                p[remindKey(act)]?.let { name -> act to ReminderTime.entries.firstOrNull { it.name == name && it.act == act } }
+            }.toMap(),
         )
     }
 
@@ -65,6 +71,10 @@ class SettingsStore(private val context: Context) {
             p[adjustKey(it)] = s.adjustment(it)
             p[notifyKey(it)] = s.notification(it).name
         }
+        Reminders.acts.forEach { act ->
+            // Sans choix enregistré, le profil continue de décider.
+            if (act in s.reminders) p[remindKey(act)] = s.reminders[act]?.name ?: "OFF" else p.remove(remindKey(act))
+        }
         if (s.adhanUri == null) p.remove(ADHAN) else p[ADHAN] = s.adhanUri
     }
 
@@ -85,6 +95,7 @@ class SettingsStore(private val context: Context) {
         val HIJRI = intPreferencesKey("hijri_offset")
         val ADHAN = stringPreferencesKey("adhan_uri")
         fun adjustKey(p: Prayer) = intPreferencesKey("adjust_${p.name}")
+        fun remindKey(a: Act) = stringPreferencesKey("remind_${a.name}")
         fun notifyKey(p: Prayer) = stringPreferencesKey("notify_${p.name}")
     }
 }

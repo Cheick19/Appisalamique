@@ -11,17 +11,21 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import app.rafiq.MainActivity
 import app.rafiq.R
+import app.rafiq.domain.Act
 import app.rafiq.domain.NotificationMode
 import app.rafiq.domain.PrayerSlot
 import app.rafiq.domain.Settings
 import app.rafiq.ui.label
 import app.rafiq.ui.formatTime
+import java.time.Duration
 
 object Notifications {
     const val PRAYER_ID = 1
     private const val SILENT = "prayer_silent"
     private const val SOUND = "prayer_sound"
     private const val ADHAN = "prayer_adhan"
+    private const val REMINDER = "invocations"
+    private val REMINDER_LIFE = Duration.ofHours(4)
 
     fun createChannels(c: Context) {
         val manager = c.getSystemService(NotificationManager::class.java)
@@ -32,6 +36,7 @@ object Notifications {
                 // Le son est joué par AdhanService, pas par le canal.
                 NotificationChannel(ADHAN, c.getString(R.string.channel_adhan), NotificationManager.IMPORTANCE_HIGH)
                     .apply { setSound(null, null) },
+                NotificationChannel(REMINDER, c.getString(R.string.channel_reminder), NotificationManager.IMPORTANCE_DEFAULT),
             ),
         )
     }
@@ -45,14 +50,11 @@ object Notifications {
             NotificationMode.SILENT -> SILENT
             else -> SOUND
         }
-        val open = PendingIntent.getActivity(
-            c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-        )
         return NotificationCompat.Builder(c, channel)
             .setSmallIcon(R.drawable.ic_mosque)
             .setContentTitle(title)
             .setContentText(body)
-            .setContentIntent(open)
+            .setContentIntent(open(c, null))
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(if (mode == NotificationMode.SILENT) NotificationCompat.PRIORITY_LOW else NotificationCompat.PRIORITY_HIGH)
@@ -67,9 +69,36 @@ object Notifications {
         show(c, build(c, title, body, if (mode == NotificationMode.ADHAN) NotificationMode.SOUND else mode))
     }
 
+    /** Rappel d'invocations : le toucher ouvre la série. Il s'efface seul une fois son moment passé. */
+    fun remind(c: Context, act: Act) = show(
+        c,
+        NotificationCompat.Builder(c, REMINDER)
+            .setSmallIcon(R.drawable.ic_beads)
+            .setContentTitle(c.getString(act.title))
+            .setContentText(c.getString(R.string.reminder_body))
+            .setContentIntent(open(c, act))
+            .setAutoCancel(true)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setTimeoutAfter(REMINDER_LIFE.toMillis())
+            .build(),
+        reminderId(act),
+    )
+
+    fun cancelReminder(c: Context, act: Act) = NotificationManagerCompat.from(c).cancel(reminderId(act))
+
+    fun reminderId(act: Act) = 100 + act.ordinal
+
+    private fun open(c: Context, act: Act?): PendingIntent {
+        val intent = Intent(c, MainActivity::class.java).putExtra(MainActivity.OPEN_ACT, act?.name)
+        // Un code par destination : les extras seuls ne distinguent pas deux PendingIntent.
+        return PendingIntent.getActivity(
+            c, if (act == null) 0 else reminderId(act), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+    }
+
     @SuppressLint("MissingPermission") // areNotificationsEnabled couvre POST_NOTIFICATIONS
-    fun show(c: Context, n: Notification) {
+    fun show(c: Context, n: Notification, id: Int = PRAYER_ID) {
         val manager = NotificationManagerCompat.from(c)
-        if (manager.areNotificationsEnabled()) manager.notify(PRAYER_ID, n)
+        if (manager.areNotificationsEnabled()) manager.notify(id, n)
     }
 }

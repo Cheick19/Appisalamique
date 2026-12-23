@@ -34,6 +34,8 @@
 
         <receiver android:name=".alarm.PrayerAlarmReceiver" android:exported="false" />
 
+        <receiver android:name=".alarm.ReminderReceiver" android:exported="false" />
+
         <receiver android:name=".alarm.RescheduleReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

@@ -8,7 +8,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Invocations** : matin, soir et coucher, avec compteur, version courte ou complète
 - **Suivi** : sept derniers jours, régularité sur 30 jours, prières à rattraper
 - **Qibla** : boussole corrigée de la déclinaison magnétique
-- **Notifications** : réglables prière par prière, avec un fichier d'adhan choisi par l'utilisateur
+- **Notifications** : réglables prière par prière, avec un fichier d'adhan choisi par l'utilisateur ; rappels pour les invocations
 
 L'application n'a pas la permission internet : rien ne quitte le téléphone.
 

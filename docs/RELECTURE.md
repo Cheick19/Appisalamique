@@ -106,6 +106,6 @@ Questions pour le relecteur :
 3. **« Radîtu billâhi rabban… »** : écartée, car la base classe Abou Daoud 5072 comme faible ; Tirmidhi 3389 en donne une version pour le soir. Faut-il l'ajouter ?
 4. **« Allâhumma qinî… »** : dite une fois, car la base juge faible la mention « trois fois ».
 5. **Ayat al-Kursi matin et soir** : proposée seulement au coucher. Faut-il l'ajouter ?
-6. **Quand commence « le soir »** : après Asr ou après Maghrib ? L'application écrit « en fin de journée ».
+6. **Quand commence « le soir »** : après Asr ou après Maghrib ? L'application écrit « en fin de journée » et rappelle par défaut 30 min après Asr (au choix : 60 min après Asr, ou 20 min après Maghrib).
 7. **Version courte** : le choix des textes est le nôtre. Convient-il à un débutant ?
 8. **Ordre du coucher** : Al-Kafirun en avant-dernier, « Allâhumma aslamtu… » en dernier.

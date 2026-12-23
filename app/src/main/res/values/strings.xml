@@ -142,7 +142,7 @@
     <string name="search_city">Chercher une ville</string>
     <string name="no_city">Aucune ville trouvée. Essayez une grande ville proche ou votre position.</string>
     <string name="ask_notifications">Être prévenu à l\'heure</string>
-    <string name="ask_notifications_d">Rafiq peut vous avertir à chaque prière. Vous réglez ensuite chaque prière séparément.</string>
+    <string name="ask_notifications_d">Rafiq peut vous avertir à chaque prière et vous rappeler les invocations. Vous réglez ensuite chaque rappel séparément.</string>
     <string name="allow_notifications">Activer les notifications</string>
     <string name="later">Plus tard</string>
 
@@ -184,6 +184,12 @@
     <string name="hl_seventh">Septième de la nuit</string>
     <string name="hl_angle">Selon l\'angle</string>
 
+    <string name="channel_reminder">Rappels des invocations</string>
+    <string name="reminder_body">Touchez pour les lire</string>
+    <string name="section_reminders">Rappels des invocations</string>
+    <string name="reminders_note">Pas de rappel si vous avez déjà coché ces invocations dans votre programme.</string>
+    <string name="reminder_off">Désactivé</string>
+    <string name="reminder_after">%1$d min après %2$s</string>
     <string name="channel_silent">Prières, silencieux</string>
     <string name="channel_sound">Prières, son court</string>
     <string name="channel_adhan">Prières, adhan</string>
