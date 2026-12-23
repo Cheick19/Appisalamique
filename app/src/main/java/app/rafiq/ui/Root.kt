@@ -121,7 +121,8 @@ fun RafiqRoot(model: MainViewModel) {
             return@Surface
         }
         surah?.let {
-            SurahScreen(it, verse, onRead = model::setLastRead, onBack = { surah = null })
+            val french by model.showTranslation.collectAsStateWithLifecycle()
+            SurahScreen(it, verse, french, model::setShowTranslation, onRead = model::setLastRead, onBack = { surah = null })
             return@Surface
         }
         if (showInvocations) {

@@ -184,6 +184,12 @@ class ScreensTest {
         waitFor("Télécharger l'audio (environ 106 Mo)")
         ui.onNode(hasScrollToIndexAction()).performScrollToIndex(254)
         shot("$theme-92-baqara")
+        ui.onAllNodesWithText("Lire les notes").onFirst().performScrollTo().performClick()
+        shot("$theme-96-notes")
+        ui.onNodeWithText("Français").performClick()
+        ui.waitUntil(10_000) { ui.onAllNodes(hasText("255. Allah", substring = true)).fetchSemanticsNodes().isEmpty() }
+        ui.onNodeWithText("Français").performClick()
+        ui.onNode(hasScrollToIndexAction()).performScrollToIndex(254)
         ui.onNodeWithText("Télécharger l'audio (environ 106 Mo)").performClick()
         waitFor("Téléchargement…")
         shot("$theme-93-telechargement")

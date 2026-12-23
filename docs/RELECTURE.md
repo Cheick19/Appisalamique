@@ -71,7 +71,7 @@ Relu par / date :
 - La Fatiha enregistrée : si elle commence par la basmala, l'élève malikite doit savoir qu'il ne la dit pas dans la prière obligatoire (la note sous le texte l'indique).
 - Le texte de l'onglet Coran vient de Tanzil. Ses 6 236 versets ont été comparés à ceux de QuranEnc : mêmes lettres partout, hors voyelles, alifs et hamzas, que les deux éditions codent différemment.
 - Les dessins de chaque étape (`app/src/main/assets/dessins.json`), volontairement sans visage : montrent-ils les bons gestes, surtout l'essuyage de la tête, le lavage du pied jusqu'à la cheville, le tayammum, l'index et le salut vers la droite ?
-- Les droits de la traduction de Muhammad Hamidullah avant toute publication.
+- La traduction du Coran est celle de Rachid Maach (QuranEnc.com, v1.0.6), sans modification. Elle est plus explicative que celle de Hamidullah, utilisée jusqu'en 0.6.0 et réservée par Tanzil à un usage non commercial. Convient-elle ?
 
 ## Invocations du matin, du soir et du coucher
 

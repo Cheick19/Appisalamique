@@ -251,6 +251,7 @@ fun RecitationBlock(r: Recitation, source: String = r.source, image: String? = n
     Text(r.arabic, Modifier.fillMaxWidth(), style = arabic)
     Text(r.phonetic, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))
     Text(r.meaning, style = MaterialTheme.typography.bodyMedium)
+    r.footnotes?.let { Footnotes(it) }
     r.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     Small(source)
 }

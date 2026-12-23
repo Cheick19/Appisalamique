@@ -2,6 +2,7 @@ package app.rafiq.ui
 
 import android.text.format.DateUtils
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -145,10 +147,27 @@ private fun SurahRow(surah: Surah, onClick: () -> Unit) = Row(
 @Composable
 private fun Credits() = Column(Modifier.padding(horizontal = 4.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
     Small(stringResource(R.string.quran_credits))
-    val label = stringResource(R.string.quran_tanzil_link)
+    SourceLink(R.string.quran_tanzil_link, "https://tanzil.net")
+    SourceLink(R.string.quran_enc_link, "https://quranenc.com/fr/browse/french_rashid")
+}
+
+@Composable
+private fun SourceLink(@StringRes label: Int, url: String) {
+    val text = stringResource(label)
     Text(
-        buildAnnotatedString { withLink(LinkAnnotation.Url("https://tanzil.net")) { append(label) } },
+        buildAnnotatedString { withLink(LinkAnnotation.Url(url)) { append(text) } },
         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+/** Notes du traducteur, repliées pour ne pas couper la lecture. */
+@Composable
+fun Footnotes(text: String) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    TextButton({ open = !open }) { Text(stringResource(if (open) R.string.notes_hide else R.string.notes_show)) }
+    if (open) Text(
+        text, Modifier.padding(bottom = 10.dp), style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
@@ -161,11 +180,14 @@ private val pauseSpace = Regex(" (?=[\u06D6-\u06DC\u06E9])")
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SurahScreen(id: Int, startVerse: Int, onRead: (Int, Int) -> Unit, onBack: () -> Unit) {
+fun SurahScreen(
+    id: Int, startVerse: Int, french: Boolean, onFrench: (Boolean) -> Unit, onRead: (Int, Int) -> Unit, onBack: () -> Unit,
+) {
     BackHandler(onBack = onBack)
     val quran = rememberQuran() ?: return
     val surah = quran.surah(id)
     val verses = remember(id) { quran.verses(id) }
+    val meanings = quran.meanings(id)
     val list = rememberLazyListState(startVerse - 1)
     DisposableEffect(id) { onDispose { onRead(id, list.firstVisibleItemIndex + 1) } }
 
@@ -184,6 +206,9 @@ fun SurahScreen(id: Int, startVerse: Int, onRead: (Int, Int) -> Unit, onBack: ()
                 navigationIcon = {
                     IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) }
                 },
+                actions = {
+                    FilterChip(french, { onFrench(!french) }, { Text(stringResource(R.string.french)) }, Modifier.padding(end = 12.dp))
+                },
             )
         },
         bottomBar = { AudioBar(surah) },
@@ -195,6 +220,11 @@ fun SurahScreen(id: Int, startVerse: Int, onRead: (Int, Int) -> Unit, onBack: ()
                         Text(it, Modifier.fillMaxWidth().padding(vertical = 8.dp), style = arabic.copy(textAlign = TextAlign.Center))
                     }
                     Text(verse.replace(pauseSpace, "\u00A0") + verseMark(i + 1), Modifier.fillMaxWidth().padding(vertical = 6.dp), style = arabic)
+                    if (french) {
+                        val meaning = meanings[i]
+                        Text("${i + 1}. ${meaning.text}", Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.bodyLarge)
+                        meaning.notes?.let { Footnotes(it) }
+                    }
                     if (i < verses.list.lastIndex) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
             }

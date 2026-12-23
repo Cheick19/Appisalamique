@@ -49,6 +49,28 @@ class QuranTest {
         }
     }
 
+    @Test fun `every verse has its meaning and every note its call`() {
+        val call = Regex("""\[\d+]""")
+        for (s in quran.surahs) {
+            val meanings = quran.meanings(s.id)
+            assertEquals(s.name, s.verseCount, meanings.size)
+            for (m in meanings) {
+                assertTrue(s.name, m.text.isNotBlank())
+                assertEquals(m.text, call.findAll(m.text).count(), call.findAll(m.notes.orEmpty()).count())
+            }
+        }
+        assertEquals("Par le Temps !", quran.meanings(103).first().text)
+    }
+
+    @Test fun `passages quote the same translation as the quran tab`() {
+        val texts = context.recitations()
+        assertEquals(quran.meanings(1).drop(1).joinToString("\n") { it.text }, texts.getValue("fatiha").meaning)
+        assertEquals(quran.meanings(2)[254].text, texts.getValue("kursi").meaning)
+        for (id in listOf(103, 108, 109, 112, 113, 114)) {
+            assertTrue("$id", texts.values.any { it.meaning == quran.meanings(id).joinToString("\n") { m -> m.text } })
+        }
+    }
+
     @Test fun `tanzil notice stays with the text`() =
         assertTrue("CHANGING IT IS NOT ALLOWED" in context.asset("coran/texte.txt"))
 

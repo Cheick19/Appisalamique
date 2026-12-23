@@ -10,6 +10,8 @@ data class Recitation(
     val arabic: String,
     val phonetic: String,
     val meaning: String,
+    /** Notes du traducteur, pour les passages du Coran. */
+    val footnotes: String?,
     val note: String?,
     val source: String,
     val image: String?,
@@ -29,12 +31,13 @@ private fun recitation(it: JSONObject, surahs: List<Surah>): Recitation {
     else it.text("audio")?.let { path -> Track(id, path, it.getInt("megabytes")) }
     return Recitation(
         id, it.getString("title"), it.getString("arabic"), it.getString("phonetic"),
-        it.getString("meaning"), it.text("note"), it.getString("source"), it.text("image"), track,
+        it.getString("meaning"), it.text("footnotes"), it.text("note"), it.getString("source"), it.text("image"), track,
     )
 }
 
 internal fun Context.asset(name: String) = assets.open(name).bufferedReader().use { it.readText() }
 
 internal fun JSONArray.objects() = (0 until length()).map(::getJSONObject)
+internal fun JSONArray.arrays() = (0 until length()).map(::getJSONArray)
 internal fun JSONArray.strings() = (0 until length()).map(::getString)
 internal fun JSONObject.text(key: String) = if (has(key)) getString(key) else null

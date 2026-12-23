@@ -31,6 +31,10 @@ class SettingsStore(private val context: Context) {
         context.dataStore.edit { write(it, change(read(it))) }
     }
 
+    val showTranslation: Flow<Boolean> = context.dataStore.data.map { it[TRANSLATION] ?: true }
+
+    suspend fun setShowTranslation(show: Boolean) { context.dataStore.edit { it[TRANSLATION] = show } }
+
     /** Dernière lecture du Coran : sourate et verset. */
     val lastRead: Flow<Pair<Int, Int>?> = context.dataStore.data.map { p -> p[READ_SURAH]?.let { it to (p[READ_VERSE] ?: 1) } }
 
@@ -100,6 +104,7 @@ class SettingsStore(private val context: Context) {
         val LON = doublePreferencesKey("lon")
         val ZONE = stringPreferencesKey("zone")
         val HIJRI = intPreferencesKey("hijri_offset")
+        val TRANSLATION = booleanPreferencesKey("quran_translation")
         val READ_SURAH = intPreferencesKey("read_surah")
         val READ_VERSE = intPreferencesKey("read_verse")
         val ADHAN = stringPreferencesKey("adhan_uri")

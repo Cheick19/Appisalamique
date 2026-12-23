@@ -205,8 +205,12 @@
     <string name="quran_resume">Reprendre la lecture</string>
     <string name="quran_place">%1$s, verset %2$d</string>
     <string name="quran_summary">%1$s · %2$d versets</string>
-    <string name="quran_credits">Lecture de Hafs, d\'après Asim. Texte arabe : Tanzil Project, version 1.1 (licence CC BY 3.0), sans modification. Noms des sourates : traduction de Muhammad Hamidullah. Récitation : Aaqib Azeez, domaine public (CC0), Wikimedia Commons.</string>
+    <string name="quran_credits">Lecture de Hafs, d\'après Asim. Texte arabe : Tanzil Project, version 1.1 (licence CC BY 3.0), sans modification. Traduction du sens des versets et notes : Rachid Maach, QuranEnc.com, version 1.0.6. Récitation : Aaqib Azeez, domaine public (CC0), Wikimedia Commons.</string>
     <string name="quran_tanzil_link">Voir le texte sur tanzil.net</string>
+    <string name="quran_enc_link">Voir la traduction sur quranenc.com</string>
+    <string name="french">Français</string>
+    <string name="notes_show">Lire les notes</string>
+    <string name="notes_hide">Masquer les notes</string>
     <string name="listen">Écouter</string>
     <string name="pause">Pause</string>
     <string name="repeat">En boucle</string>

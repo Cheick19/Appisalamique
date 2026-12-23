@@ -57,6 +57,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     val lastRead = store.lastRead.stateIn(viewModelScope, whileVisible, null)
 
+    val showTranslation = store.showTranslation.stateIn(viewModelScope, whileVisible, true)
+
+    fun setShowTranslation(show: Boolean) = viewModelScope.launch { store.setShowTranslation(show) }
+
     fun setLastRead(surah: Int, verse: Int) = viewModelScope.launch { store.setLastRead(surah, verse) }
 
     /** Série demandée par une notification, jusqu'à ce que l'écran l'ouvre. */
