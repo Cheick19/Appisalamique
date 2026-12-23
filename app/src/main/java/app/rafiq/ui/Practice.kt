@@ -1,13 +1,6 @@
 package app.rafiq.ui
 
-import android.Manifest
-import android.content.Context
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,18 +12,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,10 +38,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.content.ContextCompat
-import androidx.core.content.edit
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import app.rafiq.R
 import app.rafiq.audio.Voice
 import app.rafiq.audio.Voice.Step
@@ -62,59 +47,21 @@ import app.rafiq.rafiq
 /** Réciter un verset, ou un seul de ses mots, au micro. [visible] : le verset n'est pas caché. */
 @Composable
 fun Practice(verse: String, visible: Boolean) {
-    val context = LocalContext.current
-    val playback = context.rafiq.playback
-    val voice = remember { Voice(context.applicationContext) }
-    DisposableEffect(voice) { onDispose { voice.release() } }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { voice.stop() }
-    // Le micro entendrait le récitateur et validerait sa voix.
-    LaunchedEffect(playback.playing) { if (playback.playing) voice.stop() }
+    val playback = LocalContext.current.rafiq.playback
+    val microphone = rememberMicrophone()
+    val voice = microphone.voice
 
     val words = remember(verse) { WordMatcher.words(verse) }
     // Un caractère par mot : « ? » pas encore dit, « 1 » reconnu, « 0 » à reprendre.
     var marks by rememberSaveable(verse) { mutableStateOf("?".repeat(words.size)) }
     var single by remember { mutableStateOf<Int?>(null) }
 
-    val choices = remember { context.getSharedPreferences("voix", Context.MODE_PRIVATE) }
-    var asking by remember { mutableStateOf<(() -> Unit)?>(null) }
-    var waiting by remember { mutableStateOf<(() -> Unit)?>(null) }
-    var refused by remember { mutableStateOf(false) }
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        refused = !granted
-        if (granted) waiting?.invoke()
-        waiting = null
-    }
-
-    fun withMicrophone(action: () -> Unit) {
-        playback.pause()
-        refused = false
-        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) action()
-        else { waiting = action; permission.launch(Manifest.permission.RECORD_AUDIO) }
-    }
-
-    fun recite(word: Int?) {
-        val start = {
-            withMicrophone {
-                single = word
-                voice.listen { heard ->
-                    marks = if (word == null) WordMatcher.match(verse, heard).joinToString("") { if (it) "1" else "0" }
-                    else marks.replaceRange(word, word + 1, if (WordMatcher.match(words[word], heard).single()) "1" else "0")
-                }
-            }
+    fun recite(word: Int?) = microphone.use(service = true) {
+        single = word
+        voice.listen { heard ->
+            marks = if (word == null) WordMatcher.match(verse, heard).joinToString("") { if (it) "1" else "0" }
+            else marks.replaceRange(word, word + 1, if (WordMatcher.match(words[word], heard).single()) "1" else "0")
         }
-        if (choices.getBoolean("accord", false)) start() else asking = start
-    }
-
-    asking?.let { start ->
-        AlertDialog(
-            onDismissRequest = { asking = null },
-            title = { Text(stringResource(R.string.voice_consent)) },
-            text = { Text(stringResource(R.string.voice_consent_d)) },
-            confirmButton = {
-                TextButton({ choices.edit { putBoolean("accord", true) }; asking = null; start() }) { Text(stringResource(R.string.voice_accept)) }
-            },
-            dismissButton = { TextButton({ asking = null }) { Text(stringResource(R.string.cancel)) } },
-        )
     }
 
     Panel {
@@ -129,23 +76,27 @@ fun Practice(verse: String, visible: Boolean) {
                 voice.step == Step.LISTENING -> single?.let { stringResource(R.string.voice_say_word, words[it]) } ?: stringResource(R.string.voice_listening)
                 voice.step == Step.CHECKING -> stringResource(R.string.voice_checking)
                 voice.step == Step.RECORDING -> stringResource(R.string.voice_recording)
-                refused -> stringResource(R.string.voice_refused)
+                microphone.refused -> stringResource(R.string.voice_refused)
                 voice.problem != null -> stringResource(voice.problem!!)
                 '?' !in marks && '0' !in marks -> stringResource(R.string.voice_all)
                 tried -> stringResource(R.string.voice_count, marks.count { it == '1' }, words.size)
                 else -> null
             }
             status?.let { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium) }
-            if (refused) TextButton({
-                context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)))
-            }) { Text(stringResource(R.string.voice_settings)) }
+            if (microphone.refused) MicrophoneSettings()
             Controls(
-                voice, onRecite = { recite(null) }, onRecord = { withMicrophone(voice::record) },
+                voice, onRecite = { recite(null) }, onRecord = { microphone.use(service = false, voice::record) },
                 onReplay = { playback.pause(); voice.replay() },
             )
             Small(stringResource(R.string.voice_limits))
         }
     }
+}
+
+@Composable
+fun MicButton(@StringRes label: Int, onClick: () -> Unit) = Button(onClick, Modifier.fillMaxWidth()) {
+    Icon(painterResource(R.drawable.ic_mic), null)
+    Text(stringResource(label), Modifier.padding(start = 8.dp))
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -156,10 +107,7 @@ private fun Controls(voice: Voice, onRecite: () -> Unit, onRecord: () -> Unit, o
         Step.CHECKING -> Button({}, Modifier.fillMaxWidth(), enabled = false) { Text(stringResource(R.string.voice_done)) }
         Step.RECORDING, Step.REPLAYING -> Button(voice::stop, Modifier.fillMaxWidth()) { Text(stringResource(R.string.voice_stop)) }
         Step.IDLE -> {
-            Button(onRecite, Modifier.fillMaxWidth()) {
-                Icon(painterResource(R.drawable.ic_mic), null)
-                Text(stringResource(R.string.voice_recite), Modifier.padding(start = 8.dp))
-            }
+            MicButton(R.string.voice_recite, onRecite)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onRecord) { Text(stringResource(if (voice.recorded) R.string.voice_record_again else R.string.voice_record)) }
                 if (voice.recorded) OutlinedButton(onReplay) {

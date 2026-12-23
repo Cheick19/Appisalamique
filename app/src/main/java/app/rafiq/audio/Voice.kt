@@ -42,20 +42,35 @@ class Voice(private val context: Context) {
 
     // --- Reconnaissance
 
-    /** [onHeard] reçoit les façons dont le téléphone a compris ce qui a été dit. */
-    fun listen(onHeard: (List<String>) -> Unit) {
+    /**
+     * [onHeard] reçoit les façons dont le téléphone a compris ce qui a été dit, [onPartial] les mêmes en cours de route.
+     * Le service s'arrête à chaque pause : l'écoute reprend tant que [again] le demande.
+     */
+    fun listen(onPartial: (List<String>) -> Unit = {}, again: () -> Boolean = { false }, onHeard: (List<String>) -> Unit) {
         stop()
         problem = null
+        stopping = false
+        silences = 0
+        request = Request(onPartial, again, onHeard)
         val local = Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
         when {
-            local -> listen(true, onHeard)
-            SpeechRecognizer.isRecognitionAvailable(context) -> listen(false, onHeard)
+            local -> listen(true)
+            SpeechRecognizer.isRecognitionAvailable(context) -> listen(false)
             else -> problem = R.string.voice_unavailable
         }
     }
 
+    private class Request(val onPartial: (List<String>) -> Unit, val again: () -> Boolean, val onHeard: (List<String>) -> Unit)
+
+    private var request: Request? = null
+    private var stopping = false
+
+    /** Écoutes de suite où rien n'a été entendu. */
+    private var silences = 0
+
     /** [local] : dans le téléphone, sans internet. S'il n'y connaît pas l'arabe, on passe au service habituel. */
-    private fun listen(local: Boolean, onHeard: (List<String>) -> Unit) {
+    private fun listen(local: Boolean) {
+        val current = request ?: return
         val service = if (local && Build.VERSION.SDK_INT >= 31) SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
         else SpeechRecognizer.createSpeechRecognizer(context)
         recognizer = service
@@ -65,19 +80,29 @@ class Voice(private val context: Context) {
         fun finish(heard: List<String>, @StringRes error: Int) {
             if (recognizer !== service) return
             closeRecognizer()
-            step = Step.IDLE
-            if (heard.isEmpty()) problem = error else onHeard(heard)
+            if (heard.isEmpty()) silences++ else { silences = 0; current.onHeard(heard) }
+            val goOn = !stopping && current.again() && (heard.isNotEmpty() || silences == 1 && error == R.string.voice_nothing)
+            if (goOn) {
+                step = Step.CHECKING
+                // Le service vocal a besoin d'un instant pour se libérer.
+                handler.postDelayed({ listen(local) }, 200)
+            } else {
+                step = Step.IDLE
+                if (heard.isEmpty() && !(stopping && current.again() && error == R.string.voice_nothing)) problem = error
+            }
         }
         giveUp = { finish(partial, R.string.voice_nothing) }
         service.setRecognitionListener(object : RecognitionListener {
-            override fun onPartialResults(results: Bundle?) { results.texts().let { if (it.isNotEmpty()) partial = it } }
+            override fun onPartialResults(results: Bundle?) { results.texts().let {
+                if (it.isNotEmpty() && recognizer === service) { partial = it; current.onPartial(it) }
+            } }
             override fun onResults(results: Bundle?) = finish(results.texts().ifEmpty { partial }, R.string.voice_nothing)
             override fun onEndOfSpeech() { if (recognizer === service) check() }
             override fun onError(error: Int) {
                 if (recognizer !== service) return
                 if (local && error in noArabic && SpeechRecognizer.isRecognitionAvailable(context)) {
                     closeRecognizer()
-                    listen(false, onHeard)
+                    listen(false)
                 } else finish(partial, message(error))
             }
             override fun onReadyForSpeech(params: Bundle?) = Unit
@@ -102,9 +127,11 @@ class Voice(private val context: Context) {
 
     /** La personne a fini de parler. */
     fun finishListening() {
-        if (step != Step.LISTENING) return
-        recognizer?.stopListening()
-        check()
+        stopping = true
+        if (step == Step.LISTENING) {
+            recognizer?.stopListening()
+            check()
+        } else if (step == Step.CHECKING && recognizer == null) stop()
     }
 
     private fun check() {

@@ -184,3 +184,5 @@ Pour les 7 sourates fournies, les repères ont été contrôlés. Pour les soura
 ## Récitation au micro
 
 `audio/WordMatcher.kt` compare les mots écrits par le service vocal du téléphone aux mots du verset. Ce n'est pas un contrôle de la prononciation : voyelles brèves, allongements et tajwid n'y apparaissent pas, et le service peut deviner un verset connu malgré une faute. Mesure faite avec le texte simple de Tanzil : les 2 485 mots de la Fatiha et des sourates 78 à 114 sont retrouvés malgré la différence d'orthographe. À essayer avec de vraies voix, d'hommes, de femmes et d'enfants.
+
+Sourate entière (`audio/Recital.kt`) : l'écoute reprend après chaque pause et suit la place dans la sourate. Mesure simulée sur les mêmes sourates : 8 mots justes sur 14 022 marqués faux à tort, environ 9 mots faux sur 10 repérés. Les versets qui se répètent (sourates 82, 109...) sont les plus délicats. Cette mesure ne tient pas compte des erreurs d'écoute du téléphone.

@@ -18,6 +18,8 @@ object WordMatcher {
             ?: List(expected.size) { false }
     }
 
+    fun match(expected: List<String>, heard: String): List<Boolean> = align(expected, heard)
+
     /** Plus grand nombre de mots reconnus dans l'ordre ; un mot coranique peut s'écrire en deux, et l'inverse. */
     private fun align(expected: List<String>, heard: String): List<Boolean> {
         val said = heard.split(Regex("\\s+")).map(::plain).filter { it.isNotEmpty() }

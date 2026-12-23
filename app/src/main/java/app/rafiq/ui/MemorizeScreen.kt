@@ -54,7 +54,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -62,6 +66,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.rafiq.R
 import app.rafiq.audio.AudioState
+import app.rafiq.audio.Recital
+import app.rafiq.audio.Voice.Step
 import app.rafiq.data.Quran
 import app.rafiq.data.Surah
 import app.rafiq.domain.Memo
@@ -273,6 +279,7 @@ private fun VerseListening(quran: Quran, surah: Surah, verse: Int) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Recite(
     quran: Quran, surah: Surah, count: Int, memo: Memo, today: LocalDate, modifier: Modifier,
@@ -282,7 +289,31 @@ private fun Recite(
     val whole = count == surah.verseCount
     var shown by rememberSaveable { mutableIntStateOf(0) }
     val list = rememberLazyListState()
+    val recital = remember(surah.id, count) { Recital(verses.list.take(count), fatiha = surah.id == 1) }
+    var marks by rememberSaveable { mutableStateOf(recital.nothing) }
+    val microphone = rememberMicrophone()
+    val voice = microphone.voice
+    // Pendant qu'on parle, les mots se découvrent déjà ; ils comptent quand le téléphone a fini d'écouter.
+    var live by remember { mutableStateOf<String?>(null) }
+    val progress = live.takeIf { voice.step != Step.IDLE } ?: marks
+    val current = recital.versesDone(progress).coerceAtMost(count - 1)
+    val listening = voice.step != Step.IDLE
+    if (listening) KeepScreenOn()
     LaunchedEffect(shown) { if (shown > 1) list.animateScrollToItem(shown) }
+    LaunchedEffect(current, listening) { if (listening && current > 0) list.animateScrollToItem(current) }
+
+    fun recite() = microphone.use(service = true) {
+        if (recital.complete(marks)) { marks = recital.nothing; shown = 0 }
+        live = null
+        voice.listen(
+            onPartial = { live = recital.hear(marks, it) },
+            again = { !recital.complete(marks) },
+        ) {
+            marks = recital.hear(marks, it)
+            live = null
+            shown = maxOf(shown, recital.versesDone(marks))
+        }
+    }
     Column(modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f).padding(horizontal = 20.dp), list) {
             item {
@@ -292,11 +323,14 @@ private fun Recite(
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text(stringResource(R.string.memo_recite_d), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Small(stringResource(R.string.voice_limits_short))
                     verses.basmala?.let { Basmala(it) }
                 }
             }
             itemsIndexed(verses.list.take(count)) { i, text ->
-                HiddenVerse(text, i + 1, if (i < shown) Hide.NONE else Hide.ALL) { shown = i + 1 }
+                val said = progress.substring(recital.starts[i], recital.starts[i + 1])
+                if (said.all { it == '?' }) HiddenVerse(text, i + 1, if (i < shown) Hide.NONE else Hide.ALL) { shown = i + 1 }
+                else RecitedVerse(text, i + 1, said, i < shown)
             }
         }
         Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -304,8 +338,14 @@ private fun Recite(
                 Modifier.fillMaxWidth().then(Modifier.navigationBarsPadding()).padding(horizontal = 16.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
+                RecitalStatus(microphone, marks)
                 when {
-                    shown < count -> Button({ shown++ }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.memo_show_next)) }
+                    voice.step == Step.LISTENING -> Button(voice::finishListening, Modifier.fillMaxWidth()) { Text(stringResource(R.string.voice_stop_mic)) }
+                    listening -> Button(voice::stop, Modifier.fillMaxWidth()) { Text(stringResource(R.string.voice_stop_mic)) }
+                    shown < count -> {
+                        MicButton(if ('1' in marks || '0' in marks) R.string.voice_continue else R.string.voice_recite, ::recite)
+                        OutlinedButton({ shown++ }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.memo_show_next)) }
+                    }
                     !whole -> Button(onContinue, Modifier.fillMaxWidth()) { Text(stringResource(R.string.memo_next_verse)) }
                     else -> {
                         Text(stringResource(R.string.memo_how), style = MaterialTheme.typography.titleMedium)
@@ -314,12 +354,36 @@ private fun Recite(
                         RecallButton(R.string.memo_again, memo, Recall.AGAIN, today, onRecall)
                     }
                 }
-                TextButton(onAgain, Modifier.fillMaxWidth()) {
-                    Text(if (whole) stringResource(R.string.memo_relearn) else stringResource(R.string.memo_back_to, count))
+                if (!listening) FlowRow(Modifier.fillMaxWidth(), Arrangement.Center) {
+                    TextButton(onAgain) {
+                        Text(if (whole) stringResource(R.string.memo_relearn) else stringResource(R.string.memo_back_to, count))
+                    }
+                    if (marks != recital.nothing || shown == count) TextButton({ marks = recital.nothing; shown = 0; recite() }) {
+                        Text(stringResource(R.string.voice_restart))
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun RecitalStatus(microphone: Microphone, marks: String) {
+    val voice = microphone.voice
+    val good = marks.count { it == '1' }
+    val again = marks.count { it == '0' }
+    val status = when {
+        voice.step == Step.LISTENING -> stringResource(R.string.voice_listening)
+        voice.step == Step.CHECKING -> stringResource(R.string.voice_wait)
+        microphone.refused -> stringResource(R.string.voice_refused)
+        voice.problem != null -> stringResource(voice.problem!!)
+        again > 0 -> stringResource(R.string.voice_recital_again, good, good + again)
+        good == marks.length -> stringResource(R.string.voice_all)
+        good > 0 -> stringResource(R.string.voice_recital_good, good)
+        else -> return
+    }
+    Text(status, Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleMedium)
+    if (microphone.refused) MicrophoneSettings()
 }
 
 @Composable
@@ -351,6 +415,33 @@ private fun HiddenVerse(verse: String, number: Int, hide: Hide, onShow: () -> Un
                 onClick { onShow(); true }
             },
         ).padding(vertical = 6.dp),
+        style = arabic,
+    )
+}
+
+/** Verset récité au micro : [said] a un signe par mot, comme dans [Recital]. */
+@Composable
+private fun RecitedVerse(verse: String, number: Int, said: String, shown: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    val missed = said.count { it == '0' }
+    val description = stringResource(R.string.voice_verse_state, number, said.count { it == '1' }, said.length)
+    Text(
+        buildAnnotatedString {
+            val text = verseText(verse, number)
+            append(text)
+            var rank = -1
+            word.findAll(text).toList().dropLast(1).forEach { m ->
+                if (m.value.any { it.isLetter() }) rank++
+                val style = when (said[rank.coerceAtLeast(0)]) {
+                    '0' -> SpanStyle(scheme.onErrorContainer, background = scheme.errorContainer)
+                    '?' -> if (shown) null else SpanStyle(Color.Transparent, background = scheme.surfaceContainerHighest)
+                    else -> null
+                }
+                style?.let { addStyle(it, m.range.first, m.range.last + 1) }
+            }
+        },
+        Modifier.fillMaxWidth().then(if (missed == 0 && '?' !in said) Modifier else Modifier.semantics { stateDescription = description })
+            .padding(vertical = 6.dp),
         style = arabic,
     )
 }

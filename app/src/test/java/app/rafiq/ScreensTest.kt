@@ -345,6 +345,33 @@ class ScreensTest {
         waitFor("Horaires")
     }
 
+    /** La sourate entière au micro : un mot faux, une pause, une interruption, puis la fin. */
+    private fun recital(theme: String) {
+        fun service() = shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer())
+        fun bundle(text: String) = Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(text)) }
+        shot("$theme-150-cache")
+        ui.onNodeWithText("Réciter au micro").performClick()
+        waitFor("Je vous écoute…")
+        ui.runOnUiThread { service().triggerOnPartialResults(bundle("قل هو الله")) }
+        ui.waitForIdle()
+        shot("$theme-151-en-direct")
+        val first = ShadowSpeechRecognizer.getLatestSpeechRecognizer()
+        ui.runOnUiThread { service().triggerOnResults(bundle("قل هو الله أحد الله الصمد لم يلد ولم يوجد ولم")) }
+        // L'écoute reprend seule après la pause.
+        waitPlayer { ShadowSpeechRecognizer.getLatestSpeechRecognizer() !== first && ui.onAllNodes(hasText("Je vous écoute…")).fetchSemanticsNodes().isNotEmpty() }
+        ui.onNodeWithText("Arrêter le micro").performClick()
+        ui.waitForIdle()
+        ui.runOnUiThread { service().triggerOnError(SpeechRecognizer.ERROR_NO_MATCH) }
+        waitFor("10 mots reconnus sur 11", substring = true)
+        shot("$theme-152-pause")
+        ui.onNodeWithText("Continuer au micro").performClick()
+        waitFor("Je vous écoute…")
+        ui.runOnUiThread { service().triggerOnResults(bundle("ولم يكن له كفوا أحد")) }
+        waitFor("14 mots reconnus sur 15", substring = true)
+        waitFor("Comment était-ce ?")
+        shot("$theme-153-fin")
+    }
+
     private fun voice(theme: String) {
         shadowOf(ui.activity.application).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         fun service() = shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer())
@@ -430,7 +457,7 @@ class ScreensTest {
         shot("$theme-136-carte")
         ui.onNodeWithText("À réviser : Al-Ikhlas").performClick()
         waitFor("Récitez toute la sourate")
-        repeat(4) { ui.onNodeWithText("Montrer le verset suivant").performClick() }
+        recital(theme)
         ui.onNodeWithText("Sans erreur").performClick()
         waitFor("Apprises")
         ui.onNodeWithText("Prochaine révision", substring = true).assertExists()
