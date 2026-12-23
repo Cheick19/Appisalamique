@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rafiq</string>
+
+    <string name="fajr">Fajr</string>
+    <string name="dhuhr">Dhuhr</string>
+    <string name="jumua">Joumou\'a</string>
+    <string name="asr">Asr</string>
+    <string name="maghrib">Maghrib</string>
+    <string name="isha">Isha</string>
+    <string name="sunrise">Lever du soleil</string>
+    <string name="last_third">Dernier tiers de la nuit</string>
+
+    <string name="tab_today">Aujourd\'hui</string>
+    <string name="tab_prayer">Prière</string>
+    <string name="tab_tracking">Suivi</string>
+    <string name="tab_qibla">Qibla</string>
+    <string name="settings">Réglages</string>
+    <string name="back">Retour</string>
+    <string name="close">Fermer</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">Valider</string>
+    <string name="next">Continuer</string>
+    <string name="minus">Diminuer</string>
+    <string name="plus">Augmenter</string>
+
+    <string name="next_prayer">Prochaine prière</string>
+    <string name="in_time">dans %1$s</string>
+    <string name="in_less_than_minute">dans moins d\'une minute</string>
+    <string name="my_prayers">Mes prières</string>
+    <string name="prayers_of">Prières de %1$s</string>
+    <string name="my_program">Mon programme</string>
+    <string name="program_hint">« Les actes les plus aimés d\'Allah sont les plus réguliers, même s\'ils sont peu nombreux. » (Bukhari 6464)</string>
+    <string name="not_available">Le soleil ne se lève ou ne se couche pas aujourd\'hui à cet endroit. Suivez les horaires de votre mosquée.</string>
+    <string name="not_logged">Non renseignée</string>
+    <string name="not_yet">À venir</string>
+
+    <string name="moment_morning">Matin</string>
+    <string name="moment_day">Journée</string>
+    <string name="moment_evening">Soir</string>
+    <string name="moment_night">Nuit</string>
+
+    <string name="act_fast_ramadan">Jeûner le Ramadan</string>
+    <string name="src_fast_ramadan">Coran 2:185. Des dispenses existent (maladie, voyage…).</string>
+    <string name="act_eid">Prière de l\'Aïd</string>
+    <string name="src_eid">Bukhari 956</string>
+    <string name="act_morning_adhkar">Invocations du matin</string>
+    <string name="act_evening_adhkar">Invocations du soir</string>
+    <string name="src_adhkar">Coran 33:41-42</string>
+    <string name="act_duha">Prière de Duha</string>
+    <string name="src_duha">Muslim 720</string>
+    <string name="act_ghusl">Se laver avant la prière du vendredi</string>
+    <string name="src_ghusl">Bukhari 877</string>
+    <string name="act_fast_arafah">Jeûne du jour d\'Arafat</string>
+    <string name="src_fast_arafah">Muslim 1162. Pour ceux qui ne sont pas en pèlerinage.</string>
+    <string name="act_fast_ashura">Jeûne d\'Achoura (9 et 10 mouharram)</string>
+    <string name="src_fast_ashura">Muslim 1162 et 1134</string>
+    <string name="act_fast_white">Jeûne des jours blancs (13, 14, 15)</string>
+    <string name="src_fast_white">Tirmidhi 761. Les écoles diffèrent sur le choix de ces jours.</string>
+    <string name="act_fast_weekly">Jeûne du lundi ou du jeudi</string>
+    <string name="src_fast_weekly">Tirmidhi 747</string>
+    <string name="act_fast_shawwal">Six jours de chawwal</string>
+    <string name="src_fast_shawwal">Muslim 1164. Les écoles diffèrent sur ce jeûne.</string>
+    <string name="act_kahf">Lire la sourate Al-Kahf</string>
+    <string name="src_kahf">Rapporté par al-Hakim et al-Bayhaqi ; degré discuté.</string>
+    <string name="act_salat_nabi">Prier abondamment sur le Prophète ﷺ</string>
+    <string name="src_salat_nabi">Abou Daoud 1047</string>
+    <string name="act_quran">Lire un peu de Coran</string>
+    <string name="src_quran">Coran 73:20</string>
+    <string name="act_family">Apprendre quelque chose à ses enfants</string>
+    <string name="src_family">Coran 66:6</string>
+    <string name="act_tarawih">Tarawih</string>
+    <string name="src_tarawih">Bukhari 37</string>
+    <string name="act_witr">Terminer la nuit par le Witr</string>
+    <string name="src_witr">Bukhari 998</string>
+    <string name="act_sleep">Ayat al-Kursi et les trois dernières sourates avant de dormir</string>
+    <string name="src_sleep">Bukhari 2311 et 5017</string>
+
+    <string name="status_on_time">À l\'heure</string>
+    <string name="status_congregation">À l\'heure, en groupe</string>
+    <string name="status_late">En retard</string>
+    <string name="status_missed">À rattraper</string>
+    <string name="status_made_up">Rattrapée</string>
+    <string name="status_excused">Dispensée</string>
+    <string name="status_excused_hint">Par exemple pendant les règles</string>
+    <string name="status_clear">Effacer</string>
+
+    <string name="prayer_times">Horaires</string>
+    <string name="today_button">Revenir à aujourd\'hui</string>
+    <string name="previous_day">Jour précédent</string>
+    <string name="next_day">Jour suivant</string>
+    <string name="calculation_note">Calcul : %1$s. Comparez avec votre mosquée et ajustez dans les réglages si besoin.</string>
+
+    <string name="last_30_days">30 derniers jours</string>
+    <string name="last_30_summary">Accomplies : %1$d sur %2$d renseignées</string>
+    <string name="last_30_empty">Notez vos prières pour voir votre régularité ici. Ces données restent sur votre téléphone.</string>
+    <string name="to_make_up">Prières à rattraper</string>
+    <string name="to_make_up_hint">Touchez un nombre pour saisir un ancien retard. Les avis divergent sur le rattrapage des prières délaissées volontairement : demandez à une personne de science.</string>
+    <string name="made_up_one">J\'en ai rattrapé une</string>
+    <string name="edit_remaining">%1$s à rattraper</string>
+    <string name="edit_remaining_min">Minimum %1$d, déjà notées dans votre suivi</string>
+
+    <string name="qibla_bearing">Qibla à %1$d° depuis le nord</string>
+    <string name="qibla_turn_right">Tournez vers la droite</string>
+    <string name="qibla_turn_left">Tournez vers la gauche</string>
+    <string name="qibla_aligned">Vous êtes face à la Qibla</string>
+    <string name="qibla_calibrate">Boussole imprécise : éloignez le téléphone du métal et dessinez un 8 dans l\'air.</string>
+    <string name="qibla_no_sensor">Ce téléphone n\'a pas de boussole. Utilisez l\'angle ci-dessus avec une boussole ou une carte.</string>
+    <string name="qibla_place">Direction calculée depuis %1$s. Tenez le téléphone à plat.</string>
+    <string name="cardinal_n">N</string>
+    <string name="cardinal_e">E</string>
+    <string name="cardinal_s">S</string>
+    <string name="cardinal_w">O</string>
+
+    <string name="welcome_title">As-salâmu ʿalaykum</string>
+    <string name="welcome_body">Rafiq veut dire « compagnon ». Quelques questions pour l\'adapter à votre situation.</string>
+    <string name="ask_profile">Où en êtes-vous ?</string>
+    <string name="profile_new">Je découvre l\'islam</string>
+    <string name="profile_new_d">L\'essentiel d\'abord, avec un programme court</string>
+    <string name="profile_returning">Je reprends la pratique</string>
+    <string name="profile_returning_d">Retrouver la régularité pas à pas</string>
+    <string name="profile_regular">Je pratique régulièrement</string>
+    <string name="profile_regular_d">Un programme quotidien plus complet</string>
+    <string name="profile_parent">Je suis parent</string>
+    <string name="profile_parent_d">Ma pratique et la transmission aux enfants</string>
+    <string name="ask_school">Quelle école suivez-vous ?</string>
+    <string name="ask_school_d">Si vous ne savez pas, choisissez celle de votre mosquée. Le choix change surtout l\'heure du Asr et reste modifiable.</string>
+    <string name="school_maliki">Malikite</string>
+    <string name="school_maliki_d">Courante au Maghreb et en Afrique de l\'Ouest</string>
+    <string name="school_shafii">Chaféite</string>
+    <string name="school_shafii_d">Courante en Afrique de l\'Est et en Asie du Sud-Est</string>
+    <string name="school_hanbali">Hanbalite</string>
+    <string name="school_hanbali_d">Courante dans la péninsule Arabique</string>
+    <string name="school_hanafi">Hanafite</string>
+    <string name="school_hanafi_d">Courante en Turquie et en Asie du Sud (Asr plus tardif)</string>
+    <string name="ask_place">Où êtes-vous ?</string>
+    <string name="ask_place_d">Le lieu sert aux horaires et à la Qibla. Il reste sur votre téléphone.</string>
+    <string name="use_location">Utiliser ma position</string>
+    <string name="locating">Recherche de la position…</string>
+    <string name="location_failed">Position introuvable. Vérifiez que la localisation est activée, ou choisissez une ville.</string>
+    <string name="my_location">Ma position</string>
+    <string name="search_city">Chercher une ville</string>
+    <string name="no_city">Aucune ville trouvée. Essayez une grande ville proche ou votre position.</string>
+    <string name="ask_notifications">Être prévenu à l\'heure</string>
+    <string name="ask_notifications_d">Rafiq peut vous avertir à chaque prière. Vous réglez ensuite chaque prière séparément.</string>
+    <string name="allow_notifications">Activer les notifications</string>
+    <string name="later">Plus tard</string>
+
+    <string name="section_me">Mon profil</string>
+    <string name="profile">Profil</string>
+    <string name="school">École juridique</string>
+    <string name="section_times">Lieu et horaires</string>
+    <string name="place">Lieu</string>
+    <string name="method">Méthode de calcul</string>
+    <string name="high_latitude">Nuits d\'été courtes</string>
+    <string name="adjustments">Ajustements en minutes</string>
+    <string name="hijri_offset">Date hégirienne (jours)</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="notifications_blocked">Les notifications sont bloquées. Touchez pour les autoriser.</string>
+    <string name="exact_blocked">Les alarmes exactes sont bloquées. Touchez pour les autoriser.</string>
+    <string name="battery">Autoriser en arrière-plan</string>
+    <string name="battery_d">Si les rappels arrivent en retard, retirez Rafiq de l\'économie de batterie</string>
+    <string name="adhan_file">Fichier audio de l\'adhan</string>
+    <string name="adhan_none">Aucun. Choisissez un fichier audio de votre téléphone.</string>
+    <string name="adhan_chosen">Fichier choisi. Touchez pour le changer.</string>
+    <string name="test_notification">Tester la notification</string>
+    <string name="mode_off">Désactivée</string>
+    <string name="mode_silent">Silencieuse</string>
+    <string name="mode_sound">Son court</string>
+    <string name="mode_adhan">Adhan</string>
+    <string name="mode_adhan_d">Joue votre fichier audio, sauf si le téléphone est en silencieux</string>
+    <string name="about">Rafiq fonctionne sans internet : votre suivi et votre position restent sur ce téléphone. Pour une question personnelle, adressez-vous à un imam ou à une personne de science.</string>
+
+    <string name="method_mwl">Ligue islamique mondiale (18°/17°)</string>
+    <string name="method_fr">France, 12°/12°</string>
+    <string name="method_ma">Maroc (19°/17°)</string>
+    <string name="method_dz">Algérie (18°/17°)</string>
+    <string name="method_tn">Tunisie (18°/18°)</string>
+    <string name="method_eg">Égypte (19,5°/17,5°)</string>
+    <string name="method_sa">Umm al-Qura, La Mecque</string>
+    <string name="method_pk">Karachi (18°/18°)</string>
+    <string name="method_na">Amérique du Nord, ISNA (15°/15°)</string>
+    <string name="hl_middle">Milieu de la nuit</string>
+    <string name="hl_seventh">Septième de la nuit</string>
+    <string name="hl_angle">Selon l\'angle</string>
+
+    <string name="channel_silent">Prières, silencieux</string>
+    <string name="channel_sound">Prières, son court</string>
+    <string name="channel_adhan">Prières, adhan</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">C\'est l\'heure de la prière</string>
+    <string name="notif_test">Test : voici comment Rafiq vous préviendra</string>
+    <string name="notif_stop">Arrêter</string>
+
+    <string-array name="hijri_months">
+        <item>mouharram</item>
+        <item>safar</item>
+        <item>rabi\' al-awwal</item>
+        <item>rabi\' ath-thani</item>
+        <item>joumada al-oula</item>
+        <item>joumada ath-thania</item>
+        <item>rajab</item>
+        <item>chaabane</item>
+        <item>ramadan</item>
+        <item>chawwal</item>
+        <item>dhou al-qi\'da</item>
+        <item>dhou al-hijja</item>
+    </string-array>
+</resources>

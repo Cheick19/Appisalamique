@@ -1,0 +1,52 @@
+package app.rafiq.alarm
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import app.rafiq.R
+import app.rafiq.domain.Prayer
+import app.rafiq.domain.PrayerSlot
+import app.rafiq.rafiq
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.time.Duration
+import java.time.Instant
+
+private fun BroadcastReceiver.async(block: suspend () -> Unit) {
+    val result = goAsync()
+    CoroutineScope(Dispatchers.Default).launch {
+        try { block() } finally { result.finish() }
+    }
+}
+
+class PrayerAlarmReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        val prayer = Prayer.entries.firstOrNull { it.name == intent.getStringExtra(PRAYER) } ?: return
+        val time = Instant.ofEpochMilli(intent.getLongExtra(TIME, 0))
+        async {
+            val s = context.rafiq.settings.current()
+            PrayerScheduler.schedule(context, s)
+            // Une alarme très en retard (téléphone figé) annoncerait une heure fausse.
+            if (Duration.between(time, Instant.now()) < MAX_DELAY) {
+                val slot = PrayerSlot(prayer, time.atZone(s.place.zone).toLocalDate(), time)
+                Notifications.announce(
+                    context, Notifications.title(context, slot, s), context.getString(R.string.notif_body),
+                    s.notification(prayer), s.adhanUri,
+                )
+            }
+        }
+    }
+
+    companion object {
+        const val PRAYER = "prayer"
+        const val TIME = "time"
+        private val MAX_DELAY = Duration.ofMinutes(20)
+    }
+}
+
+/** Les alarmes disparaissent au redémarrage et deviennent fausses si l'heure change. */
+class RescheduleReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) =
+        async { PrayerScheduler.schedule(context, context.rafiq.settings.current()) }
+}

@@ -1,0 +1,125 @@
+package app.rafiq.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import app.rafiq.R
+import app.rafiq.domain.PrayerCalculator
+import kotlinx.coroutines.delay
+import java.time.Instant
+
+private enum class Tab(@StringRes val label: Int) {
+    TODAY(R.string.tab_today), PRAYER(R.string.tab_prayer), TRACKING(R.string.tab_tracking), QIBLA(R.string.tab_qibla)
+}
+
+@Composable
+private fun TabIcon(tab: Tab) = when (tab) {
+    Tab.TODAY -> Icon(Icons.Default.Home, null)
+    Tab.PRAYER -> Icon(painterResource(R.drawable.ic_mosque), null)
+    Tab.TRACKING -> Icon(Icons.Default.CheckCircle, null)
+    Tab.QIBLA -> Icon(painterResource(R.drawable.ic_compass), null)
+}
+
+/** Heure courante, rafraîchie au retour dans l'application puis chaque début de minute. */
+@Composable
+private fun rememberNow(): State<Instant> {
+    val owner = LocalLifecycleOwner.current
+    return produceState(Instant.now(), owner) {
+        owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                value = Instant.now()
+                delay(60_000 - System.currentTimeMillis() % 60_000)
+            }
+        }
+    }
+}
+
+@Composable
+fun RafiqRoot(model: MainViewModel) {
+    val loaded by model.settings.collectAsStateWithLifecycle()
+    Surface(Modifier.fillMaxSize()) {
+        val settings = loaded ?: return@Surface
+        if (!settings.onboarded) {
+            OnboardingScreen(onDone = { chosen -> model.updateSettings { chosen.copy(onboarded = true) } })
+            return@Surface
+        }
+
+        val now by rememberNow()
+        val day = remember(now, settings) { PrayerCalculator.worshipDate(now, settings) }
+        LaunchedEffect(day) { model.showDay(day) }
+
+        val logs by model.logs.collectAsStateWithLifecycle()
+        val acts by model.actsDone.collectAsStateWithLifecycle()
+        val remaining by model.remaining.collectAsStateWithLifecycle()
+        var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
+        var showSettings by rememberSaveable { mutableStateOf(false) }
+
+        if (showSettings) {
+            BackHandler { showSettings = false }
+            SettingsScreen(settings, model::updateSettings, onBack = { showSettings = false })
+            return@Surface
+        }
+        BackHandler(tab != Tab.TODAY) { tab = Tab.TODAY }
+
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    Tab.entries.forEach {
+                        NavigationBarItem(
+                            selected = tab == it,
+                            onClick = { tab = it },
+                            icon = { TabIcon(it) },
+                            label = { Text(stringResource(it.label), maxLines = 1) },
+                        )
+                    }
+                }
+            },
+        ) { padding ->
+            Box(Modifier.padding(padding)) {
+                when (tab) {
+                    Tab.TODAY -> TodayScreen(
+                        now, day, settings, logs, acts,
+                        onStatus = model::setStatus,
+                        onAct = { act, done -> model.setAct(day, act, done) },
+                        onSettings = { showSettings = true },
+                    )
+                    Tab.PRAYER -> TimesScreen(now, settings, onSettings = { showSettings = true })
+                    Tab.TRACKING -> TrackingScreen(
+                        now, day, settings, logs, remaining,
+                        onStatus = model::setStatus,
+                        onMadeUp = { model.makeUpOne(it) },
+                        onSetRemaining = { p, n -> model.setRemaining(p, n) },
+                    )
+                    Tab.QIBLA -> QiblaScreen(settings.place)
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,102 @@
+package app.rafiq
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
+import androidx.compose.ui.test.isOn
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import app.rafiq.domain.Settings
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Parcourt l'application réelle ; les captures vont dans app/build/screens. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ScreensTest {
+    @get:Rule val ui = createAndroidComposeRule<MainActivity>()
+
+    @Test @Config(sdk = [32], qualifiers = "w400dp-h860dp-xhdpi")
+    fun light() = walk("clair")
+
+    @Test @Config(sdk = [32], qualifiers = "w360dp-h700dp-night-xhdpi")
+    fun dark() = walk("sombre")
+
+    private fun shot(name: String) {
+        ui.waitForIdle()
+        val file = File("build/screens/$name.png").apply { parentFile!!.mkdirs() }
+        // La dernière racine est le dialogue ouvert, s'il y en a un.
+        val root = ui.onAllNodes(isRoot()).onLast().fetchSemanticsNode().root as ViewRootForTest
+        ui.runOnUiThread {
+            val view = root.view.rootView
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            view.draw(Canvas(bitmap))
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    private fun waitFor(text: String) = ui.waitUntil(10_000) { ui.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun walk(theme: String) {
+        // DataStore reste en mémoire d'un test à l'autre.
+        runBlocking { ui.activity.rafiq.settings.update { Settings() } }
+        waitFor("Continuer")
+        shot("$theme-1-accueil")
+        ui.onNodeWithText("Je pratique régulièrement").performScrollTo().performClick()
+        ui.onNodeWithText("Continuer").performClick()
+        shot("$theme-2-ecole")
+        ui.onNodeWithText("Continuer").performClick()
+        ui.onNodeWithText("Chercher une ville").performTextInput("bama")
+        shot("$theme-3-lieu")
+        ui.onNodeWithText("Bamako, Mali").performClick()
+        ui.onNodeWithText("Activer les notifications").performClick()
+
+        waitFor("Prochaine prière")
+        shot("$theme-4-aujourdhui")
+        ui.onNodeWithText("Mon programme").performScrollTo()
+        ui.onNodeWithText("Lire un peu de Coran").performScrollTo().performClick()
+        ui.waitUntil(10_000) { ui.onAllNodes(hasText("Lire un peu de Coran") and isOn()).fetchSemanticsNodes().isNotEmpty() }
+        shot("$theme-5-programme")
+
+        ui.onNodeWithText("Prière").performClick()
+        shot("$theme-6-horaires")
+
+        ui.onNodeWithText("Suivi").performClick()
+        // Hier : les cinq prières sont passées.
+        ui.onAllNodesWithText("0/5")[5].performClick()
+        ui.onAllNodesWithText("Fajr").onFirst().performClick()
+        shot("$theme-7-etat")
+        ui.onNodeWithText("À l'heure, en groupe").performClick()
+        ui.onAllNodesWithText("Non renseignée").onFirst().performClick()
+        ui.onNodeWithText("À rattraper").performClick()
+        waitFor("1/5")
+        ui.waitUntil(10_000) { ui.onAllNodes(hasText("J'en ai rattrapé une") and isEnabled()).fetchSemanticsNodes().size == 1 }
+        shot("$theme-8-suivi")
+
+        ui.onNodeWithText("Qibla").performClick()
+        shot("$theme-9-qibla")
+
+        ui.onNodeWithText("Aujourd'hui").performClick()
+        ui.onNodeWithContentDescription("Réglages").performClick()
+        shot("$theme-10-reglages")
+        ui.onNodeWithText("Méthode de calcul").performScrollTo().performClick()
+        ui.onNodeWithText("Maroc (19°/17°)").performClick()
+        waitFor("Maroc (19°/17°)")
+    }
+}

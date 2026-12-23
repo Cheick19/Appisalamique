@@ -1,0 +1,34 @@
+# Conception
+
+L'application répond chaque jour à deux questions : **que dois-je faire maintenant ?** et **quelle est ma prochaine étape ?**
+
+## Principes
+
+- Chaque contenu religieux cite sa source et est relu par une personne qualifiée avant publication.
+- Les différences entre écoles sont signalées avec respect.
+- Pas de fatwa : les cas personnels sont renvoyés vers un imam ou une personne de science.
+- Pas de publicité, pas de compte, données sur le téléphone, fonctionnement hors ligne.
+- Le suivi encourage la régularité, sans classement ni reproche.
+
+## Étapes
+
+1. **Pratique quotidienne** (faite, 0.1) : Aujourd'hui, horaires, adhan, Qibla, suivi
+2. **Prier** : guide pas à pas des ablutions et de la prière, invocations du matin, du soir et du coucher
+3. **Coran** : lecture arabe, traduction, phonétique, audio (licences à obtenir)
+4. **Apprendre** : parcours de A à Z avec quiz ; premier module, les fondations
+5. **Approfondir** : mémorisation, mode Ramadan, zakat
+6. **Élargir** : Hajj et Omra, espace famille, autres langues
+
+## Choix par défaut, à confirmer
+
+- Public : francophones débutants ou qui reprennent la pratique
+- École proposée en premier : malikite ; les quatre écoles sont disponibles
+
+## Code
+
+- `domain/` : calculs purs (horaires, date hégirienne, programme du jour)
+- `data/` : réglages (DataStore) et journal (Room)
+- `alarm/` : programmation des alarmes, notifications, lecture de l'adhan
+- `ui/` : écrans Compose
+
+La journée de culte va du Fajr au Fajr suivant : le Isha peut donc être noté après minuit.
