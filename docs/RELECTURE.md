@@ -180,3 +180,7 @@ Contenu dans `assets/guide_hajj.json`, trois invocations dans `textes.json` (`ra
 ## Surlignage pendant l'écoute
 
 Pour les 7 sourates fournies, les repères ont été contrôlés. Pour les sourates téléchargées, le téléphone les calcule (`audio/VerseAligner.kt`) : ils sont approchés, et l'écran le dit. Dans un essai simulé avec de longs versets coupés de pauses, environ 4 % des versets étaient mal placés. À écouter sur de vraies sourates longues.
+
+## Récitation au micro
+
+`audio/WordMatcher.kt` compare les mots écrits par le service vocal du téléphone aux mots du verset. Ce n'est pas un contrôle de la prononciation : voyelles brèves, allongements et tajwid n'y apparaissent pas, et le service peut deviner un verset connu malgré une faute. Mesure faite avec le texte simple de Tanzil : les 2 485 mots de la Fatiha et des sourates 78 à 114 sont retrouvés malgré la différence d'orthographe. À essayer avec de vraies voix, d'hommes, de femmes et d'enfants.

@@ -7,7 +7,7 @@ L'application répond chaque jour à deux questions : **que dois-je faire mainte
 - Chaque contenu religieux cite sa source et est relu par une personne qualifiée avant publication.
 - Les différences entre écoles sont signalées avec respect.
 - Pas de fatwa : les cas personnels sont renvoyés vers un imam ou une personne de science.
-- Pas de publicité, pas de compte, données sur le téléphone, fonctionnement hors ligne.
+- Pas de publicité, pas de compte, données sur le téléphone, fonctionnement hors ligne. Seule exception : la récitation au micro passe par le service vocal du téléphone, qui peut utiliser internet ; l'application le dit et demande l'accord avant.
 - Le suivi encourage la régularité, sans classement ni reproche.
 
 ## Étapes

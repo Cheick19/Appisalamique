@@ -47,7 +47,12 @@ import app.rafiq.audio.PlaybackService
 import app.rafiq.domain.Act
 import app.rafiq.domain.ReminderTime
 import app.rafiq.domain.Settings
+import android.os.Bundle
 import android.os.Looper
+import android.content.IntentFilter
+import android.speech.RecognitionService
+import android.speech.SpeechRecognizer
+import org.robolectric.shadows.ShadowSpeechRecognizer
 import java.io.File
 import java.time.Duration
 import kotlinx.coroutines.runBlocking
@@ -88,7 +93,7 @@ class ScreensTest {
         }
     }
 
-    private fun waitFor(text: String) = ui.waitUntil(10_000) { ui.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitFor(text: String, substring: Boolean = false) = ui.waitUntil(10_000) { ui.onAllNodes(hasText(text, substring)).fetchSemanticsNodes().isNotEmpty() }
 
     /** Le lecteur suit l'horloge simulée, qui n'avance pas seule quand rien ne bouge à l'écran. */
     private fun waitPlayer(condition: () -> Boolean) = ui.waitUntil(10_000) {
@@ -340,6 +345,51 @@ class ScreensTest {
         waitFor("Horaires")
     }
 
+    private fun voice(theme: String) {
+        shadowOf(ui.activity.application).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+        fun service() = shadowOf(ShadowSpeechRecognizer.getLatestSpeechRecognizer())
+        fun hear(vararg texts: String) {
+            val results = Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(*texts)) }
+            ui.runOnUiThread { service().triggerOnResults(results) }
+            ui.waitForIdle()
+        }
+        ui.onNodeWithText("Réciter au micro").performScrollTo().performClick()
+        waitFor("Utiliser le micro")
+        shot("$theme-138-accord")
+        ui.onNodeWithText("Continuer").performClick()
+        // Sans service vocal, on le dit et l'enregistrement reste proposé.
+        waitFor("Ce téléphone ne reconnaît pas l'arabe parlé", substring = true)
+        val service = ComponentName("vocal", "vocal.Service")
+        shadowOf(ui.activity.packageManager).run {
+            addServiceIfNotPresent(service)
+            addIntentFilterForService(service, IntentFilter(RecognitionService.SERVICE_INTERFACE))
+        }
+        ui.onNodeWithText("Réciter au micro").performScrollTo().performClick()
+        waitFor("Je vous écoute…")
+        // قل هو الله أحد, avec un mot mal dit.
+        hear("قال هو الله أحد", "كل هو الله أحد")
+        waitFor("3 mots reconnus sur 4", substring = true)
+        ui.onNodeWithText("Réciter au micro").performScrollTo()
+        shot("$theme-139-mots")
+        ui.onNode(hasText("✗", substring = true) and hasClickAction()).performScrollTo().performClick()
+        waitFor("Dites ce mot", substring = true)
+        shot("$theme-139b-un-mot")
+        ui.onNodeWithText("J'ai fini").performScrollTo().performClick()
+        waitFor("Vérification…")
+        hear("قل")
+        waitFor("Tous les mots sont reconnus")
+        ui.onNodeWithText("Réciter au micro").performScrollTo().performClick()
+        waitFor("Je vous écoute…")
+        ui.runOnUiThread { service().triggerOnError(SpeechRecognizer.ERROR_NO_MATCH) }
+        waitFor("Je n'ai rien entendu", substring = true)
+        ui.onNodeWithText("M'enregistrer").performScrollTo().performClick()
+        waitFor("Enregistrement en cours…")
+        ui.onNodeWithText("Arrêter").performScrollTo().performClick()
+        waitFor("Écouter ma voix")
+        ui.onNodeWithText("Écouter ma voix").performScrollTo()
+        shot("$theme-139c-ma-voix")
+    }
+
     private fun memorize(theme: String) {
         val playback = ui.activity.rafiq.playback
         ui.onNodeWithContentDescription("Effacer la recherche").performClick()
@@ -356,6 +406,7 @@ class ScreensTest {
         // Le lecteur ne charge que ce verset, pas la sourate.
         waitPlayer { playback.duration in 3600L..3750L }
         shot("$theme-132-apprendre")
+        voice(theme)
         ui.onNodeWithText("Un mot sur deux").performScrollTo().performClick()
         ui.waitForIdle()
         shot("$theme-133-moitie")

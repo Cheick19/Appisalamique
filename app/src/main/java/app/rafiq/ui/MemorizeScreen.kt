@@ -237,6 +237,7 @@ private fun LearnVerse(quran: Quran, surah: Surah, verse: Int, modifier: Modifie
             }
         }
         VerseListening(quran, surah, verse)
+        Practice(verses.list[verse - 1], visible = hide == Hide.NONE)
         Text(stringResource(R.string.memo_steps), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
