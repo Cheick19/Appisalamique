@@ -19,7 +19,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Lecture suivie** : le verset récité ou touché est surligné, vitesse de ×0,5 à ×2
 - **Suivi** : sept derniers jours, régularité sur 30 jours, prières à rattraper
 - **Qibla** : boussole corrigée de la déclinaison magnétique
-- **Notifications** : réglables prière par prière, avec un fichier d'adhan choisi par l'utilisateur ; rappels pour les invocations
+- **Notifications** : réglables prière par prière, avec l'adhan en entier (fourni, ou un fichier de l'utilisateur) ; rappels pour les invocations
 
 Internet ne sert qu'à télécharger, depuis Wikimedia Commons, les récitations demandées par l'utilisateur. Le suivi et la position restent sur le téléphone.
 
@@ -46,5 +46,7 @@ Coran :
 - Noms des sourates en français : quran-json (CC BY-SA 4.0)
 - Extraits du guide et des invocations : QuranEnc.com, via quran-json (CC BY-SA 4.0)
 - Récitation : [Aaqib Azeez](https://commons.wikimedia.org/wiki/Category:Recitations_of_the_Qur'an_by_Aaqib_Azeez), Wikimedia Commons (CC0), Hafs. Les fichiers inclus sont convertis en Opus mono 48 kbit/s.
+
+Adhan : Aaqib Azeez, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3) (CC0).
 
 Calcul des horaires : [adhan-java](https://github.com/batoulapps/adhan-java) (licence MIT).

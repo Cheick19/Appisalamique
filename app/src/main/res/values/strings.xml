@@ -160,15 +160,18 @@
     <string name="exact_blocked">Les alarmes exactes sont bloquées. Touchez pour les autoriser.</string>
     <string name="battery">Autoriser en arrière-plan</string>
     <string name="battery_d">Si les rappels arrivent en retard, retirez Rafiq de l\'économie de batterie</string>
-    <string name="adhan_file">Fichier audio de l\'adhan</string>
-    <string name="adhan_none">Aucun. Choisissez un fichier audio de votre téléphone.</string>
-    <string name="adhan_chosen">Fichier choisi. Touchez pour le changer.</string>
-    <string name="test_notification">Tester la notification</string>
+    <string name="adhan_file">Voix de l\'adhan</string>
+    <string name="adhan_included">Aaqib Azeez</string>
+    <string name="adhan_included_d">Fourni avec l\'application, sans internet. Il n\'a pas la phrase propre au Fajr.</string>
+    <string name="adhan_mine">Mon fichier audio</string>
+    <string name="adhan_mine_d">Un adhan enregistré sur votre téléphone</string>
+    <string name="adhan_note">L\'adhan suit le volume de l\'alarme du téléphone. Il reste muet en mode silencieux ou vibreur, et s\'arrête si un appel arrive.</string>
+    <string name="test_notification">Écouter l\'adhan maintenant</string>
     <string name="mode_off">Désactivée</string>
     <string name="mode_silent">Silencieuse</string>
     <string name="mode_sound">Son court</string>
     <string name="mode_adhan">Adhan</string>
-    <string name="mode_adhan_d">Joue votre fichier audio, sauf si le téléphone est en silencieux</string>
+    <string name="mode_adhan_d">L\'appel à la prière en entier, sauf si le téléphone est en silencieux</string>
     <string name="about">Rafiq n\'utilise internet que pour télécharger les récitations du Coran que vous choisissez. Votre suivi et votre position restent sur ce téléphone. Pour une question personnelle, adressez-vous à un imam ou à une personne de science.</string>
 
     <string name="method_mwl">Ligue islamique mondiale (18°/17°)</string>

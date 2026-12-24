@@ -83,7 +83,7 @@ class AdhanService : Service() {
     /** Le fichier de l'utilisateur ne se lit plus : on joue l'adhan de l'application, et sinon le son court. */
     private fun unreadable(uri: Uri, title: String, body: String) {
         val included = Adhan.included(this)
-        if (included != null && uri.scheme != included.scheme) play(included, title, body)
+        if (uri.scheme != included.scheme) play(included, title, body)
         else finish(title, body, NotificationMode.SOUND)
     }
 

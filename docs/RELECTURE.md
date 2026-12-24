@@ -213,3 +213,11 @@ Contenu dans `assets/tasbih.json`, textes dans `textes.json`. L'arabe a été co
 - « Allâhumma ajirnî mina n-nâr » sept fois (Abou Daoud 5079) : écarté, jugé faible. À la place : demander le Paradis et la protection du Feu trois fois (Tirmidhi 2572).
 - « Le wird du jour » réunit trois zikr rapportés cent fois ; leur réunion est présentée comme une proposition de l'application.
 - « Mon wird » est composé par l'utilisateur, sans avis de l'application sur son contenu.
+
+## Adhan
+
+Enregistrement `res/raw/adhan.mp3` (Aaqib Azeez, CC0), douze phrases comptées sur le signal, non écouté par une personne. À vérifier :
+
+1. la récitation et la prononciation, par une écoute complète ;
+2. la forme : quatre takbirs au début, alors que l'usage malikite en dit deux et répète les deux attestations ;
+3. le Fajr : la phrase « as-salâtu khayrun mina n-nawm » manque, l'application le dit dans les réglages.

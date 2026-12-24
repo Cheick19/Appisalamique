@@ -15,7 +15,6 @@ import app.rafiq.data.DayStep
 import app.rafiq.domain.Act
 import app.rafiq.domain.FastTimes
 import app.rafiq.domain.NotificationMode
-import app.rafiq.domain.Prayer
 import app.rafiq.domain.PrayerSlot
 import app.rafiq.domain.Settings
 import app.rafiq.ui.label
@@ -69,11 +68,10 @@ object Notifications {
             .build()
     }
 
-    /** Prévient selon le mode choisi, en se rabattant sur le son court si l'adhan ne peut pas être joué. [prayer] : null pour un essai. */
-    fun announce(c: Context, title: String, body: String, mode: NotificationMode, adhanUri: String?, prayer: Prayer? = null) {
+    /** Prévient selon le mode choisi, en se rabattant sur le son court si l'adhan ne peut pas être joué. */
+    fun announce(c: Context, title: String, body: String, mode: NotificationMode, adhanUri: String?) {
         if (mode == NotificationMode.OFF) return
-        val adhan = if (mode == NotificationMode.ADHAN) Adhan.uri(c, adhanUri, prayer) else null
-        if (adhan != null && AdhanService.start(c, title, body, adhan)) return
+        if (mode == NotificationMode.ADHAN && AdhanService.start(c, title, body, Adhan.uri(c, adhanUri))) return
         show(c, build(c, title, body, if (mode == NotificationMode.ADHAN) NotificationMode.SOUND else mode))
     }
 

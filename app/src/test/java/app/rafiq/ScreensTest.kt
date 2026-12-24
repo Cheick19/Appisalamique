@@ -183,6 +183,12 @@ class ScreensTest {
 
         ui.onNodeWithText("Aujourd'hui").performClick()
         ui.onNodeWithContentDescription("Réglages").performScrollTo().performClick()
+        ui.onNodeWithText("Écouter l'adhan maintenant").performScrollTo()
+        shot("$theme-195-adhan")
+        ui.onNodeWithText("Voix de l'adhan").performScrollTo().performClick()
+        ui.onNodeWithText("Un adhan enregistré sur votre téléphone").assertExists()
+        shot("$theme-196-voix")
+        ui.onAllNodesWithText("Aaqib Azeez").onLast().performClick()
         shot("$theme-10-reglages")
         ui.onNodeWithText("Méthode de calcul").performScrollTo().performClick()
         ui.onNodeWithText("Maroc (19°/17°)").performClick()

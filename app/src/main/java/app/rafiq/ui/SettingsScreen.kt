@@ -69,6 +69,7 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
     var choice by remember { mutableStateOf<Choice?>(null) }
     var notifying by remember { mutableStateOf<Prayer?>(null) }
     var reminding by remember { mutableStateOf<Act?>(null) }
+    var choosingAdhan by remember { mutableStateOf(false) }
     var pickingPlace by remember { mutableStateOf(false) }
     var allowed by remember { mutableStateOf(true) }
     var exact by remember { mutableStateOf(true) }
@@ -167,18 +168,21 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
                 }
                 Item(
                     R.string.adhan_file,
-                    stringResource(if (settings.adhanUri == null) R.string.adhan_none else R.string.adhan_chosen),
-                ) { audio.launch(arrayOf("audio/*")) }
+                    stringResource(if (settings.adhanUri == null) R.string.adhan_included else R.string.adhan_mine),
+                ) { choosingAdhan = true }
                 Item(R.string.battery, stringResource(R.string.battery_d)) {
                     context.open(Intent(SystemSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                 }
                 Item(R.string.test_notification) {
-                    val mode = if (settings.adhanUri != null) NotificationMode.ADHAN else NotificationMode.SOUND
                     Notifications.announce(
-                        context, context.getString(R.string.app_name), context.getString(R.string.notif_test), mode, settings.adhanUri,
+                        context, context.getString(R.string.app_name), context.getString(R.string.notif_test), NotificationMode.ADHAN, settings.adhanUri,
                     )
                 }
             }
+            Text(
+                stringResource(R.string.adhan_note), Modifier.padding(horizontal = 4.dp),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             Label(R.string.path_title)
             Panel {
@@ -232,6 +236,16 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
             onDismiss = { reminding = null },
         )
     }
+    if (choosingAdhan) ChoiceDialog(
+        stringResource(R.string.adhan_file), listOf(false, true), settings.adhanUri != null,
+        { stringResource(if (it) R.string.adhan_mine else R.string.adhan_included) },
+        { stringResource(if (it) R.string.adhan_mine_d else R.string.adhan_included_d) },
+        { mine ->
+            choosingAdhan = false
+            if (mine) audio.launch(arrayOf("audio/*")) else update { it.copy(adhanUri = null) }
+        },
+        { choosingAdhan = false },
+    )
     notifying?.let { p ->
         ChoiceDialog(
             stringResource(p.label()), NotificationMode.entries, settings.notification(p), { stringResource(it.label) },
@@ -239,7 +253,6 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
             { v ->
                 update { it.copy(notifications = it.notifications + (p to v)) }
                 notifying = null
-                if (v == NotificationMode.ADHAN && settings.adhanUri == null) audio.launch(arrayOf("audio/*"))
             },
             { notifying = null },
         )

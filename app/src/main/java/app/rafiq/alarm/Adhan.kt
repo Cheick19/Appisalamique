@@ -1,15 +1,18 @@
 package app.rafiq.alarm
 
+import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
-import app.rafiq.domain.Prayer
+import app.rafiq.R
 
 /** Quel enregistrement jouer. */
 object Adhan {
-    /** L'adhan fourni avec l'application ; null tant qu'aucun enregistrement libre de droits n'y est ajouté. */
-    @Suppress("UNUSED_PARAMETER")
-    fun included(c: Context, prayer: Prayer? = null): Uri? = null
+    /**
+     * L'adhan fourni avec l'application : Aaqib Azeez, déposé par Atcovi sur Wikimedia Commons, licence CC0.
+     * Il n'a pas la phrase propre au Fajr, « as-salâtu khayrun mina n-nawm ».
+     */
+    fun included(c: Context): Uri = Uri.parse("${ContentResolver.SCHEME_ANDROID_RESOURCE}://${c.packageName}/${R.raw.adhan}")
 
-    /** Le fichier de l'utilisateur d'abord, puis celui de l'application. */
-    fun uri(c: Context, chosen: String?, prayer: Prayer?): Uri? = chosen?.let(Uri::parse) ?: included(c, prayer)
+    /** Le fichier de l'utilisateur d'abord, sinon celui de l'application. */
+    fun uri(c: Context, chosen: String?): Uri = chosen?.let(Uri::parse) ?: included(c)
 }
