@@ -2,28 +2,40 @@ package app.rafiq.data
 
 import android.content.Context
 import androidx.core.content.edit
+import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 
-data class DhikrStep(val text: Recitation?, val count: Int)
+/** [name] : zikr écrit par l'utilisateur, sans texte dans l'application. */
+data class DhikrStep(val text: Recitation?, val count: Int, val name: String? = null) {
+    val title get() = text?.title ?: name.orEmpty()
+}
 
-/** Un zikr, ou une série. [free] : aucun nombre n'est rapporté, on choisit le sien. */
+/**
+ * Un zikr, ou une série.
+ * [free] : aucun nombre n'est rapporté, on choisit le sien.
+ * [daily] : série longue, reprise où on l'a laissée le même jour.
+ */
 data class Dhikr(
-    val id: String, val title: String, val merit: String?, val source: String?, val steps: List<DhikrStep>, val free: Boolean,
+    val id: String, val title: String, val merit: String?, val source: String?, val steps: List<DhikrStep>,
+    val free: Boolean = false, val daily: Boolean = false,
 ) {
-    val isSeries get() = steps.size > 1
+    val isSeries get() = steps.size > 1 || id == WIRD
 
     companion object {
         /** Compteur sans texte, pour tout autre zikr. */
         const val PLAIN = "libre"
-        fun plain(title: String) = Dhikr(PLAIN, title, null, null, listOf(DhikrStep(null, 33)), true)
+        /** Wird composé par l'utilisateur. */
+        const val WIRD = "mon_wird"
+        fun plain(title: String) = Dhikr(PLAIN, title, null, null, listOf(DhikrStep(null, 33)), free = true)
+        fun wird(title: String, steps: List<DhikrStep>) = Dhikr(WIRD, title, null, null, steps, daily = true)
     }
 }
 
 data class DhikrGroup(val title: String, val items: List<Dhikr>)
 
 /** Contenu dans assets/tasbih.json, textes dans assets/textes.json. */
-data class Tasbih(val reviewed: Boolean, val groups: List<DhikrGroup>) {
+data class Tasbih(val reviewed: Boolean, val groups: List<DhikrGroup>, val texts: Map<String, Recitation>) {
     companion object {
         fun load(context: Context): Tasbih {
             val texts = context.recitations()
@@ -33,10 +45,10 @@ data class Tasbih(val reviewed: Boolean, val groups: List<DhikrGroup>) {
                     Dhikr(
                         d.getString("id"), d.getString("title"), d.getString("merit"), d.getString("source"),
                         d.getJSONArray("steps").objects().map { DhikrStep(texts.getValue(it.getString("recite")), it.getInt("count")) },
-                        d.optBoolean("free"),
+                        d.optBoolean("free"), d.optBoolean("daily"),
                     )
                 })
-            })
+            }, texts)
         }
     }
 }
@@ -49,10 +61,30 @@ class TasbihStore(context: Context) {
 
     fun setCount(id: String, day: LocalDate, count: Int) = saved.edit { putLong("jour_$id", day.toEpochDay()); putInt("compte_$id", count) }
 
+    fun place(id: String, day: LocalDate) = SeriesPlace(if (saved.getLong("jour_$id", 0) == day.toEpochDay()) saved.getInt("etape_$id", 0) else 0, count(id, day))
+
+    fun setPlace(id: String, day: LocalDate, place: SeriesPlace) {
+        setCount(id, day, place.count)
+        saved.edit { putInt("etape_$id", place.step) }
+    }
+
     /** 0 : sans fin. */
     fun target(id: String, default: Int) = saved.getInt("cible_$id", default)
 
     fun setTarget(id: String, target: Int) = saved.edit { putInt("cible_$id", target) }
+
+    fun wird(texts: Map<String, Recitation>): List<DhikrStep> =
+        JSONArray(saved.getString("mon_wird", "[]")).objects().mapNotNull { o ->
+            val name = o.optString("name").ifEmpty { null }
+            val text = texts[o.optString("recite")]
+            if (name == null && text == null) null else DhikrStep(text, o.getInt("count"), name)
+        }
+
+    /** Changer le wird le fait repartir du début. */
+    fun setWird(steps: List<DhikrStep>) = saved.edit {
+        putString("mon_wird", JSONArray(steps.map { JSONObject().put("recite", it.text?.id).put("name", it.name).put("count", it.count) }).toString())
+        remove("jour_${Dhikr.WIRD}")
+    }
 
     var vibrate
         get() = saved.getBoolean("vibrer", true)
@@ -76,3 +108,10 @@ data class SeriesPlace(val step: Int = 0, val count: Int = 0) {
 
 /** Compte affiché dans le tour en cours : après 33, le suivant repart à 1. */
 fun inRound(count: Int, target: Int) = if (target == 0 || count == 0) count else (count - 1) % target + 1
+
+/** Perles sur le fil. Un grand nombre se fait en plusieurs passages égaux : 100 = 4 × 25. */
+fun beads(size: Int): Int = when {
+    size <= 0 -> 33
+    size <= 34 -> size
+    else -> (33 downTo 10).firstOrNull { size % it == 0 } ?: 33
+}

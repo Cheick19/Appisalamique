@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
@@ -168,6 +169,8 @@ class ScreensTest {
         ui.onAllNodesWithText("Fajr").onFirst().performScrollTo().performClick()
         shot("$theme-7-etat")
         ui.onNodeWithText("À l'heure, en groupe").performClick()
+        // Fajr doit être enregistré, sinon la première prière « Non renseignée » est encore lui.
+        waitFor("1/5")
         ui.onAllNodesWithText("Non renseignée").onFirst().performScrollTo().performClick()
         ui.onNodeWithText("À rattraper").performClick()
         waitFor("1/5")
@@ -193,29 +196,59 @@ class ScreensTest {
 
     private fun tasbih(theme: String) {
         fun tap(times: Int) = repeat(times) { ui.onNode(hasContentDescription("Touchez pour ajouter un", substring = true)).performClick() }
+        fun open(group: String, title: String) {
+            ui.onNodeWithText(group).performScrollTo().performClick()
+            ui.onNodeWithText(title).performScrollTo().performClick()
+        }
+        fun back() = ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Tasbih").performScrollTo().performClick()
         waitFor("Compteur libre")
         shot("$theme-180-tasbih")
         ui.onNodeWithText("Après chaque prière").performScrollTo().performClick()
+        shot("$theme-181-debut")
         tap(4)
         waitFor("Étape 3 sur 6")
-        tap(12)
-        shot("$theme-181-serie")
-        tap(21 + 33 + 33 + 1)
+        tap(20)
+        shot("$theme-182-serie")
+        tap(13 + 33 + 33 + 1)
         waitFor("Vous avez terminé")
-        shot("$theme-182-fin")
-        ui.onNodeWithContentDescription("Retour").performClick()
-        ui.onNodeWithText("Un trésor du Paradis").performScrollTo().performClick()
+        shot("$theme-183-fin")
+        back()
+        open("À tout moment", "Un trésor du Paradis")
         tap(40)
-        ui.onNode(hasContentDescription("Tasbih : 7 sur 33", substring = true)).assertExists()
-        shot("$theme-183-tours")
-        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNode(hasContentDescription("Un trésor du Paradis : 7 sur 33", substring = true)).assertExists()
+        shot("$theme-184-tours")
+        ui.onNodeWithText("Mérite et réglages").performClick()
+        shot("$theme-185-merite")
+        ui.onNodeWithText("Fermer").performClick()
+        back()
         waitFor("Aujourd'hui : 40")
-        ui.onNodeWithText("Compteur libre").performScrollTo().performClick()
-        ui.onNodeWithText("Sans fin").performClick()
-        tap(5)
-        shot("$theme-184-libre")
-        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        ui.onNodeWithText("Du Coran").performScrollTo().performClick()
+        shot("$theme-186-coran")
+        ui.onNodeWithText("Pour ma famille").performScrollTo().performClick()
+        tap(6)
+        shot("$theme-187-famille")
+        back()
+        open("Du Prophète ﷺ", "Ma religion, ma vie, mon au-delà")
+        tap(9)
+        shot("$theme-188-long")
+        back()
+        // Mon wird : un zikr de la liste, un autre écrit à la main, repris au même endroit.
+        ui.onNodeWithText("Mon wird").performScrollTo().performClick()
+        ui.onNodeWithText("Choisir un zikr").performClick()
+        ui.onNodeWithText("Demander pardon").performScrollTo().performClick()
+        ui.onNodeWithText("Écrire un autre zikr").performScrollTo().performClick()
+        ui.onNode(hasSetTextAction() and hasText("Zikr")).performTextInput("Mon zikr")
+        ui.onNodeWithText("Enregistrer").performClick()
+        shot("$theme-189-composer")
+        back()
+        ui.onNodeWithText("Mon wird").performScrollTo().performClick()
+        tap(30)
+        back()
+        ui.onNodeWithText("Mon wird").performScrollTo().performClick()
+        ui.onNode(hasContentDescription("Mon wird : 30 sur 100", substring = true)).assertExists()
+        shot("$theme-190-wird")
+        repeat(2) { back() }
         waitFor("Prochaine prière")
     }
 

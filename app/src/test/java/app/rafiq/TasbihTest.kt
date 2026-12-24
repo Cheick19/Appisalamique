@@ -2,9 +2,12 @@ package app.rafiq
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import app.rafiq.data.Dhikr
+import app.rafiq.data.DhikrStep
 import app.rafiq.data.SeriesPlace
 import app.rafiq.data.Tasbih
 import app.rafiq.data.TasbihStore
+import app.rafiq.data.beads
 import app.rafiq.data.inRound
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -41,6 +44,23 @@ class TasbihTest {
     @Test fun `rounds restart at one`() {
         assertEquals(listOf(0, 1, 33, 1, 33), listOf(0, 1, 33, 34, 66).map { inRound(it, 33) })
         assertEquals(250, inRound(250, 0))
+    }
+
+    @Test fun `beads share a big number evenly`() {
+        assertEquals(listOf(1, 3, 33, 34, 25, 33), listOf(1, 3, 33, 34, 100, 0).map { beads(it) })
+    }
+
+    @Test fun `my wird is kept with its place`() {
+        val today = LocalDate.of(2026, 12, 23)
+        val texts = Tasbih.load(context).texts
+        val store = TasbihStore(context)
+        store.setWird(listOf(DhikrStep(texts.getValue("la_ilaha"), 100), DhikrStep(null, 50, "Mon zikr")))
+        store.setPlace(Dhikr.WIRD, today, SeriesPlace(1, 20))
+        assertEquals(listOf("Lâ ilâha illa llâh" to 100, "Mon zikr" to 50), TasbihStore(context).wird(texts).map { it.title to it.count })
+        assertEquals(SeriesPlace(1, 20), TasbihStore(context).place(Dhikr.WIRD, today))
+        assertEquals(SeriesPlace(), TasbihStore(context).place(Dhikr.WIRD, today.plusDays(1)))
+        store.setWird(store.wird(texts).take(1))
+        assertEquals(SeriesPlace(), store.place(Dhikr.WIRD, today))
     }
 
     @Test fun `the count is kept for the day only`() {

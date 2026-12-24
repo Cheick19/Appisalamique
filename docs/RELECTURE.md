@@ -205,3 +205,11 @@ Contenu dans `assets/tasbih.json`, textes dans `textes.json`. L'arabe a été co
 2. **Demande de pardon** : le nombre cent vient de Muslim 2702, la formule de Bukhari 6307.
 3. **Nombre libre** : 33 est proposé au départ sans être présenté comme une sunna.
 4. **« Subhâna llâhi l-ʿazîmi wa bi-hamdih »** (Tirmidhi 3464) : écarté, la version consultée est jugée faible.
+
+### Ajouts de la version 0.18.0
+
+- 38 textes : 21 invocations du Coran, copiées du texte de l'application (seule la chadda de liaison du premier mot est retirée quand on commence par lui), et 17 invocations de hadiths, comparées à la base sans les voyelles.
+- Le nombre 10 proposé pour les invocations est un réglage de départ : l'application dit qu'aucun nombre n'est fixé.
+- « Allâhumma ajirnî mina n-nâr » sept fois (Abou Daoud 5079) : écarté, jugé faible. À la place : demander le Paradis et la protection du Feu trois fois (Tirmidhi 2572).
+- « Le wird du jour » réunit trois zikr rapportés cent fois ; leur réunion est présentée comme une proposition de l'application.
+- « Mon wird » est composé par l'utilisateur, sans avis de l'application sur son contenu.

@@ -2,7 +2,7 @@
  "reviewed": false,
  "groups": [
   {
-   "title": "Des séries à suivre",
+   "title": "Séries et wird",
    "items": [
     {
      "id": "apres_priere",
@@ -55,6 +55,27 @@
        "count": 34
       }
      ]
+    },
+    {
+     "id": "wird_cent",
+     "title": "Le wird du jour",
+     "merit": "Trois zikr que les hadiths rapportent cent fois par jour : demander pardon, l'unicité, puis gloire et louange. Les réunir dans cet ordre est une proposition de l'application, pas une sunna.",
+     "source": "Muslim 2702 ; Bukhari 6307, 6403 et 6405",
+     "steps": [
+      {
+       "recite": "istighfar_court",
+       "count": 100
+      },
+      {
+       "recite": "tahlil",
+       "count": 100
+      },
+      {
+       "recite": "tasbih",
+       "count": 100
+      }
+     ],
+     "daily": true
     }
    ]
   },
@@ -93,6 +114,18 @@
      "steps": [
       {
        "recite": "istighfar_court",
+       "count": 100
+      }
+     ]
+    },
+    {
+     "id": "mille",
+     "title": "Mille bonnes actions",
+     "merit": "Cent fois : mille bonnes actions sont inscrites, ou mille fautes effacées.",
+     "source": "Muslim 2698",
+     "steps": [
+      {
+       "recite": "subhan",
        "count": 100
       }
      ]
@@ -192,6 +225,423 @@
      ]
     },
     {
+     "id": "rida",
+     "title": "Satisfait d'Allah",
+     "merit": "Celui qui le dit, le Paradis lui est dû.",
+     "source": "Abou Daoud 1529",
+     "steps": [
+      {
+       "recite": "rida",
+       "count": 10
+      }
+     ],
+     "free": true
+    }
+   ]
+  },
+  {
+   "title": "Du Coran",
+   "items": [
+    {
+     "id": "rabbana_atina",
+     "title": "Le bien ici-bas et dans l'au-delà",
+     "merit": "L'invocation que le Prophète ﷺ faisait le plus souvent.",
+     "source": "Coran 2:201 ; Bukhari 6389",
+     "steps": [
+      {
+       "recite": "rabbana_atina",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_taqabbal",
+     "title": "Accepte de nous",
+     "merit": "Ibrahim et Ismaïl l'ont dit en construisant la Kaaba.",
+     "source": "Coran 2:127",
+     "steps": [
+      {
+       "recite": "q_taqabbal",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_tuzigh",
+     "title": "Garde nos cœurs",
+     "merit": "La demande de ceux qui sont bien enracinés dans la science.",
+     "source": "Coran 3:8",
+     "steps": [
+      {
+       "recite": "q_tuzigh",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_amanna",
+     "title": "Pardonne nos péchés",
+     "merit": "Les paroles des croyants à qui Allah promet le Paradis.",
+     "source": "Coran 3:16",
+     "steps": [
+      {
+       "recite": "q_amanna",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_thabbit",
+     "title": "Rends nos pas fermes",
+     "merit": "Les paroles des compagnons des prophètes dans l'épreuve. Début de l'invocation du verset.",
+     "source": "Coran 3:147",
+     "steps": [
+      {
+       "recite": "q_thabbit",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_zalamna",
+     "title": "Le repentir d'Adam",
+     "merit": "Adam et son épouse l'ont dit pour revenir à Allah.",
+     "source": "Coran 7:23",
+     "steps": [
+      {
+       "recite": "q_zalamna",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_salat",
+     "title": "La prière, pour moi et mes enfants",
+     "merit": "Une invocation d'Ibrahim.",
+     "source": "Coran 14:40",
+     "steps": [
+      {
+       "recite": "q_salat",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_parents_pardon",
+     "title": "Pardon pour mes parents",
+     "merit": "Une invocation d'Ibrahim.",
+     "source": "Coran 14:41",
+     "steps": [
+      {
+       "recite": "q_parents_pardon",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_parents",
+     "title": "Miséricorde pour mes parents",
+     "merit": "Allah nous demande de le dire pour nos parents.",
+     "source": "Coran 17:24",
+     "steps": [
+      {
+       "recite": "q_parents",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_kahf",
+     "title": "Une issue droite",
+     "merit": "Les jeunes gens de la caverne l'ont dit en s'y réfugiant.",
+     "source": "Coran 18:10",
+     "steps": [
+      {
+       "recite": "q_kahf",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_sadri",
+     "title": "Ouvre ma poitrine",
+     "merit": "Moussa l'a dit avant d'aller voir Pharaon.",
+     "source": "Coran 20:25-28",
+     "steps": [
+      {
+       "recite": "q_sadri",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_ilm",
+     "title": "Plus de science",
+     "merit": "Allah a ordonné au Prophète ﷺ de le demander.",
+     "source": "Coran 20:114",
+     "steps": [
+      {
+       "recite": "q_ilm",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_zakariya",
+     "title": "Demander un enfant",
+     "merit": "Zakariya l'a dit, et Allah lui a donné Yahya.",
+     "source": "Coran 21:89",
+     "steps": [
+      {
+       "recite": "q_zakariya",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_hamazat",
+     "title": "Contre les souffles du diable",
+     "merit": "Allah a ordonné au Prophète ﷺ de le dire.",
+     "source": "Coran 23:97-98",
+     "steps": [
+      {
+       "recite": "q_hamazat",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_irham",
+     "title": "Le meilleur des miséricordieux",
+     "merit": "Allah a ordonné au Prophète ﷺ de le dire.",
+     "source": "Coran 23:118",
+     "steps": [
+      {
+       "recite": "q_irham",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_jahannam",
+     "title": "Éloigne de nous le châtiment",
+     "merit": "Les paroles des serviteurs du Tout Miséricordieux.",
+     "source": "Coran 25:65",
+     "steps": [
+      {
+       "recite": "q_jahannam",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_famille",
+     "title": "Pour ma famille",
+     "merit": "Les paroles des serviteurs du Tout Miséricordieux.",
+     "source": "Coran 25:74",
+     "steps": [
+      {
+       "recite": "q_famille",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_ikhwan",
+     "title": "Un cœur sans rancune",
+     "merit": "Les paroles des croyants venus après les Compagnons.",
+     "source": "Coran 59:10",
+     "steps": [
+      {
+       "recite": "q_ikhwan",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_tawakkul",
+     "title": "Nous comptons sur Toi",
+     "merit": "Les paroles d'Ibrahim et de ceux qui étaient avec lui.",
+     "source": "Coran 60:4",
+     "steps": [
+      {
+       "recite": "q_tawakkul",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_nur",
+     "title": "Complète notre lumière",
+     "merit": "Les croyants le diront le jour du jugement.",
+     "source": "Coran 66:8",
+     "steps": [
+      {
+       "recite": "q_nur",
+       "count": 10
+      }
+     ],
+     "free": true
+    }
+   ]
+  },
+  {
+   "title": "Du Prophète ﷺ",
+   "items": [
+    {
+     "id": "jannah",
+     "title": "Le Paradis, loin du Feu",
+     "merit": "Trois fois : le Paradis dit « Ô Allah, fais-le entrer au Paradis », et le Feu dit « Ô Allah, protège-le du Feu ».",
+     "source": "Tirmidhi 2572",
+     "steps": [
+      {
+       "recite": "jannah",
+       "count": 3
+      }
+     ]
+    },
+    {
+     "id": "muqallib",
+     "title": "Un cœur ferme",
+     "merit": "Le Prophète ﷺ le disait très souvent.",
+     "source": "Tirmidhi 2140 et 3522",
+     "steps": [
+      {
+       "recite": "muqallib",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "ainni",
+     "title": "Aide-moi à T'adorer",
+     "merit": "Le Prophète ﷺ a conseillé à Mouadh de ne jamais le laisser après chaque prière.",
+     "source": "Abou Daoud 1522",
+     "steps": [
+      {
+       "recite": "ainni",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "huda",
+     "title": "La guidée et la piété",
+     "merit": "Une invocation du Prophète ﷺ.",
+     "source": "Muslim 2721",
+     "steps": [
+      {
+       "recite": "huda",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "ighfir_warham",
+     "title": "Quatre demandes",
+     "merit": "Le Prophète ﷺ l'enseignait à celui qui entrait dans l'islam.",
+     "source": "Muslim 2697",
+     "steps": [
+      {
+       "recite": "ighfir_warham",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "afuw",
+     "title": "Tu aimes pardonner",
+     "merit": "Le Prophète ﷺ l'a enseigné à Aïcha pour la nuit du Destin.",
+     "source": "Ibn Majah 3850 ; Tirmidhi 3513",
+     "steps": [
+      {
+       "recite": "afuw",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "ilm_nafi",
+     "title": "Science, subsistance, bonnes œuvres",
+     "merit": "Le Prophète ﷺ le disait après la prière du Fajr.",
+     "source": "Ibn Majah 925",
+     "steps": [
+      {
+       "recite": "ilm_nafi",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "aslih",
+     "title": "Ma religion, ma vie, mon au-delà",
+     "merit": "Une invocation du Prophète ﷺ qui réunit la religion, l'ici-bas et l'au-delà.",
+     "source": "Muslim 2720",
+     "steps": [
+      {
+       "recite": "aslih",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "taqwa",
+     "title": "Purifie mon âme",
+     "merit": "Extrait d'une invocation du Prophète ﷺ.",
+     "source": "Muslim 2722",
+     "steps": [
+      {
+       "recite": "taqwa",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "zawal",
+     "title": "Garder les bienfaits",
+     "merit": "Une invocation du Prophète ﷺ.",
+     "source": "Muslim 2739",
+     "steps": [
+      {
+       "recite": "zawal",
+       "count": 10
+      }
+     ],
+     "free": true
+    }
+   ]
+  },
+  {
+   "title": "Dans l'épreuve",
+   "items": [
+    {
      "id": "yunus",
      "title": "L'invocation de Younous",
      "merit": "Les mots de Younous dans le ventre du poisson. Allah répond au musulman qui L'invoque ainsi.",
@@ -213,6 +663,110 @@
       {
        "recite": "hasbuna",
        "count": 33
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_ayyub",
+     "title": "L'invocation d'Ayyoub",
+     "merit": "Ayyoub l'a dit dans la maladie, et Allah l'a guéri.",
+     "source": "Coran 21:83",
+     "steps": [
+      {
+       "recite": "q_ayyub",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "q_faqir",
+     "title": "L'invocation de Moussa",
+     "merit": "Moussa l'a dit alors qu'il était seul, loin de chez lui.",
+     "source": "Coran 28:24",
+     "steps": [
+      {
+       "recite": "q_faqir",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "hamm",
+     "title": "Contre les soucis et la tristesse",
+     "merit": "Une invocation que le Prophète ﷺ répétait.",
+     "source": "Bukhari 6369",
+     "steps": [
+      {
+       "recite": "hamm",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "karb",
+     "title": "Dans la détresse",
+     "merit": "Le Prophète ﷺ le disait dans la détresse.",
+     "source": "Bukhari 6346",
+     "steps": [
+      {
+       "recite": "karb",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "hayy_qayyum",
+     "title": "Ô Vivant, par Ta miséricorde",
+     "merit": "Le Prophète ﷺ le disait quand une affaire le préoccupait.",
+     "source": "Tirmidhi 3524",
+     "steps": [
+      {
+       "recite": "hayy_qayyum",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "allahu_rabbi",
+     "title": "Allah est mon Seigneur",
+     "merit": "Le Prophète ﷺ l'a enseigné à Asma bint Oumays pour les moments de détresse.",
+     "source": "Abou Daoud 1525",
+     "steps": [
+      {
+       "recite": "allahu_rabbi",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "rahmataka",
+     "title": "Ne me laisse pas à moi-même",
+     "merit": "Le Prophète ﷺ l'a appelée l'invocation de celui qui est dans la détresse.",
+     "source": "Abou Daoud 5090",
+     "steps": [
+      {
+       "recite": "rahmataka",
+       "count": 10
+      }
+     ],
+     "free": true
+    },
+    {
+     "id": "halal",
+     "title": "Pour les dettes",
+     "merit": "Enseignée par Ali à un homme endetté : Allah aide à rembourser, même si la dette était comme une montagne.",
+     "source": "Tirmidhi 3563",
+     "steps": [
+      {
+       "recite": "halal",
+       "count": 10
       }
      ],
      "free": true
