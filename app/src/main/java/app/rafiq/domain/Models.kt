@@ -61,6 +61,7 @@ data class Settings(
     val adjustments: Map<Prayer, Int> = emptyMap(),
     val hijriOffset: Int = 0,
     val notifications: Map<Prayer, NotificationMode> = emptyMap(),
+    /** Fichier choisi sur le téléphone ; null : l'adhan fourni avec l'application. */
     val adhanUri: String? = null,
     val reminders: Map<Act, ReminderTime?> = emptyMap(),
 ) {
@@ -69,7 +70,7 @@ data class Settings(
         if (act in reminders) reminders[act] else Reminders.default(act, profile)
 
     fun adjustment(p: Prayer) = adjustments[p] ?: 0
-    fun notification(p: Prayer) = notifications[p] ?: NotificationMode.SOUND
+    fun notification(p: Prayer) = notifications[p] ?: NotificationMode.ADHAN
 }
 
 data class PrayerSlot(val prayer: Prayer, val date: LocalDate, val time: Instant)

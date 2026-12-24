@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.rafiq.domain.Place
 import app.rafiq.domain.Act
+import app.rafiq.domain.NotificationMode
 import app.rafiq.domain.Prayer
 import app.rafiq.domain.ReminderTime
 import app.rafiq.domain.Reminders
@@ -75,7 +76,11 @@ class SettingsStore(private val context: Context) {
             place = readPlace(p) ?: d.place,
             adjustments = Prayer.entries.associateWith { p[adjustKey(it)] ?: 0 },
             hijriOffset = p[HIJRI] ?: 0,
-            notifications = Prayer.entries.associateWith { enumOr(p[notifyKey(it)], d.notification(it)) },
+            notifications = Prayer.entries.associateWith {
+                val mode = enumOr(p[notifyKey(it)], d.notification(it))
+                // Avant la version 0.19, l'application n'avait pas d'adhan : « son court » était le réglage de départ, pas un choix.
+                if (mode == NotificationMode.SOUND && p[ADHAN_INCLUDED] != true) NotificationMode.ADHAN else mode
+            },
             adhanUri = p[ADHAN],
             reminders = Reminders.acts.mapNotNull { act ->
                 p[remindKey(act)]?.let { name -> act to ReminderTime.entries.firstOrNull { it.name == name && it.act == act } }
@@ -90,6 +95,7 @@ class SettingsStore(private val context: Context) {
 
     private fun write(p: MutablePreferences, s: Settings) {
         p[ONBOARDED] = s.onboarded
+        p[ADHAN_INCLUDED] = true
         p[PROFILE] = s.profile.name
         p[SCHOOL] = s.school.name
         p[METHOD] = s.method.name
@@ -134,6 +140,7 @@ class SettingsStore(private val context: Context) {
         val READ_SURAH = intPreferencesKey("read_surah")
         val READ_VERSE = intPreferencesKey("read_verse")
         val ADHAN = stringPreferencesKey("adhan_uri")
+        val ADHAN_INCLUDED = booleanPreferencesKey("adhan_included")
         fun adjustKey(p: Prayer) = intPreferencesKey("adjust_${p.name}")
         fun remindKey(a: Act) = stringPreferencesKey("remind_${a.name}")
         fun notifyKey(p: Prayer) = stringPreferencesKey("notify_${p.name}")

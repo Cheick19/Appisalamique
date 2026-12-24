@@ -40,7 +40,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
                 val slot = PrayerSlot(prayer, time.atZone(s.place.zone).toLocalDate(), time)
                 Notifications.announce(
                     context, Notifications.title(context, slot, s), context.getString(R.string.notif_body),
-                    s.notification(prayer), s.adhanUri,
+                    s.notification(prayer), s.adhanUri, prayer,
                 )
             }
         }
