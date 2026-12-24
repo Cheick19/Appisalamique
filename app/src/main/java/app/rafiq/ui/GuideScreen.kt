@@ -263,13 +263,14 @@ fun RecitationBlock(r: Recitation, source: String = r.source, image: String? = n
 ) {
     image?.let { Illustration(it, Modifier.fillMaxWidth().height(110.dp)) }
     Text(r.title, style = MaterialTheme.typography.titleMedium)
-    r.track?.let { ListenButtons(it, r.title) }
-    Text(r.arabic, Modifier.fillMaxWidth(), style = arabic)
+    RecitationSound(r)
+    SpokenText(r.arabic, r.id)
     Text(r.phonetic, style = MaterialTheme.typography.bodyLarge.copy(fontStyle = FontStyle.Italic))
     Text(r.meaning, style = MaterialTheme.typography.bodyMedium)
     r.footnotes?.let { Footnotes(it) }
     r.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     Small(source)
+    LearnButton(r)
 }
 
 private val Rank.label

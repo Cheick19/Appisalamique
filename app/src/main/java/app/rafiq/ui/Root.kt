@@ -15,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -73,8 +75,33 @@ private fun rememberNow(): State<Instant> {
     }
 }
 
+/** L'application, et l'apprentissage d'une invocation, qui s'ouvre par-dessus sans rien perdre de l'écran d'où l'on vient. */
 @Composable
 fun RafiqRoot(model: MainViewModel) {
+    // Fermé, ouvert sur la liste (""), ou sur un texte.
+    var learning by rememberSaveable { mutableStateOf<String?>(null) }
+    val memos by model.textMemos.collectAsStateWithLifecycle()
+    val today = LocalDate.now()
+    val requested by model.requested.collectAsStateWithLifecycle()
+    LaunchedEffect(requested) { if (requested != null) learning = null }
+    val learn = Learn(memos.values.count { it.isDue(today) }) { learning = it.orEmpty() }
+    Box {
+        Box(if (learning == null) Modifier else Modifier.clearAndSetSemantics {}) {
+            CompositionLocalProvider(LocalLearn provides learn) { Screens(model) }
+        }
+        learning?.let { id ->
+            val surahs by model.memos.collectAsStateWithLifecycle()
+            Surface(Modifier.fillMaxSize()) {
+                LearnScreen(
+                    id, memos, surahs, today, model::saveTextMemo, model::removeTextMemo, { model.saveMemo(it) }, { model.removeMemo(it) },
+                ) { learning = null }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Screens(model: MainViewModel) {
     val loaded by model.settings.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize()) {
         val settings = loaded ?: return@Surface

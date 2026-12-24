@@ -44,6 +44,12 @@ data class MemoRow(@PrimaryKey val surah: Int, val verses: Int, val level: Int, 
     fun toMemo() = Memo(surah, verses, level, review?.let(LocalDate::ofEpochDay))
 }
 
+/** Invocation apprise par cœur : [parts] morceaux sus. Suit les mêmes règles qu'une sourate. */
+@Entity
+data class TextMemoRow(@PrimaryKey val text: String, val parts: Int, val level: Int, val review: Long?) {
+    fun toMemo() = Memo(0, parts, level, review?.let(LocalDate::ofEpochDay))
+}
+
 data class MissedCount(val prayer: Prayer, val count: Int)
 
 @Dao
@@ -144,14 +150,23 @@ interface MemoDao {
 
     @Upsert
     suspend fun save(row: MemoRow)
+
+    @Query("SELECT * FROM TextMemoRow")
+    fun texts(): Flow<List<TextMemoRow>>
+
+    @Upsert
+    suspend fun saveText(row: TextMemoRow)
+
+    @Query("DELETE FROM TextMemoRow WHERE text = :text")
+    suspend fun forgetText(text: String)
 }
 
 @Database(
     entities = [
         PrayerLog::class, ActDone::class, Backlog::class, FastLog::class, FastBacklog::class, MemoRow::class,
-        Learned::class, WeekGoal::class,
+        Learned::class, WeekGoal::class, TextMemoRow::class,
     ],
-    version = 4, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3), AutoMigration(3, 4)],
+    version = 5, autoMigrations = [AutoMigration(1, 2), AutoMigration(2, 3), AutoMigration(3, 4), AutoMigration(4, 5)],
 )
 abstract class RafiqDatabase : RoomDatabase() {
     abstract fun journal(): JournalDao

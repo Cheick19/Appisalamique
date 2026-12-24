@@ -55,6 +55,8 @@ import android.os.Looper
 import android.content.IntentFilter
 import android.speech.RecognitionService
 import android.speech.SpeechRecognizer
+import android.speech.tts.TextToSpeech
+import org.robolectric.shadows.ShadowTextToSpeech
 import org.robolectric.shadows.ShadowSpeechRecognizer
 import java.io.File
 import java.time.Duration
@@ -157,6 +159,7 @@ class ScreensTest {
         hajj(theme)
         ui.onNodeWithText("Invocations").performScrollTo().performClick()
         shot("$theme-60-invocations")
+        learn(theme)
         ui.onNodeWithText("Le soir").performClick()
         ui.onNodeWithText("Version courte").performClick()
         waitFor("1 sur 6")
@@ -543,6 +546,76 @@ class ScreensTest {
         waitFor("Écouter ma voix")
         ui.onNodeWithText("Écouter ma voix").performScrollTo()
         shot("$theme-139c-ma-voix")
+    }
+
+    /** Voix du téléphone, morceaux, micro, puis révision d'une invocation. */
+    private fun learn(theme: String) {
+        val speech = ui.activity.rafiq.speech
+        fun engine() = ShadowTextToSpeech.getLastTextToSpeechInstance()
+        fun answer() { shadowOf(engine()).onInitListener.onInit(TextToSpeech.SUCCESS); ui.waitForIdle() }
+        ui.onNodeWithText("Le soir").performClick()
+        ui.onNodeWithText("Version complète").performClick()
+        val pager = ui.onAllNodes(hasScrollToIndexAction()).onLast()
+        pager.performScrollToIndex(5)
+        waitFor("Voix automatique du téléphone", substring = true)
+        val page = ui.onAllNodes(hasText(" sur ", substring = true)).onFirst().fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.Text].first().text
+        // Sans voix arabe, on explique comment l'ajouter.
+        ShadowTextToSpeech.reset()
+        ui.onAllNodes(hasText("Écouter") and hasClickAction()).onFirst().performScrollTo().performClick()
+        answer()
+        waitFor("Votre téléphone n'a pas encore de voix arabe", substring = true)
+        shot("$theme-61-sans-voix")
+        ShadowTextToSpeech.addLanguageAvailability(java.util.Locale.forLanguageTag("ar"))
+        ui.onAllNodes(hasText("Écouter") and hasClickAction()).onFirst().performScrollTo().performClick()
+        answer()
+        assertEquals(1, shadowOf(engine()).spokenTextList.size)
+        // Apprendre s'ouvre par-dessus, et le retour ramène à la même page.
+        ui.onNodeWithText("Apprendre par cœur").performScrollTo().performClick()
+        waitFor("Cacher")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor(page)
+        ui.onNodeWithContentDescription("Retour").performClick()
+
+        ui.onNodeWithText("Apprendre les invocations").performClick()
+        waitFor("Voix automatique du téléphone", substring = true)
+        shot("$theme-62-liste")
+        val title = "La meilleure demande de pardon"
+        ui.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(title))
+        ui.onNodeWithText(title).performClick()
+        waitFor("Morceau 1 sur 5")
+        shot("$theme-63-morceau")
+        val before = shadowOf(engine()).spokenTextList.size
+        ui.onNodeWithText("Écouter ce morceau").performScrollTo().performClick()
+        ui.waitForIdle()
+        assertEquals(before + 3, shadowOf(engine()).spokenTextList.size)
+        ui.onNodeWithText("Un mot sur deux").performScrollTo().performClick()
+        shot("$theme-64-cache")
+        ui.onNodeWithText("Je le sais").performClick()
+        waitFor("Morceau 2 sur 5")
+        ui.onNodeWithText("Je le sais").performClick()
+        waitFor("Récitez les morceaux 1 à 2")
+        repeat(2) { ui.onNodeWithText("Montrer le morceau suivant").performClick() }
+        shot("$theme-65-reciter")
+        ui.onNodeWithText("Morceau suivant").performClick()
+        for (n in 3..5) {
+            waitFor("Morceau $n sur 5")
+            ui.onNodeWithText("Je le sais").performClick()
+            repeat(n) { ui.onNodeWithText("Montrer le morceau suivant").performClick() }
+            if (n < 5) ui.onNodeWithText("Morceau suivant").performClick()
+        }
+        waitFor("Comment était-ce ?")
+        shot("$theme-66-revision")
+        ui.onNodeWithText("Sans erreur").performClick()
+        waitFor("Apprises")
+        shot("$theme-67-apprise")
+        // Un verset renvoie à la récitation de sa sourate, jamais à la voix du téléphone.
+        ui.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Rabbi zidnî ʿilmâ", substring = true))
+        ui.onNode(hasText("Rabbi zidnî ʿilmâ", substring = true)).performClick()
+        waitFor("Ce verset s'écoute dans la récitation", substring = true)
+        assertEquals(0, ui.onAllNodesWithText("Écouter ce morceau").fetchSemanticsNodes().size)
+        shot("$theme-68-verset")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        speech.stop()
     }
 
     private fun memorize(theme: String) {

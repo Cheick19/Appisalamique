@@ -239,6 +239,7 @@ private fun DhikrPaper(frame: Frame, dhikr: Dhikr, paper: Paper, modifier: Modif
                 else {
                     Text(text.arabic, Modifier.fillMaxWidth(), style = if (text.arabic.length > 160) arabic.copy(fontSize = 20.sp, lineHeight = 40.sp) else arabic, textAlign = TextAlign.Center)
                     Text(text.phonetic, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+                    if (!text.isQuran) SpeakIcon(text)
                     Text(text.meaning, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic), textAlign = TextAlign.Center)
                     Text(if (dhikr.isSeries) text.source else dhikr.source ?: text.source, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall)
                 }

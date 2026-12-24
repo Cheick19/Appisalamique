@@ -41,6 +41,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.rafiq.R
@@ -94,6 +95,14 @@ private fun SetList(content: Invocations, padding: PaddingValues, onOpen: (Invoc
     verticalArrangement = Arrangement.spacedBy(14.dp),
 ) {
     if (!content.reviewed) Notice(stringResource(R.string.invocations_unreviewed))
+    val learn = LocalLearn.current
+    Panel {
+        val due = learn.due
+        NavRow(
+            stringResource(R.string.learn_title),
+            if (due > 0) pluralStringResource(R.plurals.learn_due_count, due, due) else stringResource(R.string.learn_summary),
+        ) { learn.open(null) }
+    }
     Panel { content.sets.forEach { NavRow(it.title, it.summary) { onOpen(it) } } }
     Small(stringResource(R.string.guide_sources) + "\n" + content.sources.joinToString("\n"), Modifier.padding(horizontal = 4.dp))
 }
@@ -175,6 +184,10 @@ private fun Pages(items: List<Invocation>, reviewed: Boolean, onDone: () -> Unit
 
 /** Carte d'entrée vers les invocations. */
 @Composable
-fun InvocationsCard(onClick: () -> Unit) = EntryCard(
-    painterResource(R.drawable.ic_dua), stringResource(R.string.invocations), stringResource(R.string.invocations_card), onClick,
-)
+fun InvocationsCard(onClick: () -> Unit) {
+    val due = LocalLearn.current.due
+    EntryCard(
+        painterResource(R.drawable.ic_dua), stringResource(R.string.invocations),
+        if (due > 0) pluralStringResource(R.plurals.learn_due_count, due, due) else stringResource(R.string.invocations_card), onClick,
+    )
+}

@@ -95,6 +95,8 @@ object WordMatcher {
                 SMALL_YEH, SMALL_HIGH_YEH -> add(Letter("ي", optional = true))
                 in 'ا'..'غ', in 'ف'..'ي' -> {
                     add(Letter(c.toString()))
+                    // « السموات » s'écrit « السماوات » en arabe courant.
+                    if (c == 'م' && "سموات" in plain(word)) add(Letter("ا", optional = true))
                     if (c == 'ل' && SHADDA in marks) add(Letter("ل", optional = true))
                 }
             }

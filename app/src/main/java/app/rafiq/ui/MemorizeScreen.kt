@@ -1,6 +1,7 @@
 package app.rafiq.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -141,24 +142,55 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun MemoSurah(
     quran: Quran, surah: Surah, memo: Memo, today: LocalDate, onSave: (Memo) -> Unit, onForget: () -> Unit, onBack: () -> Unit,
 ) {
-    val whole = memo.verses >= surah.verseCount
-    var verse by rememberSaveable { mutableIntStateOf(if (whole) 1 else memo.verses + 1) }
-    // Nombre de versets à réciter d'affilée ; 0 : on apprend le verset affiché.
-    var reciting by rememberSaveable { mutableIntStateOf(if (whole) surah.verseCount else 0) }
-    var forgetting by remember { mutableStateOf(false) }
-    BackHandler(onBack = onBack)
     val playback = LocalContext.current.rafiq.playback
     DisposableEffect(surah.id) { onDispose { playback.stopAll(surah.track.id) } }
+    val verses = remember(surah.id) { quran.verses(surah.id) }
+    MemoFlow(surah.name, Wording.SURAH, verses.list, memo, today, onSave, onForget, onBack, basmala = verses.basmala, fatiha = surah.id == 1) { verse, modifier ->
+        LearnVerse(quran, surah, verse, modifier)
+    }
+}
+
+/** Les mots de l'écran, selon qu'on apprend une sourate ou une invocation. */
+internal enum class Wording(
+    @StringRes val forget: Int, @StringRes val next: Int, @StringRes val recite: Int, @StringRes val reciteAll: Int,
+    @StringRes val how: Int, @StringRes val showNext: Int, @StringRes val backTo: Int, @StringRes val again: Int,
+) {
+    SURAH(
+        R.string.memo_forget, R.string.memo_next_verse, R.string.memo_recite, R.string.memo_recite_all,
+        R.string.memo_recite_d, R.string.memo_show_next, R.string.memo_back_to, R.string.memo_relearn,
+    ),
+    INVOCATION(
+        R.string.learn_forget, R.string.learn_next, R.string.learn_recite, R.string.learn_recite_all,
+        R.string.learn_recite_d, R.string.learn_show_next, R.string.learn_back_to, R.string.learn_again,
+    ),
+}
+
+/**
+ * Apprendre [lines] l'une après l'autre avec [learn], relier chaque nouvelle aux précédentes, puis réviser l'ensemble.
+ * [under] : phonétique de chaque ligne, s'il y en a une.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun MemoFlow(
+    title: String, wording: Wording, lines: List<String>, memo: Memo, today: LocalDate, onSave: (Memo) -> Unit, onForget: () -> Unit,
+    onBack: () -> Unit, basmala: String? = null, fatiha: Boolean = false, under: List<String>? = null, learn: @Composable (Int, Modifier) -> Unit,
+) {
+    val total = lines.size
+    val whole = memo.verses >= total
+    var verse by rememberSaveable { mutableIntStateOf(if (whole) 1 else memo.verses + 1) }
+    // Nombre de versets à réciter d'affilée ; 0 : on apprend le verset affiché.
+    var reciting by rememberSaveable { mutableIntStateOf(if (whole) total else 0) }
+    var forgetting by remember { mutableStateOf(false) }
+    BackHandler(onBack = onBack)
 
     if (forgetting) AlertDialog(
         onDismissRequest = { forgetting = false },
-        title = { Text(stringResource(R.string.memo_forget)) },
-        text = { Text(stringResource(R.string.memo_forget_d, surah.name)) },
+        title = { Text(stringResource(wording.forget)) },
+        text = { Text(stringResource(R.string.memo_forget_d, title)) },
         confirmButton = { TextButton(onForget) { Text(stringResource(R.string.memo_forget_yes)) } },
         dismissButton = { TextButton({ forgetting = false }) { Text(stringResource(R.string.cancel)) } },
     )
@@ -166,22 +198,22 @@ private fun MemoSurah(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(surah.name) },
+                title = { Text(title) },
                 navigationIcon = { IconButton(onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
                 actions = {
-                    if (memo.verses > 0) IconButton({ forgetting = true }) { Icon(Icons.Default.Delete, stringResource(R.string.memo_forget)) }
+                    if (memo.verses > 0) IconButton({ forgetting = true }) { Icon(Icons.Default.Delete, stringResource(wording.forget)) }
                 },
             )
         },
         bottomBar = {
             if (reciting == 0) PagerButtons(
                 previous = if (verse > 1) ({ verse-- }) else null,
-                label = stringResource(if (verse > memo.verses) R.string.memo_know else R.string.memo_next_verse),
+                label = stringResource(if (verse > memo.verses) R.string.memo_know else wording.next),
             ) {
                 val new = verse > memo.verses
-                onSave(memo.learned(verse, surah.verseCount, today))
+                onSave(memo.learned(verse, total, today))
                 when {
-                    verse == surah.verseCount -> reciting = verse
+                    verse == total -> reciting = verse
                     // Relier chaque nouveau verset aux précédents.
                     new && verse > 1 -> reciting = verse
                     else -> verse++
@@ -190,10 +222,10 @@ private fun MemoSurah(
         },
     ) { padding ->
         val modifier = Modifier.padding(padding)
-        if (reciting == 0) key(verse) { LearnVerse(quran, surah, verse, modifier) }
+        if (reciting == 0) key(verse) { learn(verse, modifier) }
         else key(reciting) {
             Recite(
-                quran, surah, reciting, memo, today, modifier,
+                wording, lines, basmala, fatiha, under, reciting, memo, today, modifier,
                 onContinue = { reciting = 0; verse++ },
                 onAgain = { reciting = 0; if (whole) verse = 1 },
                 onRecall = { onSave(memo.recited(it, today)); onBack() },
@@ -202,7 +234,7 @@ private fun MemoSurah(
     }
 }
 
-private enum class Hide(val label: Int) { NONE(R.string.memo_see), HALF(R.string.memo_half), ALL(R.string.memo_hidden) }
+internal enum class Hide(val label: Int) { NONE(R.string.memo_see), HALF(R.string.memo_half), ALL(R.string.memo_hidden) }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -247,36 +279,31 @@ private fun VerseListening(quran: Quran, surah: Surah, verse: Int) {
         ListenButtons(surah.track, surah.name)
         return
     }
-    val playback = app.playback
     var times by rememberSaveable { mutableIntStateOf(3) }
-    val title = stringResource(R.string.plan_place, surah.name, verse)
-    val id = playback.clipId(state.uri, verse, times)
-    val playing = playback.current == id && playback.playing
-    DisposableEffect(id) { onDispose { playback.stop(id) } }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Button({ playback.toggleClip(id, title, clip, times) }) {
-            if (playing) Icon(painterResource(R.drawable.ic_pause), null) else Icon(Icons.Default.PlayArrow, null)
-            Text(stringResource(if (playing) R.string.pause else R.string.memo_listen), Modifier.padding(start = 8.dp))
-        }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(1, 3, 10).forEach { n -> FilterChip(times == n, { times = n }, { Text(pluralStringResource(R.plurals.times, n, n)) }) }
-            SpeedButton()
-        }
-        if (playback.current == id && playback.failed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
+        ClipButton(state.uri, stringResource(R.string.plan_place, surah.name, verse), verse, clip, times)
+        TimesChips(times) { times = it }
     }
+}
+
+/** Nombre de répétitions et vitesse. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun TimesChips(times: Int, onTimes: (Int) -> Unit) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    listOf(1, 3, 10).forEach { n -> FilterChip(times == n, { onTimes(n) }, { Text(pluralStringResource(R.plurals.times, n, n)) }) }
+    SpeedButton()
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Recite(
-    quran: Quran, surah: Surah, count: Int, memo: Memo, today: LocalDate, modifier: Modifier,
+    wording: Wording, lines: List<String>, basmala: String?, fatiha: Boolean, under: List<String>?, count: Int, memo: Memo, today: LocalDate, modifier: Modifier,
     onContinue: () -> Unit, onAgain: () -> Unit, onRecall: (Recall) -> Unit,
 ) {
-    val verses = remember(surah.id) { quran.verses(surah.id) }
-    val whole = count == surah.verseCount
+    val whole = count == lines.size
     var shown by rememberSaveable { mutableIntStateOf(0) }
     val list = rememberLazyListState()
-    val recital = remember(surah.id, count) { Recital(verses.list.take(count), fatiha = surah.id == 1) }
+    val recital = remember(lines, count) { Recital(lines.take(count), fatiha) }
     var marks by rememberSaveable { mutableStateOf(recital.nothing) }
     val microphone = rememberMicrophone()
     val voice = microphone.voice
@@ -306,18 +333,20 @@ private fun Recite(
             item {
                 Column(Modifier.padding(bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
-                        if (whole) stringResource(R.string.memo_recite_all) else stringResource(R.string.memo_recite, count),
+                        if (whole) stringResource(wording.reciteAll) else stringResource(wording.recite, count),
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    Text(stringResource(R.string.memo_recite_d), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(wording.how), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Small(stringResource(R.string.voice_limits_short))
-                    verses.basmala?.let { Basmala(it) }
+                    basmala?.let { Basmala(it) }
                 }
             }
-            itemsIndexed(verses.list.take(count)) { i, text ->
+            itemsIndexed(lines.take(count)) { i, text ->
                 val said = progress.substring(recital.starts[i], recital.starts[i + 1])
-                if (said.all { it == '?' }) HiddenVerse(text, i + 1, if (i < shown) Hide.NONE else Hide.ALL) { shown = i + 1 }
-                else RecitedVerse(text, i + 1, said, i < shown)
+                val number = (i + 1).takeIf { wording == Wording.SURAH }
+                if (said.all { it == '?' }) HiddenVerse(text, number, if (i < shown) Hide.NONE else Hide.ALL) { shown = i + 1 }
+                else RecitedVerse(text, number, said, i < shown)
+                if (i < shown) under?.let { Phonetic(it[i]) }
             }
         }
         Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
@@ -331,9 +360,9 @@ private fun Recite(
                     listening -> Button(voice::stop, Modifier.fillMaxWidth()) { Text(stringResource(R.string.voice_stop_mic)) }
                     shown < count -> {
                         MicButton(if ('1' in marks || '0' in marks) R.string.voice_continue else R.string.voice_recite, ::recite)
-                        OutlinedButton({ shown++ }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.memo_show_next)) }
+                        OutlinedButton({ shown++ }, Modifier.fillMaxWidth()) { Text(stringResource(wording.showNext)) }
                     }
-                    !whole -> Button(onContinue, Modifier.fillMaxWidth()) { Text(stringResource(R.string.memo_next_verse)) }
+                    !whole -> Button(onContinue, Modifier.fillMaxWidth()) { Text(stringResource(wording.next)) }
                     else -> {
                         Text(stringResource(R.string.memo_how), style = MaterialTheme.typography.titleMedium)
                         RecallButton(R.string.memo_good, memo, Recall.GOOD, today, onRecall)
@@ -343,7 +372,7 @@ private fun Recite(
                 }
                 if (!listening) FlowRow(Modifier.fillMaxWidth(), Arrangement.Center) {
                     TextButton(onAgain) {
-                        Text(if (whole) stringResource(R.string.memo_relearn) else stringResource(R.string.memo_back_to, count))
+                        Text(if (whole) stringResource(wording.again) else stringResource(wording.backTo, count))
                     }
                     if (marks != recital.nothing || shown == count) TextButton({ marks = recital.nothing; shown = 0; recite() }) {
                         Text(stringResource(R.string.voice_restart))
@@ -390,11 +419,11 @@ private fun Basmala(text: String) =
 
 /** Le texte reste entier : seuls des mots sont masqués à l'écran, et un toucher les montre. */
 @Composable
-private fun HiddenVerse(verse: String, number: Int, hide: Hide, onShow: () -> Unit) {
+internal fun HiddenVerse(verse: String, number: Int?, hide: Hide, onShow: () -> Unit) {
     val cover = MaterialTheme.colorScheme.surfaceContainerHighest
-    val description = stringResource(R.string.memo_hidden_verse, number)
+    val description = if (number == null) stringResource(R.string.learn_hidden) else stringResource(R.string.memo_hidden_verse, number)
     Text(
-        remember(verse, number, hide, cover) { masked(verseText(verse, number), hide, cover) },
+        remember(verse, number, hide, cover) { masked(number?.let { verseText(verse, it) } ?: verse, hide, cover, numbered = number != null) },
         Modifier.fillMaxWidth().then(
             if (hide == Hide.NONE) Modifier
             else Modifier.clickable(onClick = onShow).clearAndSetSemantics {
@@ -408,16 +437,17 @@ private fun HiddenVerse(verse: String, number: Int, hide: Hide, onShow: () -> Un
 
 /** Verset récité au micro : [said] a un signe par mot, comme dans [Recital]. */
 @Composable
-private fun RecitedVerse(verse: String, number: Int, said: String, shown: Boolean) {
+private fun RecitedVerse(verse: String, number: Int?, said: String, shown: Boolean) {
     val scheme = MaterialTheme.colorScheme
     val missed = said.count { it == '0' }
-    val description = stringResource(R.string.voice_verse_state, number, said.count { it == '1' }, said.length)
+    val good = said.count { it == '1' }
+    val description = if (number == null) stringResource(R.string.learn_state, good, said.length) else stringResource(R.string.voice_verse_state, number, good, said.length)
     Text(
         buildAnnotatedString {
-            val text = verseText(verse, number)
+            val text = number?.let { verseText(verse, it) } ?: verse
             append(text)
             var rank = -1
-            word.findAll(text).toList().dropLast(1).forEach { m ->
+            word.findAll(text).toList().dropLast(if (number == null) 0 else 1).forEach { m ->
                 if (m.value.any { it.isLetter() }) rank++
                 val style = when (said[rank.coerceAtLeast(0)]) {
                     '0' -> SpanStyle(scheme.onErrorContainer, background = scheme.errorContainer)
@@ -435,12 +465,12 @@ private fun RecitedVerse(verse: String, number: Int, said: String, shown: Boolea
 
 private val word = Regex("[^ \u00A0]+")
 
-private fun masked(text: String, hide: Hide, cover: Color): AnnotatedString = buildAnnotatedString {
+internal fun masked(text: String, hide: Hide, cover: Color, numbered: Boolean): AnnotatedString = buildAnnotatedString {
     append(text)
     if (hide == Hide.NONE) return@buildAnnotatedString
-    // Le dernier « mot » est le numéro du verset ; un signe de pause isolé suit le mot qui le précède.
+    // S'il est [numbered], le dernier « mot » est le numéro du verset ; un signe de pause isolé suit le mot qui le précède.
     var rank = -1
-    word.findAll(text).toList().dropLast(1).forEach { m ->
+    word.findAll(text).toList().dropLast(if (numbered) 1 else 0).forEach { m ->
         if (m.value.any { it.isLetter() }) rank++
         if (hide == Hide.ALL || rank % 2 == 1) addStyle(SpanStyle(Color.Transparent, background = cover), m.range.first, m.range.last + 1)
     }

@@ -558,4 +558,35 @@
         <item>dhou al-qi\'da</item>
         <item>dhou al-hijja</item>
     </string-array>
+    <!-- Apprendre les invocations -->
+    <string name="learn_title">Apprendre les invocations</string>
+    <string name="learn_summary">Écouter, répéter, retenir morceau par morceau</string>
+    <string name="learn_intro">Choisissez une invocation. Vous l\'écoutez et la répétez par petits morceaux, puis vous la récitez en entier. L\'application vous propose ensuite de la réviser.</string>
+    <string name="learn_by_heart">Apprendre par cœur</string>
+    <string name="learn_other">Dans la prière et ailleurs</string>
+    <string name="learn_due_d">Récitez-la de mémoire</string>
+    <plurals name="learn_due_count"><item quantity="one">%1$d invocation à réviser</item><item quantity="other">%1$d invocations à réviser</item></plurals>
+    <string name="learn_progress">Morceaux appris : %1$d sur %2$d</string>
+    <string name="learn_part">Morceau %1$d sur %2$d</string>
+    <string name="learn_listen">Écouter ce morceau</string>
+    <string name="learn_meaning">Le sens de l\'invocation entière</string>
+    <string name="learn_phone_voice">Écouter (voix du téléphone)</string>
+    <string name="learn_voice_note">Voix automatique du téléphone, pas un récitateur : elle aide à apprendre les mots, mais peut se tromper. Le Coran, lui, est toujours lu par un récitateur.</string>
+    <string name="learn_voice_failed">La voix du téléphone n\'a pas pu lire ce texte. Vérifiez la connexion et réessayez.</string>
+    <string name="learn_no_arabic">Votre téléphone n\'a pas encore de voix arabe. Vous pouvez l\'ajouter gratuitement, puis revenir ici.</string>
+    <string name="learn_install">Ajouter la voix arabe</string>
+    <string name="learn_verse_download">Ce verset s\'écoute dans la récitation de la sourate %1$s, à télécharger une seule fois.</string>
+    <string name="learn_whole_verse">Un passage du Coran s\'écoute en entier.</string>
+    <string name="learn_word_hint">Récitez tout le morceau, ou touchez un mot pour ne dire que lui.</string>
+    <string name="learn_limits">Le téléphone reconnaît les mots, pas les fautes fines de prononciation, et peut se tromper dans les deux sens. Dès que possible, récitez devant une personne qui sait.</string>
+    <string name="learn_hidden">Texte caché. Touchez pour le montrer</string>
+    <string name="learn_state">%1$d mots reconnus sur %2$d</string>
+    <string name="learn_forget">Retirer cette invocation</string>
+    <string name="learn_next">Morceau suivant</string>
+    <string name="learn_recite">Récitez les morceaux 1 à %1$d</string>
+    <string name="learn_recite_all">Récitez toute l\'invocation</string>
+    <string name="learn_recite_d">De mémoire et à voix haute. Au micro, les mots reconnus se découvrent, les autres passent en rouge. Sans micro, montrez chaque morceau pour vérifier.</string>
+    <string name="learn_show_next">Montrer le morceau suivant</string>
+    <string name="learn_back_to">Revoir le morceau %1$d</string>
+    <string name="learn_again">Revoir morceau par morceau</string>
 </resources>

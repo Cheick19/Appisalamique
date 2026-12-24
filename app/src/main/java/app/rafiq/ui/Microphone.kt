@@ -46,7 +46,8 @@ fun rememberMicrophone(): Microphone {
     DisposableEffect(voice) { onDispose { voice.release() } }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { voice.stop() }
     // Le micro entendrait le récitateur et validerait sa voix.
-    LaunchedEffect(playback.playing) { if (playback.playing) voice.stop() }
+    val speech = context.rafiq.speech
+    LaunchedEffect(playback.playing, speech.current) { if (playback.playing || speech.current != null) voice.stop() }
 
     val choices = remember { context.getSharedPreferences("voix", Context.MODE_PRIVATE) }
     var asking by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -60,6 +61,7 @@ fun rememberMicrophone(): Microphone {
 
     fun authorize(action: () -> Unit) {
         playback.pause()
+        speech.stop()
         granted = null
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) action()
         else { waiting = action; permission.launch(Manifest.permission.RECORD_AUDIO) }

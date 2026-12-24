@@ -10,6 +10,7 @@ import app.rafiq.data.FastLog
 import app.rafiq.data.FastStatus
 import app.rafiq.data.Learned
 import app.rafiq.data.MemoRow
+import app.rafiq.data.TextMemoRow
 import app.rafiq.data.PrayerLog
 import app.rafiq.data.PrayerStatus
 import app.rafiq.data.Progress
@@ -127,6 +128,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun removeMemo(surah: Int) = viewModelScope.launch { weeks.forgetMemo(surah) }
+
+    /** Invocations apprises, par texte. */
+    val textMemos = memoTable.texts().map { rows ->
+        rows.associate { it.text to it.toMemo() }
+    }.stateIn(viewModelScope, whileVisible, emptyMap())
+
+    fun saveTextMemo(text: String, m: Memo) = viewModelScope.launch {
+        memoTable.saveText(TextMemoRow(text, m.verses, m.level, m.review?.toEpochDay()))
+    }
+
+    fun removeTextMemo(text: String) = viewModelScope.launch { memoTable.forgetText(text) }
 
     fun week(start: LocalDate) = weeks.week(start)
 

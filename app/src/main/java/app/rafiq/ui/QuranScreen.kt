@@ -80,6 +80,7 @@ import app.rafiq.audio.Timings
 import app.rafiq.data.Quran
 import app.rafiq.data.Surah
 import app.rafiq.data.Track
+import app.rafiq.data.VersePlace
 import app.rafiq.rafiq
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -448,6 +449,47 @@ fun ListenButtons(track: Track, title: String) {
         is AudioState.Ready -> ListenButtons(state.uri, title)
         else -> DownloadPrompt(track, title, audio)
     }
+}
+
+/** Un ou plusieurs versets, pris dans la récitation de leur sourate une fois celle-ci téléchargée. */
+@Composable
+fun ListenVerses(from: VersePlace, last: Int, times: Int = 1) {
+    val quran = rememberQuran() ?: return
+    val app = LocalContext.current.rafiq
+    val surah = quran.surah(from.surah)
+    val audio = rememberAudio(surah.track)
+    val ready = audio.state as? AudioState.Ready
+    if (ready == null) {
+        if (audio.state is AudioState.Missing) Small(stringResource(R.string.learn_verse_download, surah.name))
+        DownloadPrompt(surah.track, surah.name, audio)
+        return
+    }
+    var searching by remember(ready.uri) { mutableStateOf(true) }
+    val timings by produceState<Timings?>(null, ready.uri) {
+        value = withContext(Dispatchers.IO) { app.verseTimings.of(quran, from.surah, ready) }
+        searching = false
+    }
+    val known = timings
+    if (known == null) {
+        if (searching) Small(stringResource(R.string.timing_searching)) else ListenButtons(ready.uri, surah.name)
+        return
+    }
+    if (!known.exact) Small(stringResource(R.string.timing_near))
+    ClipButton(ready.uri, stringResource(R.string.plan_place, surah.name, from.verse), from.verse, known.verses[from.verse - 1].first..known.verses[last - 1].last, times)
+}
+
+/** Bouton d'écoute d'un seul passage de l'enregistrement [uri]. */
+@Composable
+fun ClipButton(uri: String, title: String, verse: Int, clip: LongRange, times: Int) {
+    val playback = LocalContext.current.rafiq.playback
+    val id = playback.clipId(uri, verse, times)
+    val playing = playback.current == id && playback.playing
+    DisposableEffect(id) { onDispose { playback.stop(id) } }
+    Button({ playback.toggleClip(id, title, clip, times) }) {
+        if (playing) Icon(painterResource(R.drawable.ic_pause), null) else Icon(Icons.Default.PlayArrow, null)
+        Text(stringResource(if (playing) R.string.pause else R.string.memo_listen), Modifier.padding(start = 8.dp))
+    }
+    if (playback.current == id && playback.failed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
 }
 
 @Composable

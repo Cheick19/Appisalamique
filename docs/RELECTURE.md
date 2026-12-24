@@ -221,3 +221,9 @@ Enregistrement `res/raw/adhan.mp3` (Aaqib Azeez, CC0), douze phrases comptées s
 1. la récitation et la prononciation, par une écoute complète ;
 2. la forme : quatre takbirs au début, alors que l'usage malikite en dit deux et répète les deux attestations ;
 3. le Fajr : la phrase « as-salâtu khayrun mina n-nawm » manque, l'application le dit dans les réglages.
+
+## Apprendre les invocations
+
+1. **La voix** : faute d'enregistrements libres vérifiés, les invocations hors Coran sont lues par la voix arabe du téléphone, annoncée comme automatique. Le Coran ne passe jamais par elle. À dire : est-ce acceptable pour des invocations, en attendant un récitateur ? La qualité change d'un téléphone à l'autre ; elle n'a pas été écoutée.
+2. **L'arrêt** : avant une ponctuation, la dernière voyelle n'est pas prononcée (« qadîr »). C'est `Speech.spokenForm` ; le texte affiché ne change pas.
+3. **Le découpage** : 55 textes sont coupés en morceaux (`parts` dans `textes.json`, produit par `tools/morceaux.py`, `--voir` pour les lire). Vérifier qu'aucune coupure ne trompe sur le sens, surtout dans les versets longs.

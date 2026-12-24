@@ -17,7 +17,15 @@
     "note": "Dans la prière obligatoire, les malikites commencent par « al-hamdu lillâh », sans dire la basmala. Au Maghreb et en Afrique de l'Ouest, on lit souvent selon Warsh : « maliki » au lieu de « mâliki ». Le texte affiché suit la lecture de Hafs.",
     "source": "Coran, sourate 1. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "surah": 1,
-    "footnotes": "Verset 2\n[1] Littéralement : des mondes, c’est-à-dire, expliquent les exégètes, le Seigneur de tout ce qui existe en dehors du Créateur, d’où notre traduction.\nVerset 7\n[1] Littéralement : ceux qui ont attiré sur eux la colère d’Allah. Et ce, pour avoir sciemment tourné le dos à la vérité.\n[2] Ceux qui, par ignorance, se sont détournés du droit chemin."
+    "footnotes": "Verset 2\n[1] Littéralement : des mondes, c’est-à-dire, expliquent les exégètes, le Seigneur de tout ce qui existe en dehors du Créateur, d’où notre traduction.\nVerset 7\n[1] Littéralement : ceux qui ont attiré sur eux la colère d’Allah. Et ce, pour avoir sciemment tourné le dos à la vérité.\n[2] Ceux qui, par ignorance, se sont détournés du droit chemin.",
+    "parts": [
+      [5, 4],
+      [3, 2],
+      [4, 3],
+      [5, 5],
+      [4, 3],
+      [9, 10]
+    ]
   },
   {
     "id": "ikhlas",
@@ -27,7 +35,13 @@
     "meaning": "Dis : « Allah est la seule et unique divinité.\nAllah est le Maître dont nul ne peut se passer[1].\nIl n’a pas engendré, ni été Lui-même engendré.\nEt nul dans Sa création n’est à même de L’égaler. »",
     "source": "Coran, sourate 112. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "surah": 112,
-    "footnotes": "Verset 2\n[1] Celui vers lequel se tournent toutes les créatures afin qu’Il réponde à leurs besoins."
+    "footnotes": "Verset 2\n[1] Celui vers lequel se tournent toutes les créatures afin qu’Il réponde à leurs besoins.",
+    "parts": [
+      [5, 4],
+      [3, 2],
+      [5, 5],
+      [5, 6]
+    ]
   },
   {
     "id": "kawthar",
@@ -37,7 +51,12 @@
     "meaning": "Nous t’avons, en vérité, accordé d’immenses faveurs[1].\nAccomplis donc la prière et le sacrifice pour ton Seigneur !\nC’est celui qui te voue de la haine qui sera sans postérité[1].",
     "source": "Coran, sourate 108. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "surah": 108,
-    "footnotes": "Verset 1\n[1] En particulier un fleuve du Paradis appelé Al-Kawthar.\nVerset 3\n[1] Et ne connaîtra aucun bien."
+    "footnotes": "Verset 1\n[1] En particulier un fleuve du Paradis appelé Al-Kawthar.\nVerset 3\n[1] Et ne connaîtra aucun bien.",
+    "parts": [
+      [4, 3],
+      [4, 3],
+      [4, 4]
+    ]
   },
   {
     "id": "asr",
@@ -46,7 +65,12 @@
     "phonetic": "Wa l-ʿasr. Inna l-insâna la-fî khusr. Illâ l-ladhîna âmanû wa ʿamilû s-sâlihâti wa tawâsaw bi l-haqqi wa tawâsaw bi s-sabr.",
     "meaning": "Par le Temps !\nL’homme, en vérité, court à sa perte,\nà l’exception de ceux qui croient, font le bien, se recommandent mutuellement la vraie foi et se recommandent mutuellement la constance.",
     "source": "Coran, sourate 103. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
-    "surah": 103
+    "surah": 103,
+    "parts": [
+      [2, 2],
+      [5, 4],
+      [9, 14]
+    ]
   },
   {
     "id": "falaq",
@@ -56,7 +80,14 @@
     "meaning": "Dis : « J’implore la protection du Seigneur de l’aube,\ncontre le mal qui se trouve dans ce qu’Il a créé,\ncontre le mal de la nuit qui étend son obscurité,\ncontre le charme maléfique de tous les sorciers[1],\ncontre l’envieux qui donne libre cours à sa méchanceté. »",
     "source": "Coran, sourate 113. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "surah": 113,
-    "footnotes": "Verset 4\n[1] Littéralement : contre le mal des sorcières qui soufflent dans les nœuds."
+    "footnotes": "Verset 4\n[1] Littéralement : contre le mal des sorcières qui soufflent dans les nœuds.",
+    "parts": [
+      [5, 4],
+      [5, 4],
+      [6, 6],
+      [6, 6],
+      [5, 6]
+    ]
   },
   {
     "id": "nas",
@@ -66,7 +97,15 @@
     "meaning": "Dis : « J’implore la protection du Seigneur des hommes,\nMaître des hommes,\nDieu des hommes,\ncontre le mal du démon qui se dérobe[1] ou s’insinue chez l’homme[2],\nsoufflant d’insidieuses pensées dans le cœur des hommes,\nqu’il soit du nombre des djinns ou du nombre des hommes. »",
     "source": "Coran, sourate 114. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "surah": 114,
-    "footnotes": "Verset 4\n[1] Lorsque l’homme se souvient de son Seigneur et invoque Son nom.\n[2] Lorsque l’homme se montre insouciant et oublie son Seigneur."
+    "footnotes": "Verset 4\n[1] Lorsque l’homme se souvient de son Seigneur et invoque Son nom.\n[2] Lorsque l’homme se montre insouciant et oublie son Seigneur.",
+    "parts": [
+      [5, 4],
+      [3, 2],
+      [3, 2],
+      [5, 4],
+      [6, 5],
+      [3, 4]
+    ]
   },
   {
     "id": "ruku",
@@ -121,7 +160,15 @@
     "meaning": "Ô Allah, nous implorons Ton aide et Ton pardon, nous croyons en Toi et nous plaçons notre confiance en Toi. Nous nous soumettons à Toi, nous nous détachons de celui qui Te renie et nous le délaissons. Ô Allah, c'est Toi que nous adorons, pour Toi que nous prions et nous prosternons, vers Toi que nous nous empressons. Nous espérons Ta miséricorde et craignons Ton châtiment sévère ; Ton châtiment atteindra les mécréants.",
     "note": "Il existe une version un peu plus longue, donnée par la Achmawiyya. Sans le qounout, la prière reste valable.",
     "source": "Risala 10.02",
-    "image": "stand"
+    "image": "stand",
+    "parts": [
+      [8, 11],
+      [6, 9],
+      [6, 8],
+      [3, 5],
+      [5, 6],
+      [4, 5]
+    ]
   },
   {
     "id": "tashahhud",
@@ -130,7 +177,14 @@
     "phonetic": "At-tahiyyâtu lillâh, az-zâkiyâtu lillâh, at-tayyibâtu s-salawâtu lillâh. As-salâmu ʿalayka ayyuhâ n-nabiyyu wa rahmatu llâhi wa barakâtuh. As-salâmu ʿalaynâ wa ʿalâ ʿibâdi llâhi s-sâlihîn. Ash-hadu an lâ ilâha illa llâhu wahdahû lâ sharîka lah, wa ash-hadu anna Muhammadan ʿabduhû wa rasûluh.",
     "meaning": "Les salutations sont à Allah, les œuvres pures sont à Allah, les bonnes paroles et les prières sont à Allah. Que la paix soit sur toi, ô Prophète, ainsi que la miséricorde d'Allah et Ses bénédictions. Que la paix soit sur nous et sur les pieux serviteurs d'Allah. J'atteste qu'il n'y a de divinité qu'Allah, Seul, sans associé, et j'atteste que Muhammad est Son serviteur et Son messager.",
     "note": "C'est la formule que ʿUmar enseignait (Muwatta 203) ; « wahdahû lâ sharîka lah » vient de la Risala.",
-    "source": "Risala 10.03"
+    "source": "Risala 10.03",
+    "parts": [
+      [7, 7],
+      [7, 9],
+      [6, 7],
+      [10, 10],
+      [5, 7]
+    ]
   },
   {
     "id": "salat_nabi",
@@ -140,7 +194,14 @@
     "meaning": "Ô Allah, prie sur Muhammad et sur la famille de Muhammad comme Tu as prié sur la famille d'Ibrahim, et bénis Muhammad et la famille de Muhammad comme Tu as béni la famille d'Ibrahim parmi les mondes. Tu es digne de louange et de gloire.",
     "note": "La Risala donne aussi une version plus longue.",
     "source": "Muslim 405",
-    "image": "index"
+    "image": "index",
+    "parts": [
+      [7, 8],
+      [5, 5],
+      [6, 8],
+      [7, 7],
+      [3, 3]
+    ]
   },
   {
     "id": "salam",
@@ -157,7 +218,12 @@
     "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
     "phonetic": "Ash-hadu an lâ ilâha illa llâhu wahdahû lâ sharîka lah, wa ash-hadu anna Muhammadan ʿabduhû wa rasûluh. Allâhumma jʿalnî mina t-tawwâbîna wa jʿalnî mina l-mutatahhirîn.",
     "meaning": "J'atteste qu'il n'y a de divinité qu'Allah, Seul, sans associé, et j'atteste que Muhammad est Son serviteur et Son messager. Ô Allah, fais que je sois de ceux qui se repentent et de ceux qui se purifient.",
-    "source": "Risala 4.05 ; Tirmidhi 55"
+    "source": "Risala 4.05 ; Tirmidhi 55",
+    "parts": [
+      [10, 10],
+      [5, 7],
+      [7, 8]
+    ]
   },
   {
     "id": "kursi",
@@ -168,7 +234,17 @@
     "source": "Coran, sourate 2, verset 255. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "audio": "transcoded/8/88/Throne_Verse_(Al-Baqara,_verse_255).mp3/Throne_Verse_(Al-Baqara,_verse_255).mp3.ogg",
     "megabytes": 2,
-    "footnotes": "Verset 255\n[1] Qui règne en Maître absolu sur la Création et dont dépendent toutes les créatures qui ont besoin de Lui pour vivre et subsister, tandis que Lui-même peut se passer d’elles.\n[2] Littéralement : Il sait ce qui se trouve devant eux comme ce qui se trouve derrière eux.\n[3] Son Repose-Pied, selon nombre d’exégètes, Son Trône, selon d’autres."
+    "footnotes": "Verset 255\n[1] Qui règne en Maître absolu sur la Création et dont dépendent toutes les créatures qui ont besoin de Lui pour vivre et subsister, tandis que Lui-même peut se passer d’elles.\n[2] Littéralement : Il sait ce qui se trouve devant eux comme ce qui se trouve derrière eux.\n[3] Son Repose-Pied, selon nombre d’exégètes, Son Trône, selon d’autres.",
+    "parts": [
+      [7, 7],
+      [5, 6],
+      [7, 8],
+      [7, 7],
+      [6, 7],
+      [8, 9],
+      [7, 9],
+      [3, 4]
+    ]
   },
   {
     "id": "baqara_fin",
@@ -179,7 +255,20 @@
     "source": "Coran, sourate 2, versets 285 et 286. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
     "audio": "transcoded/2/2a/Al-Baqarah_verses_285-286.mp3/Al-Baqarah_verses_285-286.mp3.ogg",
     "megabytes": 1,
-    "footnotes": "Verset 286\n[1] Nul ne devra rendre compte de ses mauvaises pensées. Ce verset abroge en effet, selon nombre d’exégètes, le verset 284 de cette même sourate.\n[2] L’homme devra donc répondre uniquement de ses paroles et de ses actes, non de ses pensées.\n[3] Les obligations religieuses imposées notamment aux juifs, selon certains commentateurs."
+    "footnotes": "Verset 286\n[1] Nul ne devra rendre compte de ses mauvaises pensées. Ce verset abroge en effet, selon nombre d’exégètes, le verset 284 de cette même sourate.\n[2] L’homme devra donc répondre uniquement de ses paroles et de ses actes, non de ses pensées.\n[3] Les obligations religieuses imposées notamment aux juifs, selon certains commentateurs.",
+    "parts": [
+      [8, 9],
+      [6, 9],
+      [6, 6],
+      [8, 10],
+      [6, 6],
+      [6, 7],
+      [7, 7],
+      [11, 12],
+      [8, 9],
+      [5, 5],
+      [6, 6]
+    ]
   },
   {
     "id": "kafirun",
@@ -188,7 +277,15 @@
     "phonetic": "Qul yâ ayyuhâ l-kâfirûn. Lâ aʿbudu mâ taʿbudûn. Wa lâ antum ʿâbidûna mâ aʿbud. Wa lâ anâ ʿâbidun mâ ʿabadtum. Wa lâ antum ʿâbidûna mâ aʿbud. Lakum dînukum wa liya dîn.",
     "meaning": "Dis : « Vous mécréants qui avez rejeté la foi !\nJe n’adore pas les dieux que vous adorez,\net vous n’adorez pas le Dieu que j’adore.\nJe ne vénérerai jamais vos fausses divinités,\net vous ne vénérerez jamais mon Seigneur.\nVous suivez votre culte et moi le mien. »",
     "source": "Coran, sourate 109. Traduction : Rachid Maach, QuranEnc.com, v1.0.6",
-    "surah": 109
+    "surah": 109,
+    "parts": [
+      [4, 4],
+      [5, 4],
+      [6, 6],
+      [6, 6],
+      [6, 6],
+      [4, 5]
+    ]
   },
   {
     "id": "reveil",
@@ -196,7 +293,11 @@
     "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
     "phonetic": "Al-hamdu lillâhi lladhî ahyânâ baʿda mâ amâtanâ wa ilayhi n-nushûr.",
     "meaning": "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir ; c'est vers Lui que se fera la résurrection.",
-    "source": "Bukhari 6312"
+    "source": "Bukhari 6312",
+    "parts": [
+      [4, 4],
+      [5, 6]
+    ]
   },
   {
     "id": "bika_matin",
@@ -204,7 +305,11 @@
     "arabic": "اللَّهُمَّ بِكَ نُصْبِحُ وَبِكَ نُمْسِي وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
     "phonetic": "Allâhumma bika nusbihu wa bika numsî, wa bika nahyâ wa bika namûtu, wa ilayka n-nushûr.",
     "meaning": "Ô Allah, par Toi nous atteignons le matin, par Toi nous atteignons le soir, par Toi nous vivons, par Toi nous mourons, et c'est vers Toi que se fera la résurrection.",
-    "source": "Risala 43.05"
+    "source": "Risala 43.05",
+    "parts": [
+      [5, 6],
+      [6, 9]
+    ]
   },
   {
     "id": "bika_soir",
@@ -212,7 +317,11 @@
     "arabic": "اللَّهُمَّ بِكَ نُصْبِحُ وَبِكَ نُمْسِي وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
     "phonetic": "Allâhumma bika nusbihu wa bika numsî, wa bika nahyâ wa bika namûtu, wa ilayka l-masîr.",
     "meaning": "Ô Allah, par Toi nous atteignons le matin, par Toi nous atteignons le soir, par Toi nous vivons, par Toi nous mourons, et c'est vers Toi que se fera le retour.",
-    "source": "Risala 43.05"
+    "source": "Risala 43.05",
+    "parts": [
+      [5, 6],
+      [6, 9]
+    ]
   },
   {
     "id": "mulk_matin",
@@ -220,7 +329,16 @@
     "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ. رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
     "phonetic": "Asbahnâ wa asbaha l-mulku lillâh, wa l-hamdu lillâh, lâ ilâha illa llâhu wahdahû lâ sharîka lah, lahu l-mulku wa lahu l-hamdu wa huwa ʿalâ kulli shay'in qadîr. Rabbi as'aluka khayra mâ fî hâdhâ l-yawmi wa khayra mâ baʿdah, wa aʿûdhu bika min sharri mâ fî hâdhâ l-yawmi wa sharri mâ baʿdah. Rabbi aʿûdhu bika mina l-kasali wa sû'i l-kibar. Rabbi aʿûdhu bika min ʿadhâbin fî n-nâri wa ʿadhâbin fî l-qabr.",
     "meaning": "Nous voici au matin, et la royauté appartient à Allah. Louange à Allah. Il n'y a de divinité qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de ce jour et de ce qui le suit, et je me réfugie auprès de Toi contre le mal de ce jour et de ce qui le suit. Seigneur, je me réfugie auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je me réfugie auprès de Toi contre un châtiment dans le Feu et un châtiment dans la tombe.",
-    "source": "Muslim 2723 ; version du matin : Hisn al-Muslim 77"
+    "source": "Muslim 2723 ; version du matin : Hisn al-Muslim 77",
+    "parts": [
+      [6, 8],
+      [8, 8],
+      [9, 11],
+      [10, 11],
+      [11, 13],
+      [7, 8],
+      [10, 11]
+    ]
   },
   {
     "id": "mulk_soir",
@@ -228,7 +346,16 @@
     "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا. رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ. رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
     "phonetic": "Amsaynâ wa amsâ l-mulku lillâh, wa l-hamdu lillâh, lâ ilâha illa llâhu wahdahû lâ sharîka lah, lahu l-mulku wa lahu l-hamdu wa huwa ʿalâ kulli shay'in qadîr. Rabbi as'aluka khayra mâ fî hâdhihi l-laylati wa khayra mâ baʿdahâ, wa aʿûdhu bika min sharri mâ fî hâdhihi l-laylati wa sharri mâ baʿdahâ. Rabbi aʿûdhu bika mina l-kasali wa sû'i l-kibar. Rabbi aʿûdhu bika min ʿadhâbin fî n-nâri wa ʿadhâbin fî l-qabr.",
     "meaning": "Nous voici au soir, et la royauté appartient à Allah. Louange à Allah. Il n'y a de divinité qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose. Seigneur, je Te demande le bien de cette nuit et de ce qui la suit, et je me réfugie auprès de Toi contre le mal de cette nuit et de ce qui la suit. Seigneur, je me réfugie auprès de Toi contre la paresse et les maux de la vieillesse. Seigneur, je me réfugie auprès de Toi contre un châtiment dans le Feu et un châtiment dans la tombe.",
-    "source": "Muslim 2723"
+    "source": "Muslim 2723",
+    "parts": [
+      [6, 8],
+      [8, 8],
+      [9, 11],
+      [10, 11],
+      [11, 13],
+      [7, 8],
+      [10, 11]
+    ]
   },
   {
     "id": "istighfar",
@@ -237,7 +364,14 @@
     "phonetic": "Allâhumma anta rabbî, lâ ilâha illâ ant, khalaqtanî wa anâ ʿabduk, wa anâ ʿalâ ʿahdika wa waʿdika mâ stataʿt. Aʿûdhu bika min sharri mâ sanaʿt, abû'u laka bi-niʿmatika ʿalayya wa abû'u laka bi-dhanbî, faghfir lî, fa-innahû lâ yaghfiru dh-dhunûba illâ ant.",
     "meaning": "Ô Allah, Tu es mon Seigneur, il n'y a de divinité que Toi. Tu m'as créé et je suis Ton serviteur. Je respecte Ton pacte et Ta promesse autant que je le peux. Je me réfugie auprès de Toi contre le mal que j'ai fait. Je reconnais Ton bienfait envers moi et je reconnais mon péché. Pardonne-moi, car nul autre que Toi ne pardonne les péchés.",
     "note": "Celui qui le dit avec certitude et meurt ce jour-là, ou cette nuit-là, est parmi les gens du Paradis.",
-    "source": "Bukhari 6306"
+    "source": "Bukhari 6306",
+    "parts": [
+      [7, 7],
+      [9, 12],
+      [6, 6],
+      [9, 10],
+      [6, 6]
+    ]
   },
   {
     "id": "bismillah_protege",
@@ -245,7 +379,12 @@
     "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
     "phonetic": "Bismi llâhi lladhî lâ yadurru maʿa smihî shay'un fî l-ardi wa lâ fî s-samâ', wa huwa s-samîʿu l-ʿalîm.",
     "meaning": "Au nom d'Allah, avec le nom de qui rien ne peut nuire sur terre ni dans le ciel. Il est Celui qui entend tout et sait tout.",
-    "source": "Abou Daoud 5088 ; Tirmidhi 3388"
+    "source": "Abou Daoud 5088 ; Tirmidhi 3388",
+    "parts": [
+      [7, 7],
+      [6, 7],
+      [3, 4]
+    ]
   },
   {
     "id": "ghayb",
@@ -253,7 +392,13 @@
     "arabic": "اللَّهُمَّ فَاطِرَ السَّمَوَاتِ وَالْأَرْضِ، عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ",
     "phonetic": "Allâhumma fâtira s-samâwâti wa l-ard, ʿâlima l-ghaybi wa sh-shahâdah, rabba kulli shay'in wa malîkah, ash-hadu an lâ ilâha illâ ant, aʿûdhu bika min sharri nafsî wa sharri sh-shaytâni wa shirkih.",
     "meaning": "Ô Allah, Créateur des cieux et de la terre, Toi qui connais l'invisible et le visible, Seigneur et Maître de toute chose, j'atteste qu'il n'y a de divinité que Toi. Je me réfugie auprès de Toi contre le mal de mon âme, contre le mal du diable et contre l'association à laquelle il appelle.",
-    "source": "Abou Daoud 5067"
+    "source": "Abou Daoud 5067",
+    "parts": [
+      [7, 9],
+      [4, 5],
+      [6, 6],
+      [8, 10]
+    ]
   },
   {
     "id": "afiya",
@@ -261,7 +406,15 @@
     "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ. اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي. اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي. اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي",
     "phonetic": "Allâhumma innî as'aluka l-ʿâfiyata fî d-dunyâ wa l-âkhirah. Allâhumma innî as'aluka l-ʿafwa wa l-ʿâfiyata fî dînî wa dunyâya wa ahlî wa mâlî. Allâhumma stur ʿawrâtî wa âmin rawʿâtî. Allâhumma hfadhnî min bayni yadayya wa min khalfî, wa ʿan yamînî wa ʿan shimâlî, wa min fawqî, wa aʿûdhu bi-ʿadhamatika an ughtâla min tahtî.",
     "meaning": "Ô Allah, je Te demande la préservation ici-bas et dans l'au-delà. Ô Allah, je Te demande le pardon et la préservation dans ma religion, ma vie, ma famille et mes biens. Ô Allah, couvre mes faiblesses et apaise mes craintes. Ô Allah, protège-moi devant et derrière moi, à ma droite et à ma gauche, et au-dessus de moi. Je me réfugie auprès de Ta grandeur pour ne pas être emporté par surprise d'en dessous de moi.",
-    "source": "Abou Daoud 5074"
+    "source": "Abou Daoud 5074",
+    "parts": [
+      [7, 8],
+      [10, 14],
+      [5, 6],
+      [7, 8],
+      [6, 9],
+      [6, 7]
+    ]
   },
   {
     "id": "adada",
@@ -269,7 +422,11 @@
     "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ",
     "phonetic": "Subhâna llâhi wa bi-hamdih, ʿadada khalqih, wa ridâ nafsih, wa zinata ʿarshih, wa midâda kalimâtih.",
     "meaning": "Gloire et louange à Allah, autant que le nombre de Ses créatures, autant qu'Il Lui plaît, autant que le poids de Son Trône et autant que l'encre de Ses paroles.",
-    "source": "Muslim 2726"
+    "source": "Muslim 2726",
+    "parts": [
+      [9, 12],
+      [2, 3]
+    ]
   },
   {
     "id": "tasbih",
@@ -317,7 +474,12 @@
     "arabic": "بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
     "phonetic": "Bismika rabbi wadaʿtu janbî, wa bika arfaʿuh. In amsakta nafsî farhamhâ, wa in arsaltahâ fahfadhhâ bi-mâ tahfadhu bihî ʿibâdaka s-sâlihîn.",
     "meaning": "En Ton nom, Seigneur, je me couche, et par Toi je me relève. Si Tu retiens mon âme, fais-lui miséricorde ; si Tu la renvoies, protège-la comme Tu protèges Tes serviteurs pieux.",
-    "source": "Bukhari 6320 ; formule proche : Risala 43.06"
+    "source": "Bukhari 6320 ; formule proche : Risala 43.06",
+    "parts": [
+      [6, 7],
+      [4, 4],
+      [8, 9]
+    ]
   },
   {
     "id": "qini",
@@ -341,7 +503,13 @@
     "arabic": "اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
     "phonetic": "Allâhumma aslamtu wajhî ilayk, wa fawwadtu amrî ilayk, wa alja'tu dhahrî ilayk, raghbatan wa rahbatan ilayk, lâ malja'a wa lâ manjâ minka illâ ilayk. Âmantu bi-kitâbika lladhî anzalt, wa bi-nabiyyika lladhî arsalt.",
     "meaning": "Ô Allah, je soumets mon visage à Toi, je Te confie mes affaires et je m'appuie sur Toi, par espoir et par crainte de Toi. Il n'y a de refuge et de salut contre Toi qu'auprès de Toi. Je crois en Ton Livre que Tu as révélé et en Ton Prophète que Tu as envoyé.",
-    "source": "Bukhari 6311"
+    "source": "Bukhari 6311",
+    "parts": [
+      [7, 8],
+      [6, 8],
+      [7, 8],
+      [7, 8]
+    ]
   },
   {
     "id": "chahada",
@@ -349,7 +517,11 @@
     "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ",
     "phonetic": "Ash-hadu an lâ ilâha illa llâh, wa ash-hadu anna Muhammadan rasûlu llâh.",
     "meaning": "J'atteste qu'il n'y a pas de divinité digne d'adoration sauf Allah, et j'atteste que Mouhammad est le Messager d'Allah.",
-    "source": "Muslim 8 (premier pilier)"
+    "source": "Muslim 8 (premier pilier)",
+    "parts": [
+      [6, 6],
+      [5, 6]
+    ]
   },
   {
     "id": "talbiya",
@@ -357,7 +529,11 @@
     "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
     "phonetic": "Labbayka llâhumma labbayk, labbayka lâ sharîka laka labbayk, inna l-hamda wa n-niʿmata laka wa l-mulk, lâ sharîka lak.",
     "meaning": "Me voici, ô Allah, me voici. Me voici, Tu n'as pas d'associé, me voici. La louange, les bienfaits et la royauté sont à Toi. Tu n'as pas d'associé.",
-    "source": "Bukhari 1549, Risala 28.02"
+    "source": "Bukhari 1549, Risala 28.02",
+    "parts": [
+      [8, 8],
+      [8, 10]
+    ]
   },
   {
     "id": "iftar",
@@ -365,7 +541,11 @@
     "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
     "phonetic": "Dhahaba dh-dhama'u wa btallati l-ʿurûqu wa thabata l-ajru in shâ'a llâh.",
     "meaning": "La soif est partie, les veines sont humides et la récompense est acquise, si Allah le veut.",
-    "source": "Abou Daoud 2357"
+    "source": "Abou Daoud 2357",
+    "parts": [
+      [4, 5],
+      [5, 6]
+    ]
   },
   {
     "id": "rabbana_atina",
@@ -373,7 +553,12 @@
     "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
     "phonetic": "Rabbanâ âtinâ fi d-dunyâ hasanatan wa fi l-âkhirati hasanatan wa qinâ ʿadhâba n-nâr.",
     "meaning": "Seigneur, donne-nous un bien dans ce monde et un bien dans l'autre, et protège-nous du châtiment du Feu.",
-    "source": "Abou Daoud 1892 (voir Coran 2:201)"
+    "source": "Abou Daoud 1892 (voir Coran 2:201)",
+    "parts": [
+      [5, 5],
+      [3, 4],
+      [3, 4]
+    ]
   },
   {
     "id": "safa_dhikr",
@@ -381,7 +566,13 @@
     "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
     "phonetic": "Lâ ilâha illa llâhu wahdahu lâ sharîka lah, lahu l-mulku wa lahu l-hamdu wa huwa ʿalâ kulli shay'in qadîr. Lâ ilâha illa llâhu wahdah, anjaza waʿdah, wa nasara ʿabdah, wa hazama l-ahzâba wahdah.",
     "meaning": "Pas de divinité digne d'adoration sauf Allah, Seul, sans associé. À Lui la royauté et la louange, et Il est capable de tout. Pas de divinité digne d'adoration sauf Allah, Seul. Il a tenu Sa promesse, secouru Son serviteur et vaincu seul les coalisés.",
-    "source": "Muslim 1218"
+    "source": "Muslim 1218",
+    "parts": [
+      [8, 8],
+      [9, 11],
+      [7, 7],
+      [5, 7]
+    ]
   },
   {
     "id": "retour",
@@ -389,7 +580,12 @@
     "arabic": "آيِبُونَ تَائِبُونَ عَابِدُونَ سَاجِدُونَ لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
     "phonetic": "Âyibûna tâ'ibûna ʿâbidûna sâjidûna li-rabbinâ hâmidûn. Sadaqa llâhu waʿdah, wa nasara ʿabdah, wa hazama l-ahzâba wahdah.",
     "meaning": "Nous revenons, repentants, adorateurs, prosternés, et nous louons notre Seigneur. Allah a tenu Sa promesse, secouru Son serviteur et vaincu seul les coalisés.",
-    "source": "Bukhari 1797, Risala 28.21"
+    "source": "Bukhari 1797, Risala 28.21",
+    "parts": [
+      [6, 6],
+      [3, 3],
+      [5, 7]
+    ]
   },
   {
     "id": "astaghfirullah",
@@ -405,7 +601,11 @@
     "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ ذَا الْجَلَالِ وَالْإِكْرَامِ",
     "phonetic": "Allâhumma anta s-salâmu wa minka s-salâm, tabârakta dhâ l-jalâli wa l-ikrâm.",
     "meaning": "Ô Allah, Tu es la Paix et de Toi vient la paix. Béni sois-Tu, Toi qui possèdes la majesté et la générosité.",
-    "source": "Muslim 591"
+    "source": "Muslim 591",
+    "parts": [
+      [5, 6],
+      [4, 5]
+    ]
   },
   {
     "id": "tahlil",
@@ -413,7 +613,11 @@
     "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
     "phonetic": "Lâ ilâha illa llâhu wahdahû lâ sharîka lah, lahu l-mulku wa lahu l-hamdu wa huwa ʿalâ kulli shay'in qadîr.",
     "meaning": "Il n'y a de divinité qu'Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
-    "source": "Bukhari 6403"
+    "source": "Bukhari 6403",
+    "parts": [
+      [8, 8],
+      [9, 11]
+    ]
   },
   {
     "id": "istighfar_court",
@@ -429,7 +633,11 @@
     "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ",
     "phonetic": "Rabbi ghfir lî wa tub ʿalayya, innaka anta t-tawwâbu l-ghafûr.",
     "meaning": "Seigneur, pardonne-moi et accepte mon repentir. Tu es Celui qui accueille le repentir, le Pardonneur.",
-    "source": "Tirmidhi 3434"
+    "source": "Tirmidhi 3434",
+    "parts": [
+      [5, 6],
+      [4, 4]
+    ]
   },
   {
     "id": "deux_paroles",
@@ -445,7 +653,11 @@
     "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
     "phonetic": "Subhâna llâh, wa l-hamdu lillâh, wa lâ ilâha illa llâh, wa llâhu akbar.",
     "meaning": "Gloire à Allah, louange à Allah, il n'y a de divinité qu'Allah, Allah est le plus grand.",
-    "source": "Muslim 2695"
+    "source": "Muslim 2695",
+    "parts": [
+      [4, 5],
+      [6, 8]
+    ]
   },
   {
     "id": "hawla",
@@ -493,7 +705,11 @@
     "arabic": "رَبَّنَا تَقَبَّلْ مِنَّآ ۖ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
     "phonetic": "Rabbanâ taqabbal minnâ, innaka anta s-samîʿu l-ʿalîm.",
     "meaning": "Notre Seigneur, accepte de nous. C'est Toi qui entends et qui sais tout.",
-    "source": "Coran 2:127"
+    "source": "Coran 2:127",
+    "parts": [
+      [4, 3],
+      [4, 4]
+    ]
   },
   {
     "id": "q_tuzigh",
@@ -501,7 +717,12 @@
     "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ ٱلْوَهَّابُ",
     "phonetic": "Rabbanâ lâ tuzigh qulûbanâ baʿda idh hadaytanâ wa hab lanâ min ladunka rahmah, innaka anta l-wahhâb.",
     "meaning": "Notre Seigneur, ne fais pas dévier nos cœurs après nous avoir guidés, et accorde-nous Ta miséricorde. C'est Toi le Grand Donateur.",
-    "source": "Coran 3:8"
+    "source": "Coran 3:8",
+    "parts": [
+      [7, 7],
+      [6, 6],
+      [3, 3]
+    ]
   },
   {
     "id": "q_amanna",
@@ -509,7 +730,11 @@
     "arabic": "رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ",
     "phonetic": "Rabbanâ innanâ âmannâ fa-ghfir lanâ dhunûbanâ wa qinâ ʿadhâba n-nâr.",
     "meaning": "Notre Seigneur, nous avons cru. Pardonne-nous nos péchés et protège-nous du châtiment du Feu.",
-    "source": "Coran 3:16"
+    "source": "Coran 3:16",
+    "parts": [
+      [6, 6],
+      [3, 4]
+    ]
   },
   {
     "id": "q_thabbit",
@@ -517,7 +742,11 @@
     "arabic": "رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا",
     "phonetic": "Rabbanâ ghfir lanâ dhunûbanâ wa isrâfanâ fî amrinâ wa thabbit aqdâmanâ.",
     "meaning": "Notre Seigneur, pardonne-nous nos péchés et nos excès, et rends nos pas fermes.",
-    "source": "Coran 3:147"
+    "source": "Coran 3:147",
+    "parts": [
+      [4, 4],
+      [5, 7]
+    ]
   },
   {
     "id": "q_zalamna",
@@ -525,7 +754,11 @@
     "arabic": "رَبَّنَا ظَلَمْنَآ أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ ٱلْخَـٰسِرِينَ",
     "phonetic": "Rabbanâ zalamnâ anfusanâ wa in lam taghfir lanâ wa tarhamnâ la-nakûnanna mina l-khâsirîn.",
     "meaning": "Notre Seigneur, nous avons été injustes envers nous-mêmes. Si Tu ne nous pardonnes pas et ne nous fais pas miséricorde, nous serons parmi les perdants.",
-    "source": "Coran 7:23"
+    "source": "Coran 7:23",
+    "parts": [
+      [3, 3],
+      [8, 10]
+    ]
   },
   {
     "id": "q_salat",
@@ -533,7 +766,11 @@
     "arabic": "رَبِّ ٱجْعَلْنِى مُقِيمَ ٱلصَّلَوٰةِ وَمِن ذُرِّيَّتِى ۚ رَبَّنَا وَتَقَبَّلْ دُعَآءِ",
     "phonetic": "Rabbi jʿalnî muqîma s-salâti wa min dhurriyyatî, rabbanâ wa taqabbal duʿâ'.",
     "meaning": "Seigneur, fais que j'accomplisse la prière avec constance, ainsi que mes descendants. Notre Seigneur, accepte mon invocation.",
-    "source": "Coran 14:40"
+    "source": "Coran 14:40",
+    "parts": [
+      [7, 7],
+      [3, 4]
+    ]
   },
   {
     "id": "q_parents_pardon",
@@ -557,7 +794,11 @@
     "arabic": "رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
     "phonetic": "Rabbanâ âtinâ min ladunka rahmatan wa hayyi' lanâ min amrinâ rashadâ.",
     "meaning": "Notre Seigneur, accorde-nous Ta miséricorde et ouvre-nous une issue droite dans notre affaire.",
-    "source": "Coran 18:10"
+    "source": "Coran 18:10",
+    "parts": [
+      [5, 5],
+      [5, 6]
+    ]
   },
   {
     "id": "q_sadri",
@@ -565,7 +806,12 @@
     "arabic": "رَبِّ ٱشْرَحْ لِى صَدْرِى وَيَسِّرْ لِىٓ أَمْرِى وَٱحْلُلْ عُقْدَةً مِّن لِّسَانِى يَفْقَهُوا۟ قَوْلِى",
     "phonetic": "Rabbi shrah lî sadrî, wa yassir lî amrî, wa hlul ʿuqdatan min lisânî, yafqahû qawlî.",
     "meaning": "Seigneur, ouvre ma poitrine, facilite ma tâche et dénoue ma langue, pour qu'ils comprennent ce que je dis.",
-    "source": "Coran 20:25-28"
+    "source": "Coran 20:25-28",
+    "parts": [
+      [4, 4],
+      [3, 4],
+      [6, 7]
+    ]
   },
   {
     "id": "q_ilm",
@@ -589,7 +835,11 @@
     "arabic": "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَٰتِ ٱلشَّيَـٰطِينِ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ",
     "phonetic": "Rabbi aʿûdhu bika min hamazâti sh-shayâtîn, wa aʿûdhu bika rabbi an yahdurûn.",
     "meaning": "Seigneur, je cherche Ta protection contre les tentations des diables, et je cherche Ta protection, Seigneur, contre leur présence.",
-    "source": "Coran 23:97-98"
+    "source": "Coran 23:97-98",
+    "parts": [
+      [6, 6],
+      [5, 6]
+    ]
   },
   {
     "id": "q_irham",
@@ -605,7 +855,11 @@
     "arabic": "رَبَّنَا ٱصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ ۖ إِنَّ عَذَابَهَا كَانَ غَرَامًا",
     "phonetic": "Rabbanâ srif ʿannâ ʿadhâba jahannam, inna ʿadhâbahâ kâna gharâmâ.",
     "meaning": "Notre Seigneur, éloigne de nous le châtiment de l'Enfer. Son châtiment ne lâche pas.",
-    "source": "Coran 25:65"
+    "source": "Coran 25:65",
+    "parts": [
+      [6, 5],
+      [4, 4]
+    ]
   },
   {
     "id": "q_famille",
@@ -613,7 +867,11 @@
     "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
     "phonetic": "Rabbanâ hab lanâ min azwâjinâ wa dhurriyyâtinâ qurrata aʿyunin wa jʿalnâ li-l-muttaqîna imâmâ.",
     "meaning": "Notre Seigneur, fais de nos conjoints et de nos enfants une joie pour nos yeux, et fais de nous un modèle pour les pieux.",
-    "source": "Coran 25:74"
+    "source": "Coran 25:74",
+    "parts": [
+      [8, 9],
+      [3, 4]
+    ]
   },
   {
     "id": "q_ikhwan",
@@ -621,7 +879,12 @@
     "arabic": "رَبَّنَا ٱغْفِرْ لَنَا وَلِإِخْوَٰنِنَا ٱلَّذِينَ سَبَقُونَا بِٱلْإِيمَـٰنِ وَلَا تَجْعَلْ فِى قُلُوبِنَا غِلًّا لِّلَّذِينَ ءَامَنُوا۟ رَبَّنَآ إِنَّكَ رَءُوفٌ رَّحِيمٌ",
     "phonetic": "Rabbanâ ghfir lanâ wa li-ikhwâninâ lladhîna sabaqûnâ bi-l-îmân, wa lâ tajʿal fî qulûbinâ ghillan li-lladhîna âmanû, rabbanâ innaka ra'ûfun rahîm.",
     "meaning": "Notre Seigneur, pardonne-nous, ainsi qu'à nos frères qui ont cru avant nous. Ne mets pas dans nos cœurs de rancune envers les croyants. Notre Seigneur, Tu es Doux et Très Miséricordieux.",
-    "source": "Coran 59:10"
+    "source": "Coran 59:10",
+    "parts": [
+      [7, 8],
+      [7, 8],
+      [4, 4]
+    ]
   },
   {
     "id": "q_tawakkul",
@@ -637,7 +900,11 @@
     "arabic": "رَبَّنَآ أَتْمِمْ لَنَا نُورَنَا وَٱغْفِرْ لَنَآ ۖ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",
     "phonetic": "Rabbanâ atmim lanâ nûranâ wa ghfir lanâ, innaka ʿalâ kulli shay'in qadîr.",
     "meaning": "Notre Seigneur, complète notre lumière et pardonne-nous. Tu es capable de toute chose.",
-    "source": "Coran 66:8"
+    "source": "Coran 66:8",
+    "parts": [
+      [7, 7],
+      [5, 5]
+    ]
   },
   {
     "id": "q_ayyub",
@@ -717,7 +984,14 @@
     "arabic": "اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي، وَأَصْلِحْ لِي دُنْيَايَ الَّتِي فِيهَا مَعَاشِي، وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي، وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ، وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
     "phonetic": "Allâhumma aslih lî dîniya lladhî huwa ʿismatu amrî, wa aslih lî dunyâya llatî fîhâ maʿâshî, wa aslih lî âkhiratî llatî fîhâ maʿâdî, wa jʿali l-hayâta ziyâdatan lî fî kulli khayr, wa jʿali l-mawta râhatan lî min kulli sharr.",
     "meaning": "Ô Allah, améliore ma religion, qui protège toute ma vie. Améliore mon ici-bas, où je vis. Améliore mon au-delà, où je retournerai. Fais que la vie augmente pour moi tout bien, et que la mort me repose de tout mal.",
-    "source": "Muslim 2720"
+    "source": "Muslim 2720",
+    "parts": [
+      [8, 8],
+      [6, 7],
+      [6, 7],
+      [7, 8],
+      [7, 8]
+    ]
   },
   {
     "id": "taqwa",
@@ -725,7 +999,11 @@
     "arabic": "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا",
     "phonetic": "Allâhumma âti nafsî taqwâhâ, wa zakkihâ anta khayru man zakkâhâ, anta waliyyuhâ wa mawlâhâ.",
     "meaning": "Ô Allah, donne à mon âme sa piété et purifie-la. Tu es le meilleur à la purifier, Tu es son protecteur et son maître.",
-    "source": "Muslim 2722"
+    "source": "Muslim 2722",
+    "parts": [
+      [4, 4],
+      [8, 10]
+    ]
   },
   {
     "id": "zawal",
@@ -733,7 +1011,11 @@
     "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",
     "phonetic": "Allâhumma innî aʿûdhu bika min zawâli niʿmatik, wa tahawwuli ʿâfiyatik, wa fujâ'ati niqmatik, wa jamîʿi sakhatik.",
     "meaning": "Ô Allah, je cherche Ta protection contre la perte de Tes bienfaits, la fin de la santé que Tu donnes, Ta punition soudaine et tout ce qui Te met en colère.",
-    "source": "Muslim 2739"
+    "source": "Muslim 2739",
+    "parts": [
+      [9, 10],
+      [4, 6]
+    ]
   },
   {
     "id": "rida",
@@ -749,7 +1031,11 @@
     "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
     "phonetic": "Allâhumma innî aʿûdhu bika mina l-hammi wa l-hazan, wa l-ʿajzi wa l-kasal, wa l-jubni wa l-bukhl, wa dalaʿi d-dayn, wa ghalabati r-rijâl.",
     "meaning": "Ô Allah, je cherche Ta protection contre les soucis et la tristesse, l'incapacité et la paresse, la lâcheté et l'avarice, le poids des dettes et la domination des hommes.",
-    "source": "Bukhari 6369"
+    "source": "Bukhari 6369",
+    "parts": [
+      [9, 12],
+      [6, 10]
+    ]
   },
   {
     "id": "karb",
@@ -757,7 +1043,12 @@
     "arabic": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ، وَرَبُّ الْأَرْضِ، وَرَبُّ الْعَرْشِ الْكَرِيمِ",
     "phonetic": "Lâ ilâha illa llâhu l-ʿazîmu l-halîm. Lâ ilâha illa llâhu rabbu l-ʿarshi l-ʿazîm. Lâ ilâha illa llâhu rabbu s-samâwâti wa rabbu l-ardi wa rabbu l-ʿarshi l-karîm.",
     "meaning": "Il n'y a de divinité qu'Allah, le Très Grand, le Doux. Il n'y a de divinité qu'Allah, Seigneur du Trône immense. Il n'y a de divinité qu'Allah, Seigneur des cieux, de la terre et du Trône généreux.",
-    "source": "Bukhari 6346"
+    "source": "Bukhari 6346",
+    "parts": [
+      [6, 6],
+      [7, 7],
+      [11, 13]
+    ]
   },
   {
     "id": "hayy_qayyum",
@@ -781,7 +1072,13 @@
     "arabic": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ",
     "phonetic": "Allâhumma rahmataka arjû, fa-lâ takilnî ilâ nafsî tarfata ʿayn, wa aslih lî sha'nî kullah, lâ ilâha illâ ant.",
     "meaning": "Ô Allah, j'espère Ta miséricorde. Ne me laisse pas à moi-même, même un clin d'œil, et améliore toute ma situation. Il n'y a de divinité que Toi.",
-    "source": "Abou Daoud 5090"
+    "source": "Abou Daoud 5090",
+    "parts": [
+      [3, 3],
+      [6, 6],
+      [4, 5],
+      [4, 4]
+    ]
   },
   {
     "id": "halal",
@@ -789,6 +1086,10 @@
     "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
     "phonetic": "Allâhumma kfinî bi-halâlika ʿan harâmik, wa aghninî bi-fadlika ʿamman siwâk.",
     "meaning": "Ô Allah, que Ton licite me suffise et m'éloigne de Ton interdit, et que Ta grâce me fasse me passer de tout autre que Toi.",
-    "source": "Tirmidhi 3563"
+    "source": "Tirmidhi 3563",
+    "parts": [
+      [5, 5],
+      [4, 5]
+    ]
   }
 ]

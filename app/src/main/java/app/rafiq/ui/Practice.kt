@@ -46,8 +46,9 @@ import app.rafiq.rafiq
 
 /** Réciter un verset, ou un seul de ses mots, au micro. [visible] : le verset n'est pas caché. */
 @Composable
-fun Practice(verse: String, visible: Boolean) {
+fun Practice(verse: String, visible: Boolean, @StringRes hint: Int = R.string.voice_word_hint, @StringRes limits: Int = R.string.voice_limits) {
     val playback = LocalContext.current.rafiq.playback
+    val speech = LocalContext.current.rafiq.speech
     val microphone = rememberMicrophone()
     val voice = microphone.voice
 
@@ -69,7 +70,7 @@ fun Practice(verse: String, visible: Boolean) {
             Text(stringResource(R.string.voice_title), style = MaterialTheme.typography.titleMedium)
             val tried = '0' in marks || '1' in marks
             if (visible || tried) {
-                Text(stringResource(R.string.voice_word_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Words(words, marks, single.takeIf { voice.step == Step.LISTENING }) { recite(it) }
             }
             val status = when {
@@ -86,9 +87,9 @@ fun Practice(verse: String, visible: Boolean) {
             if (microphone.refused) MicrophoneSettings()
             Controls(
                 voice, onRecite = { recite(null) }, onRecord = { microphone.use(service = false, voice::record) },
-                onReplay = { playback.pause(); voice.replay() },
+                onReplay = { playback.pause(); speech.stop(); voice.replay() },
             )
-            Small(stringResource(R.string.voice_limits))
+            Small(stringResource(limits))
         }
     }
 }

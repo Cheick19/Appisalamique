@@ -6,6 +6,7 @@ import androidx.room.Room
 import app.rafiq.alarm.Notifications
 import app.rafiq.audio.Playback
 import app.rafiq.audio.QuranFiles
+import app.rafiq.audio.Speech
 import app.rafiq.audio.VerseTimings
 import app.rafiq.data.RafiqDatabase
 import app.rafiq.data.SettingsStore
@@ -19,6 +20,7 @@ class RafiqApp : Application() {
     val weeks by lazy { database.weeks() }
 
     val playback by lazy { Playback(this) }
+    val speech by lazy { Speech(this) }
     val quranFiles by lazy { QuranFiles(this) }
     val verseTimings by lazy { VerseTimings(this) }
 
