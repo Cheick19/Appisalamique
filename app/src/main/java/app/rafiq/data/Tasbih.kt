@@ -9,6 +9,8 @@ import java.time.LocalDate
 /** [name] : zikr écrit par l'utilisateur, sans texte dans l'application. */
 data class DhikrStep(val text: Recitation?, val count: Int, val name: String? = null) {
     val title get() = text?.title ?: name.orEmpty()
+    /** Demander pardon : le sac qui s'allège. Trop peu de fois, on n'aurait pas le temps de le voir. */
+    val lightens get() = count >= 10 && text?.id in setOf("istighfar_court", "rabbi_ghfir", "istighfar", "astaghfirullah")
 }
 
 /**
@@ -85,6 +87,11 @@ class TasbihStore(context: Context) {
         putString("mon_wird", JSONArray(steps.map { JSONObject().put("recite", it.text?.id).put("name", it.name).put("count", it.count) }).toString())
         remove("jour_${Dhikr.WIRD}")
     }
+
+    /** Animations calmes : rien ne tombe et rien ne bouge seul. */
+    var calm
+        get() = saved.getBoolean("calme", false)
+        set(value) = saved.edit { putBoolean("calme", value) }
 
     var vibrate
         get() = saved.getBoolean("vibrer", true)

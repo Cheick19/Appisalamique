@@ -9,7 +9,9 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import app.rafiq.ui.Drop
 import app.rafiq.ui.SCENES
+import app.rafiq.ui.burden
 import app.rafiq.ui.misbaha
 import app.rafiq.ui.paperGrain
 import app.rafiq.ui.scene
@@ -39,5 +41,24 @@ class TasbihScenesTest {
         pictures.forEachIndexed { i, p -> File(folder, "paysage-${i / 3}-${i % 3}.png").outputStream().use { p.compress(Bitmap.CompressFormat.PNG, 100, it) } }
         // Aucun paysage n'est identique à un autre.
         assertEquals(pictures.size, pictures.map { p -> IntArray(540) { x -> p.getPixel(x, 700) }.toList() }.toSet().size)
+    }
+
+    private fun burdenAt(value: Float, end: Float = 0f, drops: List<Drop> = emptyList(), dark: Boolean = false): Bitmap {
+        val image = ImageBitmap(540, 1170)
+        CanvasDrawScope().draw(Density(1.5f), LayoutDirection.Ltr, Canvas(image), Size(540f, 1170f)) {
+            burden(value, 100, drops, end, 2f, 420f, 1050f, dark, paperGrain())
+        }
+        return image.asAndroidBitmap()
+    }
+
+    @Test fun `the load gets lighter and each touch is seen`() {
+        val folder = File("build/screens").apply { mkdirs() }
+        val pictures = listOf(
+            "debut" to burdenAt(0f), "chute" to burdenAt(12.6f, drops = listOf(Drop(12, .3f))), "choc" to burdenAt(13f, drops = listOf(Drop(12, .7f))),
+            "milieu" to burdenAt(55.4f, drops = listOf(Drop(54, .85f), Drop(55, .25f))), "presque" to burdenAt(96f),
+            "lache" to burdenAt(100f, .22f), "releve" to burdenAt(100f, .5f), "fin" to burdenAt(100f, 1f), "nuit" to burdenAt(55.4f, dark = true),
+        )
+        pictures.forEach { (name, p) -> File(folder, "charge-$name.png").outputStream().use { p.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        assertEquals(pictures.size, pictures.map { (_, p) -> IntArray(540 * 1170).also { p.getPixels(it, 0, 540, 0, 0, 540, 1170) }.toList() }.toSet().size)
     }
 }

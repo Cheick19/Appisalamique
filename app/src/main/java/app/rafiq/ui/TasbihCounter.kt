@@ -7,7 +7,9 @@ import android.os.Vibrator
 import android.view.SoundEffectConstants
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -42,10 +44,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -53,8 +59,13 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -79,6 +90,8 @@ import app.rafiq.data.SeriesPlace
 import app.rafiq.data.TasbihStore
 import app.rafiq.data.beads
 import app.rafiq.data.inRound
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /** Ce que l'on voit à un moment : [key] change à chaque étape ou nouveau tour, et le paysage avec lui. */
@@ -91,6 +104,7 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
     val view = LocalView.current
     var options by rememberSaveable { mutableStateOf(false) }
     var vibrate by remember { mutableStateOf(store.vibrate) }
+    var calm by remember { mutableStateOf(store.calm) }
     KeepScreenOn()
 
     val sizes = remember(dhikr) { dhikr.steps.map { it.count } }
@@ -122,7 +136,9 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
     val dark = isSystemInDarkTheme()
     val first = remember(dhikr.id) { Math.floorMod(dhikr.id.hashCode(), SCENES) }
     fun sceneOf(key: Int) = (first + key) % SCENES
-    StatusBarIcons(light = dark || isNightScene(sceneOf(frame.key)), after = dark)
+    // Le ciel du sac est sombre au début, clair à la fin.
+    val darkTop = if (frame.step.lightens) frame.count * 2 < frame.size else isNightScene(sceneOf(frame.key))
+    StatusBarIcons(light = dark || darkTop, after = dark)
     val grain = remember { paperGrain() }
     val paper = Paper(dark)
 
@@ -138,7 +154,16 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
             }
             val moving = remember { Animatable((shown.count - 1).coerceAtLeast(0).toFloat()) }
             LaunchedEffect(shown.count) { moving.animateTo(shown.count.toFloat(), tween(420)) }
-            Canvas(Modifier.fillMaxSize()) { scene(sceneOf(key), moving.value / shown.size, dark, grain) }
+            val end = rememberEnd(shown.count == shown.size, calm)
+            val time = rememberTime(!calm && (shown.step.lightens || end.value > 0))
+            if (shown.step.lightens) {
+                Burden(shown, dhikr, moving.value, end.value, { time.floatValue }, calm, dark, grain, paper)
+                return@Crossfade
+            }
+            Canvas(Modifier.fillMaxSize()) {
+                scene(sceneOf(key), moving.value / shown.size, dark, grain)
+                glow(end.value, time.floatValue)
+            }
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 BoxWithConstraints(Modifier.weight(1f)) {
                     val limit = maxHeight * .54f
@@ -195,9 +220,9 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
         Column(Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(horizontal = 12.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val rounds = if (dhikr.isSeries || target == 0) 0 else count / target
             val hint = when {
-                done -> stringResource(R.string.tasbih_series_done)
+                done -> stringResource(R.string.tasbih_series_done) + ". " + stringResource(R.string.mood_done)
                 rounds > 0 && count > target -> stringResource(R.string.tasbih_rounds, rounds, count)
-                rounds == 1 -> stringResource(R.string.counter_done)
+                rounds == 1 -> stringResource(R.string.counter_done) + ". " + stringResource(R.string.mood_done)
                 (if (dhikr.isSeries) step + inStep else count) == 0 -> stringResource(R.string.tasbih_tap)
                 else -> null
             }
@@ -218,7 +243,80 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
         }
     }
 
-    if (options) Options(dhikr, target, vibrate, { target = it; store.setTarget(dhikr.id, it) }, { vibrate = it; store.vibrate = it }) { options = false }
+    if (options) Options(dhikr, target, vibrate, calm, { target = it; store.setTarget(dhikr.id, it) }, { vibrate = it; store.vibrate = it }, { calm = it; store.calm = it }) { options = false }
+}
+
+/** De 0 à 1 une fois le nombre atteint. Un compte déjà terminé s'ouvre sur l'image finale. */
+@Composable
+private fun rememberEnd(done: Boolean, calm: Boolean): Animatable<Float, *> {
+    val end = remember { Animatable(if (done) 1f else 0f) }
+    LaunchedEffect(done) {
+        if (!done) end.snapTo(0f)
+        else if (end.value < 1f) {
+            delay(if (calm) 0 else 420) // La dernière perle arrive d'abord.
+            end.animateTo(1f, tween(if (calm) 500 else 2400, easing = LinearEasing))
+        }
+    }
+    return end
+}
+
+/** Secondes écoulées, pour ce qui bouge doucement tout seul. */
+@Composable
+private fun rememberTime(running: Boolean): MutableFloatState {
+    val time = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(running) {
+        var last = 0L
+        while (running) withInfiniteAnimationFrameMillis { now ->
+            if (last > 0) time.floatValue += (now - last).coerceAtMost(100) / 1000f
+            last = now
+        }
+    }
+    return time
+}
+
+/** La scène du sac : le texte en haut, le compte à droite, et les perles qui tombent. */
+@Composable
+private fun Burden(frame: Frame, dhikr: Dhikr, value: Float, end: Float, time: () -> Float, calm: Boolean, dark: Boolean, grain: Brush, paper: Paper) {
+    val scope = rememberCoroutineScope()
+    val drops = remember { mutableStateListOf<Pair<Int, Animatable<Float, *>>>() }
+    var before by remember { mutableIntStateOf(frame.count) }
+    LaunchedEffect(frame.count) {
+        // Chaque perle vit sa vie : toucher vite n'en interrompt aucune.
+        if (frame.count == before + 1 && !calm) scope.launch {
+            val drop = frame.count to Animatable(0f)
+            drops += drop
+            drop.second.animateTo(1f, tween(820, easing = LinearEasing))
+            drops -= drop
+        }
+        before = frame.count
+    }
+    var top by remember { mutableFloatStateOf(0f) }
+    var bottom by remember { mutableFloatStateOf(0f) }
+    Canvas(Modifier.fillMaxSize()) {
+        if (bottom > top) burden(value, frame.size, drops.map { Drop(it.first, it.second.value) }, end, time(), top, bottom, dark, grain)
+    }
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        BoxWithConstraints(Modifier.weight(1f)) {
+            val limit = maxHeight * .46f
+            Column(Modifier.fillMaxSize()) {
+                DhikrPaper(frame, dhikr, paper, Modifier.padding(start = 16.dp, end = 16.dp, top = 56.dp).heightIn(max = limit))
+                Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { top = it.positionInRoot().y; bottom = top + it.size.height }) {
+                    Surface(Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 20.dp).size(88.dp), CircleShape, paper.back, paper.ink, shadowElevation = 6.dp) {
+                        val ring = MaterialTheme.colorScheme.tertiary
+                        Canvas(Modifier.fillMaxSize().padding(6.dp)) {
+                            drawCircle(paper.line, style = Stroke(4.dp.toPx()), alpha = .35f)
+                            drawArc(ring, -90f, 360f * (value / frame.size).coerceIn(0f, 1f), false, style = Stroke(4.dp.toPx(), cap = StrokeCap.Round))
+                        }
+                        Column(Modifier.fillMaxSize(), Arrangement.Center, Alignment.CenterHorizontally) {
+                            Text("${frame.count}", style = MaterialTheme.typography.headlineMedium)
+                            Text(stringResource(R.string.tasbih_of, frame.size), style = MaterialTheme.typography.labelSmall)
+                        }
+                    }
+                }
+            }
+        }
+        Spacer(Modifier.size(84.dp))
+    }
 }
 
 /** Couleurs de papier, claires le jour et sombres la nuit. */
@@ -251,7 +349,7 @@ private fun DhikrPaper(frame: Frame, dhikr: Dhikr, paper: Paper, modifier: Modif
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Options(dhikr: Dhikr, target: Int, vibrate: Boolean, onTarget: (Int) -> Unit, onVibrate: (Boolean) -> Unit, onClose: () -> Unit) = AlertDialog(
+private fun Options(dhikr: Dhikr, target: Int, vibrate: Boolean, calm: Boolean, onTarget: (Int) -> Unit, onVibrate: (Boolean) -> Unit, onCalm: (Boolean) -> Unit, onClose: () -> Unit) = AlertDialog(
     onClose,
     confirmButton = { TextButton(onClose) { Text(stringResource(R.string.close)) } },
     title = { Text(dhikr.title) },
@@ -268,7 +366,11 @@ private fun Options(dhikr: Dhikr, target: Int, vibrate: Boolean, onTarget: (Int)
                 }
                 if (dhikr.merit != null) Small(stringResource(R.string.tasbih_free_note))
             }
-            FilterChip(vibrate, { onVibrate(!vibrate) }, { Text(stringResource(R.string.tasbih_vibrate)) })
+            if (dhikr.steps.any { it.lightens }) Small(stringResource(R.string.tasbih_burden_note))
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(vibrate, { onVibrate(!vibrate) }, { Text(stringResource(R.string.tasbih_vibrate)) })
+                FilterChip(calm, { onCalm(!calm) }, { Text(stringResource(R.string.tasbih_calm)) })
+            }
         }
     },
 )

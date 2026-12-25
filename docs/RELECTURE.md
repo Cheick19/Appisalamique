@@ -217,6 +217,8 @@ Un dessin qui se remplit avec les actes notés. Il est dit à l'écran qu'il ne 
 
 Contenu dans `assets/tasbih.json`, textes dans `textes.json`. L'arabe a été comparé, sans les voyelles, à une base de hadiths et au Coran.
 
+La demande de pardon a sa scène : une silhouette sans visage porte un sac qui s'allège, puis lève les mains. Rien n'est écrit sur le sac et une note dit qu'il ne compte pas les péchés (Tirmidhi 3540, traduit par nous). Cette image convient-elle ?
+
 1. **Après la prière** : trois demandes de pardon et « Allâhumma anta s-salâm… » (Muslim 591), puis 33, 33, 33 et le tahlil (Muslim 597).
 2. **Demande de pardon** : le nombre cent vient de Muslim 2702, la formule de Bukhari 6307.
 3. **Nombre libre** : 33 est proposé au départ sans être présenté comme une sunna.

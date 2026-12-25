@@ -17,7 +17,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Comment allez-vous ?** : douze états du cœur, chacun avec un verset, une parole du Prophète ﷺ, une invocation à écouter et un petit acte ; le choix n'est pas enregistré
 - **Widget** pour l'écran d'accueil du téléphone : prochaine prière et temps restant, horaires, verset du jour, prochaine étape
 - **Mon jardin** : un paysage qui pousse avec les prières, les invocations, le Coran, les leçons, les bonnes actions et le jeûne ; rien n'y fane pendant une absence
-- **Tasbih** : compteur de zikr, chapelet animé, 55 zikr et invocations avec leur source, wird personnel
+- **Tasbih** : compteur de zikr, chapelet animé, scène du sac qui s'allège pour la demande de pardon, 55 zikr et invocations avec leur source, wird personnel
 - **Hajj et Omra** : guide pas à pas avec dessins, compteur de tours, de trajets et de cailloux
 - **Récitation au micro** : dans la mémorisation, verset par verset ou sourate entière à texte caché, les mots reconnus et ceux à reprendre, ou s'enregistrer et se réécouter
 - **Lecture suivie** : le verset récité ou touché est surligné, vitesse de ×0,5 à ×2

@@ -275,6 +275,14 @@ private fun DrawScope.lake(part: (Int) -> Float) {
     dots(5, 34, .01f, .86f, .45f, .99f, w * .009f, petals, part(6)); dots(6, 34, .55f, .85f, .99f, .99f, w * .009f, petals, part(7))
 }
 
+/** La fin, sur tous les paysages : une lumière douce derrière le chapelet, et des lueurs qui montent. */
+fun DrawScope.glow(end: Float, time: Float) {
+    if (end <= 0) return
+    val center = Offset(w / 2, h * .62f)
+    drawCircle(Brush.radialGradient(listOf(Color(0xCCFFF3CF), Color(0x00FFF3CF)), center, w * .8f), w * .8f, center, alpha = end)
+    lights(end, time, Offset(w / 2, h * .95f), h * .7f)
+}
+
 /**
  * Le chapelet : [count] perles passées à droite, le reste à gauche. Une valeur entre deux entiers fait glisser une perle sur le haut du fil.
  */

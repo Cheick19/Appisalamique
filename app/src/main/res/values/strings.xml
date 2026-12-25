@@ -508,6 +508,8 @@
     <string name="tasbih_fingers">Le Prophète ﷺ comptait sur ses doigts (Abou Daoud 1502). Ce compteur est une simple aide : le plus important est la présence du cœur.</string>
     <string name="tasbih_unreviewed">Version d\'essai : ces zikr et invocations citent leur source, mais n\'ont pas encore été relus par une personne qualifiée.</string>
     <string name="tasbih_vibrate">Vibrer</string>
+    <string name="tasbih_calm">Animations calmes</string>
+    <string name="tasbih_burden_note">Le sac qui s\'allège est une image pour encourager. Il ne compte pas les péchés : nul ne sait ce qui est pardonné, sauf Allah. « Ô fils d\'Adam, si tes péchés atteignaient les nuages du ciel, puis que tu Me demandais pardon, Je te pardonnerais. » (Tirmidhi 3540)</string>
     <string name="tasbih_endless">Sans fin</string>
     <string name="tasbih_free_note">Le nombre est votre choix : aucun n\'est fixé dans ce hadith.</string>
     <string name="tasbih_tap">Touchez l\'écran pour compter</string>
