@@ -352,7 +352,12 @@ class ScreensTest {
             InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(ui.activity, notified)
         }
         waitFor("Une question que tout le monde se pose")
-        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        // Le verset du widget s'ouvre par-dessus, dans sa sourate.
+        ui.runOnUiThread {
+            InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(ui.activity, Intent().putExtra(MainActivity.OPEN_VERSE, "94:6"))
+        }
+        waitFor("Oui, il n’est pas d’épreuve qui ne soit suivie d’une délivrance.", substring = true)
+        ui.onNodeWithContentDescription("Retour").performClick()
         waitFor("Prochaine prière")
     }
 

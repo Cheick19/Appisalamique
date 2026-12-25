@@ -170,7 +170,7 @@ private fun Screens(model: MainViewModel) {
         val context = LocalContext.current
         val requested by model.requested.collectAsStateWithLifecycle()
         LaunchedEffect(requested) {
-            val act = requested ?: return@LaunchedEffect
+            val (act, place) = requested ?: return@LaunchedEffect
             showSettings = false
             showGuide = false
             showHajj = false
@@ -186,7 +186,8 @@ private fun Screens(model: MainViewModel) {
             showRamadan = act == Act.FAST_RAMADAN
             showInvocations = false
             // Le contenu est relu au moment d'ouvrir : il a pu changer depuis la notification.
-            if (act in Reminders.path) context.daySteps().firstOrNull { it.act == act }?.let(openStep)
+            if (act == null) place?.let { openSurah(it.surah, it.verse) }
+            else if (act in Reminders.path) context.daySteps().firstOrNull { it.act == act }?.let(openStep)
             else if (act == Act.WEEK_REVIEW) openWeek(weekOf(PrayerCalculator.worshipDate(Instant.now(), settings)).minusWeeks(1))
             else if (!showRamadan) openInvocations(act)
             model.requested.value = null

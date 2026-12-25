@@ -16,6 +16,7 @@ import app.rafiq.data.PrayerStatus
 import app.rafiq.data.Progress
 import app.rafiq.data.gardenFlow
 import app.rafiq.data.ReadingPlan
+import app.rafiq.data.VersePlace
 import app.rafiq.data.WeekGoal
 import app.rafiq.data.WeekStats
 import app.rafiq.domain.Act
@@ -38,6 +39,8 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 typealias Logs = Map<Pair<Long, Prayer>, PrayerStatus>
+
+data class Request(val act: Act? = null, val verse: VersePlace? = null)
 
 data class Remaining(val total: Int, val fromJournal: Int)
 
@@ -173,10 +176,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun setLastRead(surah: Int, verse: Int) = viewModelScope.launch { store.setLastRead(surah, verse) }
 
-    /** Série demandée par une notification, jusqu'à ce que l'écran l'ouvre. */
-    val requested = MutableStateFlow<Act?>(null)
+    /** Acte ou verset demandé par une notification ou le widget, jusqu'à ce que l'écran l'ouvre. */
+    val requested = MutableStateFlow<Request?>(null)
 
-    fun open(act: Act) { requested.value = act }
+    fun open(act: Act) { requested.value = Request(act = act) }
+
+    fun open(verse: VersePlace) { requested.value = Request(verse = verse) }
 
     fun showDay(date: LocalDate) { day.value = date }
 

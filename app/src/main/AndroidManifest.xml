@@ -51,6 +51,26 @@
 
         <receiver android:name=".alarm.ReminderReceiver" android:exported="false" />
 
+        <receiver
+            android:name=".widget.DayWidget"
+            android:exported="false"
+            android:label="@string/widget_day">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_jour" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.PrayerWidget"
+            android:exported="false"
+            android:label="@string/widget_prayer">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_priere" />
+        </receiver>
+
         <receiver android:name=".alarm.RescheduleReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

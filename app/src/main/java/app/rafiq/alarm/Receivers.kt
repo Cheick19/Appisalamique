@@ -14,6 +14,7 @@ import app.rafiq.domain.PrayerSlot
 import app.rafiq.domain.Reminders
 import app.rafiq.domain.weekOf
 import app.rafiq.rafiq
+import app.rafiq.widget.DayWidget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -21,7 +22,7 @@ import kotlinx.coroutines.launch
 import java.time.Duration
 import java.time.Instant
 
-private fun BroadcastReceiver.async(block: suspend () -> Unit) {
+internal fun BroadcastReceiver.async(block: suspend () -> Unit) {
     val result = goAsync()
     CoroutineScope(Dispatchers.Default).launch {
         try { block() } finally { result.finish() }
@@ -86,5 +87,8 @@ class ReminderReceiver : BroadcastReceiver() {
 /** Les alarmes disparaissent au redémarrage et deviennent fausses si l'heure change. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) =
-        async { PrayerScheduler.schedule(context, context.rafiq.settings.current()) }
+        async {
+            PrayerScheduler.schedule(context, context.rafiq.settings.current())
+            DayWidget.refresh(context)
+        }
 }

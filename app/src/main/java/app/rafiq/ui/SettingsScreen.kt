@@ -3,6 +3,8 @@ package app.rafiq.ui
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -58,6 +60,7 @@ import app.rafiq.domain.ReminderTime
 import app.rafiq.domain.Reminders
 import app.rafiq.domain.School
 import app.rafiq.domain.Settings
+import app.rafiq.widget.DayWidget
 import java.util.Locale
 
 private enum class Choice { PROFILE, SCHOOL, METHOD, HIGH_LATITUDE }
@@ -134,6 +137,12 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
                 Item(R.string.method, stringResource(settings.method.label)) { choice = Choice.METHOD }
                 Item(R.string.high_latitude, stringResource(settings.highLatitude.label)) { choice = Choice.HIGH_LATITUDE }
                 Stepper(stringResource(R.string.hijri_offset), settings.hijriOffset, -2..2) { v -> update { it.copy(hijriOffset = v) } }
+            }
+
+            if (AppWidgetManager.getInstance(context)?.isRequestPinAppWidgetSupported == true) Panel {
+                Item(R.string.widget_add, stringResource(R.string.widget_add_d)) {
+                    AppWidgetManager.getInstance(context).requestPinAppWidget(ComponentName(context, DayWidget::class.java), null, null)
+                }
             }
 
             Label(R.string.adjustments)

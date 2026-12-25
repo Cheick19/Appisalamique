@@ -9,10 +9,14 @@ import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import app.rafiq.data.VersePlace
 import app.rafiq.domain.Reminders
 import app.rafiq.ui.MainViewModel
 import app.rafiq.ui.RafiqRoot
 import app.rafiq.ui.RafiqTheme
+import app.rafiq.widget.DayWidget
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -35,6 +39,7 @@ class MainActivity : ComponentActivity() {
 
     private fun openFrom(intent: Intent) {
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        intent.getStringExtra(OPEN_VERSE)?.split(':')?.let { (surah, verse) -> model.open(VersePlace(surah.toInt(), verse.toInt())) }
         Reminders.acts.firstOrNull { it.name == intent.getStringExtra(OPEN_ACT) }?.let(model::open)
     }
 
@@ -44,5 +49,15 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch { model.reschedule() }
     }
 
-    companion object { const val OPEN_ACT = "open_act" }
+    override fun onStop() {
+        super.onStop()
+        // Une prière notée ou une étape faite doit se voir sur l'écran d'accueil. Plus long que la vie de cet écran.
+        CoroutineScope(Dispatchers.Default).launch { DayWidget.refresh(applicationContext) }
+    }
+
+    companion object {
+        const val OPEN_ACT = "open_act"
+        /** « sourate:verset » */
+        const val OPEN_VERSE = "open_verse"
+    }
 }

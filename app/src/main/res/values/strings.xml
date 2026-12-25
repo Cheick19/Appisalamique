@@ -643,4 +643,17 @@
         <item quantity="one">%d jour de jeûne</item>
         <item quantity="other">%d jours de jeûne</item>
     </plurals>
+
+    <!-- Widget -->
+    <string name="widget_day">Ma journée</string>
+    <string name="widget_day_d">La prochaine prière, les horaires, un verset et la prochaine étape du jour</string>
+    <string name="widget_prayer">Prochaine prière</string>
+    <string name="widget_prayer_d">La prochaine prière et le temps qui reste</string>
+    <string name="widget_next">Prochaine prière · %1$s</string>
+    <string name="widget_in">dans %s</string>
+    <string name="widget_source">%1$s, %2$d:%3$d</string>
+    <string name="widget_start">Ouvrez Rafiq pour choisir votre ville.</string>
+    <string name="widget_no_times">Suivez les horaires de votre mosquée.</string>
+    <string name="widget_add">Ajouter le widget à l\'écran d\'accueil</string>
+    <string name="widget_add_d">Prochaine prière, verset et étape du jour, sans ouvrir Rafiq</string>
 </resources>
