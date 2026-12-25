@@ -41,6 +41,7 @@ import app.rafiq.data.DayStep
 import app.rafiq.data.Guide
 import app.rafiq.data.daySteps
 import app.rafiq.domain.Act
+import app.rafiq.domain.Grove
 import app.rafiq.domain.PrayerCalculator
 import app.rafiq.domain.Reminders
 import app.rafiq.domain.weekOf
@@ -125,6 +126,7 @@ private fun Screens(model: MainViewModel) {
         // Leçon ouverte directement depuis le chemin du jour.
         var lesson by rememberSaveable { mutableStateOf<String?>(null) }
         var showPractice by rememberSaveable { mutableStateOf(false) }
+        var showGarden by rememberSaveable { mutableStateOf(false) }
         var showTasbih by rememberSaveable { mutableStateOf(false) }
         // Bilan de la semaine ouvert : son vendredi, en jours.
         var week by rememberSaveable { mutableStateOf<Long?>(null) }
@@ -179,6 +181,7 @@ private fun Screens(model: MainViewModel) {
             tab = Tab.TODAY
             showPractice = false
             showTasbih = false
+            showGarden = false
             week = null
             showRamadan = act == Act.FAST_RAMADAN
             showInvocations = false
@@ -214,7 +217,7 @@ private fun Screens(model: MainViewModel) {
             return@Surface
         }
         if (showTasbih) {
-            TasbihScreen(day, onBack = { showTasbih = false })
+            TasbihScreen(day, { model.zikrDone(it) }, onBack = { showTasbih = false })
             return@Surface
         }
         week?.let {
@@ -263,6 +266,23 @@ private fun Screens(model: MainViewModel) {
             }
             return@Surface
         }
+        // En dernier : ce que l'on ouvre depuis le jardin y ramène.
+        if (showGarden) {
+            val gardens by model.gardens.collectAsStateWithLifecycle()
+            gardens?.let { all ->
+                GardenScreen(all, now, day, settings, onGrow = { grove ->
+                    when (grove) {
+                        Grove.TREES -> { showGarden = false; tab = Tab.TRACKING }
+                        Grove.FLOWERS -> openInvocations(null)
+                        Grove.RIVER -> { showGarden = false; tab = Tab.QURAN }
+                        Grove.LIGHTS -> { lesson = null; showCourse = true }
+                        Grove.WORKS -> showPractice = true
+                        Grove.PALMS -> showRamadan = true
+                    }
+                }, onBack = { showGarden = false })
+            }
+            return@Surface
+        }
         BackHandler(tab != Tab.TODAY) { tab = Tab.TODAY }
 
         Scaffold(
@@ -301,6 +321,8 @@ private fun Screens(model: MainViewModel) {
                                 DayPathPanel(steps, acts, day, done, openStep)
                                 val current by model.currentWeek.collectAsStateWithLifecycle()
                                 WeekCard(day, current, openWeek)
+                                val gardens by model.gardens.collectAsStateWithLifecycle()
+                                gardens?.let { GardenCard(it, now, settings) { showGarden = true } }
                             },
                             onTasbih = { showTasbih = true },
                             onKahf = { openSurah(18, 1) },

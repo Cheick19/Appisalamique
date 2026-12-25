@@ -16,9 +16,9 @@ import kotlinx.coroutines.flow.combine
 import java.time.LocalDate
 
 /** Le nom des entrées est stocké en base : ne pas les renommer. */
-enum class Progress { VERSES, REVIEW, LESSON }
+enum class Progress { VERSES, REVIEW, LESSON, NAME, INVOCATION, ZIKR, OLD_PRAYER, OLD_FAST }
 
-/** Ce qui a été appris, jour par jour. [item] : numéro de la sourate ou nom de la leçon. [count] : versets ajoutés. */
+/** Ce qui a été appris, jour par jour. [item] : numéro de la sourate, nom de la leçon, du texte, du zikr… [count] : versets ajoutés, ou nombre de fois. */
 @Entity(primaryKeys = ["epochDay", "kind", "item"])
 data class Learned(val epochDay: Long, val kind: Progress, val item: String, val count: Int)
 
@@ -60,8 +60,19 @@ abstract class WeekDao {
     @Query("DELETE FROM WeekGoal WHERE week = :week")
     abstract suspend fun removeGoal(week: Long)
 
+    @Query("SELECT * FROM Learned")
+    abstract fun allLearned(): Flow<List<Learned>>
+
     @Upsert
     abstract suspend fun setLearned(row: Learned)
+
+    @Query("DELETE FROM Learned WHERE kind = :kind AND item = :item")
+    abstract suspend fun unlearn(kind: Progress, item: String)
+
+    /** Ajoute [n] à ce qui est déjà noté ce jour-là. */
+    @Transaction
+    open suspend fun addLearned(day: Long, kind: Progress, item: String, n: Int = 1) =
+        setLearned(Learned(day, kind, item, n + (countOf(day, kind, item) ?: 0)))
 
     @Query("SELECT count FROM Learned WHERE epochDay = :day AND kind = :kind AND item = :item")
     protected abstract suspend fun countOf(day: Long, kind: Progress, item: String): Int?
@@ -75,7 +86,7 @@ abstract class WeekDao {
     @Query("DELETE FROM MemoRow WHERE surah = :surah")
     protected abstract suspend fun removeMemo(surah: Int)
 
-    @Query("DELETE FROM Learned WHERE kind != 'LESSON' AND item = :surah")
+    @Query("DELETE FROM Learned WHERE kind IN ('VERSES', 'REVIEW') AND item = :surah")
     protected abstract suspend fun removeLearned(surah: String)
 
     /** Enregistre l'avancée d'une sourate et note ce qui est nouveau à la date [day]. */

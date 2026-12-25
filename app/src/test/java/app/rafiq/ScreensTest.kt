@@ -124,6 +124,7 @@ class ScreensTest {
         runBlocking {
             ui.activity.dataStore.edit { it.clear() }
             ui.activity.getSharedPreferences("tasbih", 0).edit().clear().commit()
+            ui.activity.getSharedPreferences("jardin", 0).edit().clear().commit()
             ui.activity.rafiq.settings.update { Settings() }
         }
         waitFor("Continuer")
@@ -185,6 +186,7 @@ class ScreensTest {
         shot("$theme-9-qibla")
 
         ui.onNodeWithText("Aujourd'hui").performClick()
+        garden(theme)
         ui.onNodeWithContentDescription("Réglages").performScrollTo().performClick()
         ui.onNodeWithText("Écouter l'adhan maintenant").performScrollTo()
         shot("$theme-195-adhan")
@@ -313,6 +315,26 @@ class ScreensTest {
         waitFor("La semaine dernière")
         ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Suivi").performClick()
+    }
+
+    /** Tout ce qui a été fait plus haut dans l'application doit se voir au jardin. */
+    private fun garden(theme: String) {
+        ui.onNodeWithText("Mon jardin").performScrollTo()
+        shot("$theme-210-carte-jardin")
+        ui.onNodeWithText("Mon jardin").performClick()
+        waitFor("Voici ce que vous avez déjà fait pousser.")
+        shot("$theme-211-jardin")
+        ui.onNodeWithText("1 bonne action").performScrollTo()
+        ui.onNodeWithText("1 prière").assertExists()
+        ui.onNode(hasText("invocation", true) and hasText("Les fleurs")).assertExists()
+        ui.onNodeWithText("Les palmiers dattiers").performScrollTo()
+        shot("$theme-212-jardin")
+        // Ce que l'on ouvre depuis le jardin y ramène.
+        ui.onNodeWithText("Le chemin et ses lanternes").performScrollTo().performClick()
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Tout est là. La prochaine bonne action se verra ici.")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Prochaine prière")
     }
 
     private fun path(theme: String) {

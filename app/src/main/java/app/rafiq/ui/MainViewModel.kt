@@ -14,6 +14,7 @@ import app.rafiq.data.TextMemoRow
 import app.rafiq.data.PrayerLog
 import app.rafiq.data.PrayerStatus
 import app.rafiq.data.Progress
+import app.rafiq.data.gardenFlow
 import app.rafiq.data.ReadingPlan
 import app.rafiq.data.WeekGoal
 import app.rafiq.data.WeekStats
@@ -100,7 +101,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     val namesKnown = store.namesKnown.stateIn(viewModelScope, whileVisible, emptySet())
 
-    fun setNameKnown(name: String, known: Boolean) = viewModelScope.launch { store.setNameKnown(name, known) }
+    fun setNameKnown(name: String, known: Boolean) = viewModelScope.launch {
+        store.setNameKnown(name, known)
+        if (known) day.value?.let { weeks.setLearned(Learned(it.toEpochDay(), Progress.NAME, name, 1)) } else weeks.unlearn(Progress.NAME, name)
+    }
+
+    /** Les jardins, null tant qu'ils ne sont pas lus. */
+    val gardens = gardenFlow(journal, weeks, fasts).stateIn(viewModelScope, whileVisible, null)
+
+    /** Un zikr mené à son terme : une fleur par zikr et par jour. */
+    fun zikrDone(id: String) = viewModelScope.launch { day.value?.let { weeks.setLearned(Learned(it.toEpochDay(), Progress.ZIKR, id, 1)) } }
+
+    private suspend fun oldDebt(kind: Progress, item: String) { day.value?.let { weeks.addLearned(it.toEpochDay(), kind, item) } }
 
     val fastLogs = fasts.logs().map { list -> list.associate { it.epochDay to it.status } }
         .stateIn(viewModelScope, whileVisible, emptyMap())
@@ -114,7 +126,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (status == null) fasts.clearLog(date.toEpochDay()) else fasts.setLog(FastLog(date.toEpochDay(), status))
     }
 
-    fun makeUpFast() = viewModelScope.launch { fasts.makeUpOne() }
+    fun makeUpFast() = viewModelScope.launch { if (fasts.makeUpOne()) oldDebt(Progress.OLD_FAST, "jeûne") }
 
     fun setFastsToMakeUp(total: Int) = viewModelScope.launch { fasts.setRemaining(total) }
 
@@ -135,10 +147,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }.stateIn(viewModelScope, whileVisible, emptyMap())
 
     fun saveTextMemo(text: String, m: Memo) = viewModelScope.launch {
+        val before = textMemos.value[text]
         memoTable.saveText(TextMemoRow(text, m.verses, m.level, m.review?.toEpochDay()))
+        // Un nouveau morceau su, ou une révision.
+        if (m != before) day.value?.let { weeks.addLearned(it.toEpochDay(), Progress.INVOCATION, text) }
     }
 
-    fun removeTextMemo(text: String) = viewModelScope.launch { memoTable.forgetText(text) }
+    fun removeTextMemo(text: String) = viewModelScope.launch {
+        memoTable.forgetText(text)
+        weeks.unlearn(Progress.INVOCATION, text)
+    }
 
     fun week(start: LocalDate) = weeks.week(start)
 
@@ -179,7 +197,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (done) journal.addAct(ActDone(date.toEpochDay(), act)) else journal.removeAct(date.toEpochDay(), act)
     }
 
-    fun makeUpOne(prayer: Prayer) = viewModelScope.launch { journal.makeUpOne(prayer) }
+    fun makeUpOne(prayer: Prayer) = viewModelScope.launch { if (journal.makeUpOne(prayer)) oldDebt(Progress.OLD_PRAYER, prayer.name) }
 
     fun setRemaining(prayer: Prayer, total: Int) = viewModelScope.launch { journal.setRemaining(prayer, total) }
 }

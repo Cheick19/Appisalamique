@@ -52,7 +52,7 @@ private const val EDIT = "composer"
 private const val PICK = "choisir"
 
 @Composable
-fun TasbihScreen(day: LocalDate, onBack: () -> Unit) {
+fun TasbihScreen(day: LocalDate, onDone: (String) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val content = remember { Tasbih.load(context) }
     val store = remember { TasbihStore(context) }
@@ -70,7 +70,7 @@ fun TasbihScreen(day: LocalDate, onBack: () -> Unit) {
         wird.id -> wird.takeIf { mine.isNotEmpty() }
         else -> content.groups.flatMap { it.items }.firstOrNull { it.id == open }
     }
-    if (dhikr != null) TasbihCounter(dhikr, day, store, back)
+    if (dhikr != null) TasbihCounter(dhikr, day, store, { onDone(dhikr.id) }, back)
     else when (open) {
         EDIT -> WirdEditor(mine, ::save, { open = PICK }, back)
         PICK -> Page(stringResource(R.string.wird_pick), back) {

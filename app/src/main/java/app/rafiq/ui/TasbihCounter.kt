@@ -86,7 +86,7 @@ private data class Frame(val key: Int, val step: DhikrStep, val count: Int, val 
 
 /** Tout l'écran compte : on touche n'importe où, sans avoir à regarder. */
 @Composable
-fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onBack: () -> Unit) {
+fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
     var options by rememberSaveable { mutableStateOf(false) }
@@ -114,6 +114,7 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onBack: () -
             view.playSoundEffect(SoundEffectConstants.CLICK)
             val end = if (dhikr.isSeries) SeriesPlace(step, inStep).add(sizes).let { next -> (next.step != step).also { go(next) } }
             else { set(count + 1); target > 0 && count % target == 0 }
+            if (if (dhikr.isSeries) step >= sizes.size else count % round == 0) onDone()
             if (vibrate) context.buzz(end)
         }
     }

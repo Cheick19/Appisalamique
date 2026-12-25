@@ -589,4 +589,58 @@
     <string name="learn_show_next">Montrer le morceau suivant</string>
     <string name="learn_back_to">Revoir le morceau %1$d</string>
     <string name="learn_again">Revoir morceau par morceau</string>
+
+    <!-- Mon jardin -->
+    <string name="garden">Mon jardin</string>
+    <string name="garden_card">Il pousse avec ce que vous faites. Entrez le voir.</string>
+    <string name="garden_card_empty">Une terre vous attend : la première prière y plante un arbre.</string>
+    <string name="garden_bare">Une terre vide, prête à être plantée.</string>
+    <string name="garden_see">Le jardin. On y voit : %1$s.</string>
+    <string name="garden_previous">Jardin précédent</string>
+    <string name="garden_next">Jardin suivant</string>
+    <string name="garden_rank">Jardin %1$d sur %2$d</string>
+    <string name="garden_first">Votre terre est prête. Notez une prière, dites une invocation ou suivez une leçon : quelque chose y poussera.</string>
+    <string name="garden_already">Voici ce que vous avez déjà fait pousser.</string>
+    <string name="garden_news">Depuis votre dernière visite : %1$s.</string>
+    <string name="garden_waited">Content de vous revoir. Le jardin vous attendait, rien n\'a disparu.</string>
+    <string name="garden_same">Tout est là. La prochaine bonne action se verra ici.</string>
+    <string name="garden_legend">Ce qui le fait pousser</string>
+    <string name="grove_trees">Les arbres</string>
+    <string name="grove_trees_d">Les prières, à l\'heure, en retard ou rattrapées</string>
+    <string name="grove_flowers">Les fleurs</string>
+    <string name="grove_flowers_d">Les invocations et le tasbih</string>
+    <string name="grove_river">La rivière</string>
+    <string name="grove_river_d">Le Coran, lu et appris par cœur</string>
+    <string name="grove_lights">Le chemin et ses lanternes</string>
+    <string name="grove_lights_d">Les leçons et les noms d\'Allah</string>
+    <string name="grove_works">La maison, le puits, le potager</string>
+    <string name="grove_works_d">La bonne action du jour et la famille</string>
+    <string name="grove_palms">Les palmiers dattiers</string>
+    <string name="grove_palms_d">Les jours de jeûne</string>
+    <string name="garden_rule">Rien ne fane, même après une longue absence. Quand une partie est pleine, un nouveau jardin s\'ouvre et l\'ancien reste visible.</string>
+    <string name="garden_note">Ce jardin est une image pour encourager, dessinée par l\'application. Il ne mesure ni la foi ni la récompense, qu\'Allah seul connaît, et ne représente pas le Paradis.</string>
+    <plurals name="grove_trees_n">
+        <item quantity="one">%d prière</item>
+        <item quantity="other">%d prières</item>
+    </plurals>
+    <plurals name="grove_flowers_n">
+        <item quantity="one">%d invocation ou zikr</item>
+        <item quantity="other">%d invocations ou zikr</item>
+    </plurals>
+    <plurals name="grove_river_n">
+        <item quantity="one">%d verset ou lecture</item>
+        <item quantity="other">%d versets ou lectures</item>
+    </plurals>
+    <plurals name="grove_lights_n">
+        <item quantity="one">%d chose apprise</item>
+        <item quantity="other">%d choses apprises</item>
+    </plurals>
+    <plurals name="grove_works_n">
+        <item quantity="one">%d bonne action</item>
+        <item quantity="other">%d bonnes actions</item>
+    </plurals>
+    <plurals name="grove_palms_n">
+        <item quantity="one">%d jour de jeûne</item>
+        <item quantity="other">%d jours de jeûne</item>
+    </plurals>
 </resources>

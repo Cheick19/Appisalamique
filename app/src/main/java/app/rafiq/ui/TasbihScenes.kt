@@ -52,11 +52,11 @@ fun DrawScope.scene(scene: Int, progress: Float, dark: Boolean, grain: Brush) {
     drawRect(grain)
 }
 
-private val DrawScope.w get() = size.width
-private val DrawScope.h get() = size.height
+internal val DrawScope.w get() = size.width
+internal val DrawScope.h get() = size.height
 
 /** Colline : une ligne ondulée de [left] à [right] (fractions de la hauteur), remplie jusqu'en bas. */
-private fun DrawScope.hill(left: Float, middle: Float, right: Float, color: Color, shown: Float) {
+internal fun DrawScope.hill(left: Float, middle: Float, right: Float, color: Color, shown: Float) {
     if (shown <= 0) return
     val drop = (1 - shown) * h * .12f
     drawPath(Path().apply {
@@ -66,12 +66,12 @@ private fun DrawScope.hill(left: Float, middle: Float, right: Float, color: Colo
     }, color, alpha = shown)
 }
 
-private fun DrawScope.halo(center: Offset, radius: Float, color: Color) {
+internal fun DrawScope.halo(center: Offset, radius: Float, color: Color) {
     for (i in 3 downTo 1) drawCircle(color, radius * (1 + i * .42f), center, alpha = .16f)
     drawCircle(color, radius, center)
 }
 
-private fun DrawScope.palm(x: Float, y: Float, height: Float, lean: Float, trunk: Color, leaf: Color, shown: Float) {
+internal fun DrawScope.palm(x: Float, y: Float, height: Float, lean: Float, trunk: Color, leaf: Color, shown: Float) {
     if (shown <= 0) return
     val top = Offset(x + lean * shown, y - height * shown)
     drawPath(Path().apply { moveTo(x, y); quadraticTo(x + lean * .1f, y - height * .6f * shown, top.x, top.y) }, trunk, style = Stroke(height * .055f, cap = StrokeCap.Round))
@@ -87,14 +87,14 @@ private fun DrawScope.palm(x: Float, y: Float, height: Float, lean: Float, trunk
     }
 }
 
-private fun DrawScope.cloud(x: Float, y: Float, r: Float, color: Color, shown: Float) {
+internal fun DrawScope.cloud(x: Float, y: Float, r: Float, color: Color, shown: Float) {
     if (shown <= 0) return
     listOf(Triple(-1.2f, .2f, .7f), Triple(-.35f, -.15f, 1f), Triple(.65f, .05f, .8f), Triple(1.4f, .3f, .55f)).forEach { (dx, dy, k) ->
         drawCircle(color, r * k * shown, Offset(x + dx * r, y + dy * r), alpha = .85f * shown)
     }
 }
 
-private fun DrawScope.dots(seed: Int, count: Int, left: Float, top: Float, right: Float, bottom: Float, radius: Float, colors: List<Color>, shown: Float) {
+internal fun DrawScope.dots(seed: Int, count: Int, left: Float, top: Float, right: Float, bottom: Float, radius: Float, colors: List<Color>, shown: Float) {
     val random = Random(seed)
     repeat(count) { i ->
         val at = Offset(w * (left + (right - left) * random.nextFloat()), h * (top + (bottom - top) * random.nextFloat()))

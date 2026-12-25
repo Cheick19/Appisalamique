@@ -69,6 +69,9 @@ abstract class JournalDao {
     @Query("SELECT * FROM ActDone WHERE epochDay >= :from AND act IN (:acts)")
     abstract fun actsSince(from: Long, acts: List<Act>): Flow<List<ActDone>>
 
+    @Query("SELECT * FROM ActDone")
+    abstract fun allActs(): Flow<List<ActDone>>
+
     @Upsert
     abstract suspend fun addAct(done: ActDone)
 
@@ -93,12 +96,13 @@ abstract class JournalDao {
     @Query("SELECT * FROM PrayerLog WHERE status = 'MISSED' AND prayer = :prayer ORDER BY epochDay LIMIT 1")
     protected abstract suspend fun oldestMissed(prayer: Prayer): PrayerLog?
 
-    /** Une prière rattrapée : on solde d'abord l'ancien retard, puis la plus ancienne prière notée manquée. */
+    /** Une prière rattrapée : on solde d'abord l'ancien retard, puis la plus ancienne prière notée manquée. Vrai pour l'ancien retard. */
     @Transaction
-    open suspend fun makeUpOne(prayer: Prayer) {
+    open suspend fun makeUpOne(prayer: Prayer): Boolean {
         val old = backlogOf(prayer) ?: 0
         if (old > 0) setBacklog(Backlog(prayer, old - 1))
         else oldestMissed(prayer)?.let { setLog(it.copy(status = PrayerStatus.MADE_UP)) }
+        return old > 0
     }
 
     /** Fixe le total à rattraper. Il ne peut pas descendre sous les prières notées manquées au journal. */
@@ -133,10 +137,11 @@ abstract class FastDao {
 
     /** Un jour rattrapé : même règle que pour les prières, l'ancien retard d'abord. */
     @Transaction
-    open suspend fun makeUpOne() {
+    open suspend fun makeUpOne(): Boolean {
         val old = backlogNow() ?: 0
         if (old > 0) setBacklog(FastBacklog(old - 1))
         else missed().firstOrNull()?.let { setLog(it.copy(status = FastStatus.MADE_UP)) }
+        return old > 0
     }
 
     @Transaction

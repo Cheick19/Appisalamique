@@ -197,6 +197,10 @@ Pratiques du jour dans `assets/pratiques.json` (28, une par jour). Points à vé
 
 Le bilan cite Coran 59:18 (texte et traduction de l'onglet Coran). À vérifier : le choix du verset, et l'objectif « Prier N prières à l'heure », présenté comme un palier avec le rappel que les cinq prières restent obligatoires.
 
+## Mon jardin
+
+Un dessin qui se remplit avec les actes notés. Il est dit à l'écran qu'il ne mesure ni la foi ni la récompense et ne représente pas le Paradis. À vérifier : ce principe et cette phrase conviennent-ils ?
+
 ## Tasbih
 
 Contenu dans `assets/tasbih.json`, textes dans `textes.json`. L'arabe a été comparé, sans les voyelles, à une base de hadiths et au Coran.
