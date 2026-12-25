@@ -172,7 +172,7 @@
     <string name="mode_sound">Son court</string>
     <string name="mode_adhan">Adhan</string>
     <string name="mode_adhan_d">L\'appel à la prière en entier, sauf si le téléphone est en silencieux</string>
-    <string name="about">Rafiq n\'utilise internet que pour télécharger les récitations du Coran que vous choisissez. Votre suivi et votre position restent sur ce téléphone. Pour une question personnelle, adressez-vous à un imam ou à une personne de science.</string>
+    <string name="about">Rafiq n\'utilise internet que pour télécharger les récitations du Coran que vous choisissez. Votre suivi et votre position restent sur ce téléphone, et aucune statistique n\'est envoyée. Pour une question personnelle, adressez-vous à un imam ou à une personne de science.</string>
 
     <string name="method_mwl">Ligue islamique mondiale (18°/17°)</string>
     <string name="method_fr">France, 12°/12°</string>
@@ -669,4 +669,48 @@
     <string name="mood_done">Qu\'Allah l\'accepte de vous.</string>
     <string name="mood_care">Demander de l\'aide n\'est pas un manque de foi. Si cela dure ou devient trop lourd, parlez-en à un proche et à un soignant. Si vous pensez à vous faire du mal, ne gardez pas cela pour vous : appelez tout de suite un proche ou les secours de votre pays.</string>
     <string name="mood_unreviewed">Version d\'essai : ces choix de versets, de hadiths et d\'invocations n\'ont pas encore été relus par une personne de science. Ils accompagnent, ils ne remplacent ni un savant ni un soignant.</string>
+
+    <!-- Statistiques facultatives et avis -->
+    <string name="section_improve">Améliorer Rafiq</string>
+    <string name="usage">Statistiques anonymes</string>
+    <string name="usage_d">Voir ce qui est compté, accepter ou arrêter</string>
+    <string name="usage_ask">Voulez-vous aider à améliorer Rafiq ?</string>
+    <string name="usage_intro">Avec votre accord, Rafiq prépare un petit résumé par semaine. Il sert à savoir quelles parties sont utiles. Si vous refusez, l\'application marche exactement pareil.</string>
+    <string name="usage_counted">Ce qui est compté</string>
+    <string name="usage_counted_d">Le nombre de jours d\'utilisation, les parties ouvertes, depuis combien de semaines environ vous participez, environ combien de leçons sont finies, votre profil, votre pays et la version de l\'application.</string>
+    <string name="usage_never">Ce qui n\'est jamais compté</string>
+    <string name="usage_never_d">Vos prières et vos jeûnes, ce que vous lisez ou récitez, votre voix, votre ville, votre nom, et tout ce qui touche à « Comment allez-vous ? ».</string>
+    <string name="usage_unsent">Pour l\'instant, ce résumé reste sur votre téléphone : Rafiq n\'envoie rien. Avant tout envoi, votre accord vous sera redemandé.</string>
+    <string name="usage_child">Pour un enfant, c\'est au parent de répondre. Vous pouvez changer d\'avis à tout moment dans les réglages.</string>
+    <string name="usage_yes">Oui</string>
+    <string name="usage_no">Non</string>
+    <string name="usage_start">J\'accepte</string>
+    <string name="usage_on">Merci de votre aide. Voici exactement ce qui est compté, rien de plus.</string>
+    <string name="usage_current">Cette semaine</string>
+    <string name="usage_last">Semaine passée</string>
+    <string name="usage_share">Partager ce résumé</string>
+    <string name="usage_stop">Arrêter et tout effacer</string>
+    <string name="usage_none">aucun</string>
+    <string name="usage_week">Semaine du %1$s</string>
+    <string name="usage_days">Jours d\'utilisation : %1$d</string>
+    <string name="usage_parts">Parties ouvertes : %1$s</string>
+    <string name="usage_seniority">Semaine de participation : %1$s</string>
+    <string name="usage_lessons">Leçons finies : %1$s</string>
+    <string name="usage_profile">Profil : %1$s</string>
+    <string name="usage_country">Pays : %1$s</string>
+    <string name="usage_version">Version : %1$s</string>
+    <string name="usage_between">entre %1$d et %2$d</string>
+    <string name="usage_or_more">%1$d ou plus</string>
+    <string name="feedback">Votre avis</string>
+    <string name="feedback_d">Dire ce qui manque ou ce qui ne va pas</string>
+    <string name="feedback_missing">Qu\'est-ce qui vous manque dans Rafiq ?</string>
+    <string name="feedback_hard">Qu\'est-ce qui est difficile à comprendre ou à utiliser ?</string>
+    <string name="feedback_best">Quelle partie vous aide le plus, et pourquoi ?</string>
+    <string name="feedback_error">Avez-vous vu une erreur ? Dans quelle partie ?</string>
+    <string name="feedback_answer">Répondre</string>
+    <string name="feedback_yours">Votre réponse</string>
+    <string name="feedback_note">Rafiq ne garde pas votre réponse et ne l\'envoie pas. Vous choisissez à qui la partager, par exemple par message ou par e-mail. N\'y mettez rien d\'intime.</string>
+    <string name="feedback_heading">Avis sur Rafiq, version %1$s</string>
+    <string name="feedback_share">Partager ma réponse</string>
+    <string name="feedback_other">Une autre question</string>
 </resources>

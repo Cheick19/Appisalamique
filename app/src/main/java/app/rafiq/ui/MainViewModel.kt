@@ -13,7 +13,9 @@ import app.rafiq.data.MemoRow
 import app.rafiq.data.TextMemoRow
 import app.rafiq.data.PrayerLog
 import app.rafiq.data.PrayerStatus
+import app.rafiq.data.Part
 import app.rafiq.data.Progress
+import app.rafiq.data.Usage
 import app.rafiq.data.gardenFlow
 import app.rafiq.data.ReadingPlan
 import app.rafiq.data.VersePlace
@@ -187,6 +189,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun open(verse: VersePlace) { requested.value = Request(verse = verse) }
 
     fun showDay(date: LocalDate) { day.value = date }
+
+    private val usageStore = app.rafiq.usage
+
+    /** null tant que la réponse n'est pas lue, pour ne pas reposer la question. */
+    val usage = usageStore.usage.stateIn(viewModelScope, whileVisible, null as Usage?)
+
+    fun setConsent(yes: Boolean) = viewModelScope.launch { usageStore.setConsent(yes) }
+
+    fun noteUsage(date: LocalDate, part: Part?) = viewModelScope.launch { usageStore.note(date, part) }
+
+    fun planQuestion(date: LocalDate) = viewModelScope.launch { usageStore.planQuestion(date) }
+
+    fun nextQuestion(date: LocalDate) = viewModelScope.launch { usageStore.nextQuestion(date) }
 
     fun updateSettings(change: (Settings) -> Settings) = viewModelScope.launch {
         store.update(change)

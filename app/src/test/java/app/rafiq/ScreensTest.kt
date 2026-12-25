@@ -19,6 +19,8 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -46,6 +48,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.media3.session.MediaSessionService
 import app.rafiq.data.dataStore
+import app.rafiq.data.usageStore
 import app.rafiq.audio.PlaybackService
 import app.rafiq.domain.Act
 import app.rafiq.domain.ReminderTime
@@ -123,6 +126,7 @@ class ScreensTest {
         // DataStore reste en mémoire d'un test à l'autre.
         runBlocking {
             ui.activity.dataStore.edit { it.clear() }
+            ui.activity.usageStore.edit { it.clear() }
             ui.activity.getSharedPreferences("tasbih", 0).edit().clear().commit()
             ui.activity.getSharedPreferences("jardin", 0).edit().clear().commit()
             ui.activity.rafiq.settings.update { Settings() }
@@ -138,6 +142,9 @@ class ScreensTest {
         ui.onNodeWithText("Bamako, Mali").performClick()
         ui.onNodeWithText("Activer les notifications").performClick()
 
+        waitFor("Voulez-vous aider à améliorer Rafiq ?")
+        shot("$theme-230-accord")
+        ui.onNodeWithText("Oui").performClick()
         waitFor("Prochaine prière")
         shot("$theme-4-aujourdhui")
         path(theme)
@@ -202,6 +209,7 @@ class ScreensTest {
         ui.onNodeWithText("Mon chemin du jour").performScrollTo()
         ui.onNodeWithText("Leçon du jour").performScrollTo()
         shot("$theme-162-reglages")
+        improve(theme)
         reminders(theme)
         duringRamadan(theme)
     }
@@ -316,6 +324,24 @@ class ScreensTest {
         waitFor("La semaine dernière")
         ui.onNodeWithContentDescription("Retour").performClick()
         ui.onNodeWithText("Suivi").performClick()
+    }
+
+    private fun improve(theme: String) {
+        ui.onNodeWithText("Statistiques anonymes").performScrollTo().performClick()
+        waitFor("Jours d'utilisation : 1")
+        ui.onNodeWithText("Mon jardin", substring = true).assertExists()
+        // « Comment allez-vous ? » a été ouvert plus haut : il ne doit figurer dans aucun résumé.
+        ui.onAllNodesWithText("Comment allez-vous", substring = true).assertCountEquals(1)
+        shot("$theme-231-statistiques")
+        ui.onNodeWithText("Arrêter et tout effacer").performScrollTo().performClick()
+        waitFor("J'accepte")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        ui.onNodeWithText("Votre avis").performScrollTo().performClick()
+        ui.onNodeWithText("Partager ma réponse").assertIsNotEnabled()
+        ui.onNodeWithText("Votre réponse").performTextInput("Plus de leçons")
+        ui.onNodeWithText("Partager ma réponse").assertIsEnabled()
+        shot("$theme-232-avis")
+        ui.onNodeWithContentDescription("Retour").performClick()
     }
 
     private fun mood(theme: String) {

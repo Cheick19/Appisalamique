@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.rafiq.R
+import app.rafiq.data.Part
 import app.rafiq.data.DayStep
 import app.rafiq.data.Guide
 import app.rafiq.data.daySteps
@@ -85,6 +86,7 @@ fun RafiqRoot(model: MainViewModel) {
     val today = LocalDate.now()
     val requested by model.requested.collectAsStateWithLifecycle()
     LaunchedEffect(requested) { if (requested != null) learning = null }
+    LaunchedEffect(learning) { if (learning != null) model.noteUsage(today, Part.INVOCATIONS) }
     val learn = Learn(memos.values.count { it.isDue(today) }) { learning = it.orEmpty() }
     Box {
         Box(if (learning == null) Modifier else Modifier.clearAndSetSemantics {}) {
@@ -111,6 +113,8 @@ private fun Screens(model: MainViewModel) {
             return@Surface
         }
 
+        val answered by model.usage.collectAsStateWithLifecycle()
+        val usage = answered ?: return@Surface
         val now by rememberNow()
         val day = remember(now, settings) { PrayerCalculator.worshipDate(now, settings) }
         LaunchedEffect(day) { model.showDay(day) }
@@ -120,6 +124,8 @@ private fun Screens(model: MainViewModel) {
         val remaining by model.remaining.collectAsStateWithLifecycle()
         var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
         var showSettings by rememberSaveable { mutableStateOf(false) }
+        var showUsage by rememberSaveable { mutableStateOf(false) }
+        var showFeedback by rememberSaveable { mutableStateOf(false) }
         var showGuide by rememberSaveable { mutableStateOf(false) }
         var showHajj by rememberSaveable { mutableStateOf(false) }
         var showCourse by rememberSaveable { mutableStateOf(false) }
@@ -173,6 +179,8 @@ private fun Screens(model: MainViewModel) {
         LaunchedEffect(requested) {
             val (act, place) = requested ?: return@LaunchedEffect
             showSettings = false
+            showUsage = false
+            showFeedback = false
             showGuide = false
             showHajj = false
             showCourse = false
@@ -198,9 +206,47 @@ private fun Screens(model: MainViewModel) {
         // Garde la position de chaque onglet quand un écran s'ouvre par-dessus.
         val screens = rememberSaveableStateHolder()
 
+        if (usage.consent == null) {
+            ConsentScreen { model.setConsent(it) }
+            return@Surface
+        }
+        val part = when {
+            // Les réglages et « Comment allez-vous ? » ne sont pas comptés. Même ordre que les écrans ci-dessous.
+            showUsage || showFeedback || showSettings || showMood -> null
+            showGuide -> Part.PRAYER_GUIDE
+            showHajj -> Part.HAJJ
+            showCourse -> Part.COURSE
+            showPractice -> null
+            showTasbih -> Part.TASBIH
+            week != null -> Part.WEEK
+            showMemorize -> Part.MEMORIZE
+            name != null -> Part.NAMES
+            surah != null -> Part.QURAN
+            showRamadan -> Part.RAMADAN
+            showInvocations -> Part.INVOCATIONS
+            showGarden -> Part.GARDEN
+            else -> when (tab) {
+                Tab.TODAY -> null
+                Tab.PRAYER -> Part.PRAYER_TIMES
+                Tab.QURAN -> Part.QURAN
+                Tab.TRACKING -> Part.TRACKING
+                Tab.QIBLA -> Part.QIBLA
+            }
+        }
+        LaunchedEffect(usage.consent, today, part) { model.noteUsage(today, part) }
+        LaunchedEffect(Unit) { model.planQuestion(today) }
+
+        if (showUsage) {
+            UsageScreen(usage, settings, lessonsDone.size, { model.setConsent(it) }, onBack = { showUsage = false })
+            return@Surface
+        }
+        if (showFeedback) {
+            FeedbackScreen(usage.question, { model.nextQuestion(today) }, onBack = { showFeedback = false })
+            return@Surface
+        }
         if (showSettings) {
             BackHandler { showSettings = false }
-            SettingsScreen(settings, model::updateSettings, onBack = { showSettings = false })
+            SettingsScreen(settings, model::updateSettings, { showUsage = true }, { showFeedback = true }, onBack = { showSettings = false })
             return@Surface
         }
         if (showGuide) {
@@ -331,6 +377,7 @@ private fun Screens(model: MainViewModel) {
                                 MoodCard { showMood = true }
                                 val gardens by model.gardens.collectAsStateWithLifecycle()
                                 gardens?.let { GardenCard(it, now, settings) { showGarden = true } }
+                                if (usage.asksOn(today)) FeedbackCard(usage.question, { showFeedback = true }) { model.nextQuestion(today) }
                             },
                             onTasbih = { showTasbih = true },
                             onKahf = { openSurah(18, 1) },

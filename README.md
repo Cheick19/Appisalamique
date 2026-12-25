@@ -25,7 +25,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Qibla** : boussole corrigée de la déclinaison magnétique
 - **Notifications** : réglables prière par prière, avec l'adhan en entier (fourni, ou un fichier de l'utilisateur) ; rappels pour les invocations
 
-Internet ne sert qu'à télécharger, depuis Wikimedia Commons, les récitations demandées par l'utilisateur. Le suivi et la position restent sur le téléphone.
+Internet ne sert qu'à télécharger, depuis Wikimedia Commons, les récitations demandées par l'utilisateur. Le suivi et la position restent sur le téléphone. Les statistiques anonymes sont facultatives et ne sont pas envoyées : voir [docs/STATISTIQUES.md](docs/STATISTIQUES.md).
 
 ## Construire
 

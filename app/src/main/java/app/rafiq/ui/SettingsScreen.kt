@@ -67,7 +67,7 @@ private enum class Choice { PROFILE, SCHOOL, METHOD, HIGH_LATITUDE }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit, onBack: () -> Unit) {
+fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit, onUsage: () -> Unit, onFeedback: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
     var choice by remember { mutableStateOf<Choice?>(null) }
     var notifying by remember { mutableStateOf<Prayer?>(null) }
@@ -210,6 +210,11 @@ fun SettingsScreen(settings: Settings, update: ((Settings) -> Settings) -> Unit,
                 stringResource(R.string.reminders_note), Modifier.padding(horizontal = 4.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            Label(R.string.section_improve)
+            Panel {
+                Item(R.string.usage, stringResource(R.string.usage_d), onUsage)
+                Item(R.string.feedback, stringResource(R.string.feedback_d), onFeedback)
+            }
             Text(
                 stringResource(R.string.about), Modifier.padding(4.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,

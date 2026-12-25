@@ -10,9 +10,11 @@ import app.rafiq.audio.Speech
 import app.rafiq.audio.VerseTimings
 import app.rafiq.data.RafiqDatabase
 import app.rafiq.data.SettingsStore
+import app.rafiq.data.UsageStore
 
 class RafiqApp : Application() {
     val settings by lazy { SettingsStore(this) }
+    val usage by lazy { UsageStore(this) }
     private val database by lazy { Room.databaseBuilder(this, RafiqDatabase::class.java, "rafiq.db").build() }
     val journal by lazy { database.journal() }
     val fasts by lazy { database.fasts() }
