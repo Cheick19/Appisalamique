@@ -24,6 +24,7 @@ private val Progress.grove
         Progress.VERSES, Progress.REVIEW -> Grove.RIVER
         Progress.LESSON, Progress.NAME -> Grove.LIGHTS
         Progress.INVOCATION, Progress.ZIKR -> Grove.FLOWERS
+        Progress.DEED -> Grove.WORKS
         Progress.OLD_PRAYER -> Grove.TREES
         Progress.OLD_FAST -> Grove.PALMS
     }

@@ -186,6 +186,7 @@ class ScreensTest {
         shot("$theme-9-qibla")
 
         ui.onNodeWithText("Aujourd'hui").performClick()
+        mood(theme)
         garden(theme)
         ui.onNodeWithContentDescription("Réglages").performScrollTo().performClick()
         ui.onNodeWithText("Écouter l'adhan maintenant").performScrollTo()
@@ -317,6 +318,27 @@ class ScreensTest {
         ui.onNodeWithText("Suivi").performClick()
     }
 
+    private fun mood(theme: String) {
+        ui.onNodeWithText("Comment allez-vous ?").performScrollTo()
+        shot("$theme-220-carte-coeur")
+        ui.onNodeWithText("Comment allez-vous ?").performClick()
+        waitFor("Votre choix n'est ni enregistré ni envoyé.")
+        shot("$theme-221-coeur")
+        ui.onNodeWithText("Jalousie, envie").performScrollTo()
+        shot("$theme-222-coeur")
+        ui.onNodeWithText("Tristesse").performScrollTo().performClick()
+        waitFor("Sache qu’il n’est d’épreuve", substring = true)
+        shot("$theme-223-triste")
+        ui.onNodeWithText("Une invocation").performScrollTo()
+        shot("$theme-224-triste")
+        ui.onNodeWithText("Je l'ai fait").performScrollTo().performClick()
+        waitFor("Qu'Allah l'accepte de vous.")
+        ui.onNodeWithText("Demander de l'aide n'est pas un manque de foi", substring = true).performScrollTo()
+        shot("$theme-225-triste")
+        repeat(2) { ui.onNodeWithContentDescription("Retour").performClick() }
+        waitFor("Prochaine prière")
+    }
+
     /** Tout ce qui a été fait plus haut dans l'application doit se voir au jardin. */
     private fun garden(theme: String) {
         ui.onNodeWithText("Mon jardin").performScrollTo()
@@ -324,7 +346,7 @@ class ScreensTest {
         ui.onNodeWithText("Mon jardin").performClick()
         waitFor("Voici ce que vous avez déjà fait pousser.")
         shot("$theme-211-jardin")
-        ui.onNodeWithText("1 bonne action").performScrollTo()
+        ui.onNodeWithText("2 bonnes actions").performScrollTo()
         ui.onNodeWithText("1 prière").assertExists()
         ui.onNode(hasText("invocation", true) and hasText("Les fleurs")).assertExists()
         ui.onNodeWithText("Les palmiers dattiers").performScrollTo()

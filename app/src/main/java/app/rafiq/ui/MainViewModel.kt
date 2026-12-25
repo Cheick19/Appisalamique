@@ -115,6 +115,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** Un zikr mené à son terme : une fleur par zikr et par jour. */
     fun zikrDone(id: String) = viewModelScope.launch { day.value?.let { weeks.setLearned(Learned(it.toEpochDay(), Progress.ZIKR, id, 1)) } }
 
+    /** Un acte proposé par « Comment allez-vous ? ». On note qu'un bien a été fait, jamais ce que la personne ressentait. */
+    fun deedDone() = viewModelScope.launch { day.value?.let { weeks.addLearned(it.toEpochDay(), Progress.DEED, "acte") } }
+
     private suspend fun oldDebt(kind: Progress, item: String) { day.value?.let { weeks.addLearned(it.toEpochDay(), kind, item) } }
 
     val fastLogs = fasts.logs().map { list -> list.associate { it.epochDay to it.status } }

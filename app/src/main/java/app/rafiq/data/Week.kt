@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.combine
 import java.time.LocalDate
 
 /** Le nom des entrées est stocké en base : ne pas les renommer. */
-enum class Progress { VERSES, REVIEW, LESSON, NAME, INVOCATION, ZIKR, OLD_PRAYER, OLD_FAST }
+enum class Progress { VERSES, REVIEW, LESSON, NAME, INVOCATION, ZIKR, DEED, OLD_PRAYER, OLD_FAST }
 
 /** Ce qui a été appris, jour par jour. [item] : numéro de la sourate, nom de la leçon, du texte, du zikr… [count] : versets ajoutés, ou nombre de fois. */
 @Entity(primaryKeys = ["epochDay", "kind", "item"])

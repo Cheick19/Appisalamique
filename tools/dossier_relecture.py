@@ -188,7 +188,15 @@ for group in load('tasbih.json')['groups']:
         M.item(d['title'], d['merit'], d['source'], None, f'<p class="see">{steps}' + (' · nombre libre' if d.get('free') else '') + '</p>')
 phrases(M, [('Présentation du compteur', 'tasbih_fingers')])
 
-PARTS = [A, B, C, D, E, F, G, H, K, L, M]
+N = Part('N', 'Comment allez-vous ?', "Pour douze états du cœur : un verset, un hadith, une invocation et un acte. Les hadiths sont traduits ou résumés par nous.")
+for m in load('coeur.json')['moods']:
+    lead = f'<p>{esc(m["lead"])}</p>' if 'lead' in m else ''
+    text = TEXTS[m['recite']]
+    N.item(m['title'], m['word'] + '\n' + m['hadith'], m['hadithSource'], None,
+           lead + verse(m['verse']) + f'<p class="see">Texte affiché : {esc(text["title"])} ({TEXT_CODES[m["recite"]]})</p>')
+    N.item(m['act']['title'], m['act']['body'], m['act']['source'])
+
+PARTS = [A, B, C, D, E, F, G, H, K, L, M, N]
 LETTERS = {p.letter: p for p in PARTS}
 themes = json.loads((ROOT / 'tools/questions.json').read_text())
 number, asked = 0, ''

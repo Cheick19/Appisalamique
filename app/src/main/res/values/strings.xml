@@ -656,4 +656,17 @@
     <string name="widget_no_times">Suivez les horaires de votre mosquée.</string>
     <string name="widget_add">Ajouter le widget à l\'écran d\'accueil</string>
     <string name="widget_add_d">Prochaine prière, verset et étape du jour, sans ouvrir Rafiq</string>
+
+    <!-- Comment allez-vous ? -->
+    <string name="mood">Comment allez-vous ?</string>
+    <string name="mood_card">Un verset, une invocation et un petit acte pour ce que vous vivez.</string>
+    <string name="mood_intro">Choisissez ce qui ressemble le plus à votre cœur en ce moment.</string>
+    <string name="mood_private">Votre choix n\'est ni enregistré ni envoyé.</string>
+    <string name="mood_verse">Un verset</string>
+    <string name="mood_hadith">Une parole</string>
+    <string name="mood_recite">Une invocation</string>
+    <string name="mood_act">Un petit acte</string>
+    <string name="mood_done">Qu\'Allah l\'accepte de vous.</string>
+    <string name="mood_care">Demander de l\'aide n\'est pas un manque de foi. Si cela dure ou devient trop lourd, parlez-en à un proche et à un soignant. Si vous pensez à vous faire du mal, ne gardez pas cela pour vous : appelez tout de suite un proche ou les secours de votre pays.</string>
+    <string name="mood_unreviewed">Version d\'essai : ces choix de versets, de hadiths et d\'invocations n\'ont pas encore été relus par une personne de science. Ils accompagnent, ils ne remplacent ni un savant ni un soignant.</string>
 </resources>

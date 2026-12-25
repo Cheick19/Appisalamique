@@ -14,6 +14,7 @@ Compagnon quotidien du musulman, pour Android. « Rafiq » (compagnon) est un no
 - **Mémoriser le Coran** : verset par verset, texte à cacher, récitation enchaînée, révisions espacées (1, 3, 7, 14 puis 30 jours)
 - **Mon chemin du jour** : sur l'accueil et en notification, une sourate, une leçon et une pratique, selon l'avancée
 - **Bilan de la semaine** : chaque vendredi, ce qui a été prié et appris, et un objectif simple pour la suite
+- **Comment allez-vous ?** : douze états du cœur, chacun avec un verset, une parole du Prophète ﷺ, une invocation à écouter et un petit acte ; le choix n'est pas enregistré
 - **Widget** pour l'écran d'accueil du téléphone : prochaine prière et temps restant, horaires, verset du jour, prochaine étape
 - **Mon jardin** : un paysage qui pousse avec les prières, les invocations, le Coran, les leçons, les bonnes actions et le jeûne ; rien n'y fane pendant une absence
 - **Tasbih** : compteur de zikr, chapelet animé, 55 zikr et invocations avec leur source, wird personnel

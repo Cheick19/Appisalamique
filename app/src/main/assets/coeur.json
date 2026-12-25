@@ -1,0 +1,206 @@
+{
+ "reviewed": false,
+ "moods": [
+  {
+   "id": "joie",
+   "title": "Joie, gratitude",
+   "sky": "sun",
+   "word": "Un cœur content est un bienfait. Voici comment le garder vivant.",
+   "verse": "16:18",
+   "hadith": "Le Prophète ﷺ a dit : « L'affaire du croyant est étonnante : tout est un bien pour lui. Si un bonheur lui arrive, il remercie, et c'est un bien pour lui. »",
+   "hadithSource": "Muslim 2999",
+   "recite": "ainni",
+   "act": {
+    "title": "Remercier quelqu'un",
+    "body": "Pensez à une personne qui vous a aidé et remerciez-la aujourd'hui. Celui qui ne remercie pas les gens ne remercie pas Allah.",
+    "source": "Abou Daoud 4811",
+    "image": "gift"
+   }
+  },
+  {
+   "id": "tristesse",
+   "title": "Tristesse",
+   "sky": "rain",
+   "word": "La tristesse n'est pas un manque de foi : le Prophète ﷺ aussi l'a connue.",
+   "verse": "94:5-6",
+   "hadith": "Le Prophète ﷺ a dit : « Aucune fatigue, maladie, souci, tristesse, mal ou peine ne touche le musulman, pas même une épine qui le pique, sans qu'Allah efface par cela une partie de ses fautes. »",
+   "hadithSource": "Bukhari 5641",
+   "recite": "hamm",
+   "act": {
+    "title": "Tout Lui dire en prosternation",
+    "body": "Priez deux rakaas, hors des moments où l'on ne prie pas, et prenez votre temps dans la prosternation. C'est là que le serviteur est le plus proche de son Seigneur : invoquez beaucoup.",
+    "source": "Muslim 482",
+    "image": "prostrate"
+   },
+   "care": true
+  },
+  {
+   "id": "inquietude",
+   "title": "Inquiétude",
+   "sky": "wind",
+   "word": "On ne peut pas tout porter. On peut faire sa part, puis s'en remettre à Allah.",
+   "verse": "13:28",
+   "hadith": "Le Prophète ﷺ a dit : « Sache que si tous s'unissaient pour te nuire, ils ne te nuiraient qu'avec une chose qu'Allah a déjà écrite contre toi. »",
+   "hadithSource": "Tirmidhi 2516",
+   "recite": "hayy_qayyum",
+   "act": {
+    "title": "Faire une seule chose utile",
+    "body": "Écrivez ce qui vous inquiète. Choisissez une seule chose que vous pouvez faire aujourd'hui et faites-la. « Attache-toi à ce qui t'est utile, demande l'aide d'Allah et ne baisse pas les bras. »",
+    "source": "Muslim 2664",
+    "image": "writing"
+   },
+   "care": true
+  },
+  {
+   "id": "colere",
+   "title": "Colère",
+   "sky": "storm",
+   "word": "Ne répondez pas tout de suite. Respirez, et gagnez un peu de temps.",
+   "verse": "3:134",
+   "lead": "Le verset décrit ceux à qui le Paradis est promis :",
+   "hadith": "Le Prophète ﷺ a dit : « L'homme fort n'est pas celui qui terrasse les autres, c'est celui qui se maîtrise dans la colère. »",
+   "hadithSource": "Bukhari 6114",
+   "recite": "taawwudh",
+   "act": {
+    "title": "S'asseoir, ou s'allonger",
+    "body": "Si vous êtes debout, asseyez-vous. Si la colère ne part pas, allongez-vous. Attendez qu'elle soit passée avant de parler ou d'écrire.",
+    "source": "Abou Daoud 4782",
+    "image": "sit"
+   }
+  },
+  {
+   "id": "solitude",
+   "title": "Solitude",
+   "sky": "lonely",
+   "word": "Même quand personne ne répond, Allah vous entend.",
+   "verse": "93:3-5",
+   "lead": "Ces versets s'adressent au Prophète ﷺ, dans un moment difficile :",
+   "hadith": "Le Prophète ﷺ a dit : Allah dit : « Je suis avec Mon serviteur quand il se souvient de Moi. S'il se souvient de Moi en lui-même, Je me souviens de lui en Moi-même. »",
+   "hadithSource": "Bukhari 7405",
+   "recite": "rahmataka",
+   "act": {
+    "title": "Appeler un proche",
+    "body": "Appelez une personne de votre famille, ou un ami, juste pour prendre de ses nouvelles. Celui qui entretient ses liens de famille voit ses ressources et sa vie bénies.",
+    "source": "Bukhari 5986",
+    "image": "family"
+   },
+   "care": true
+  },
+  {
+   "id": "regret",
+   "title": "Regret d'une faute",
+   "sky": "fog",
+   "word": "Regretter, c'est déjà revenir. La porte est ouverte.",
+   "verse": "39:53",
+   "hadith": "Le Prophète ﷺ a dit : « Allah est plus heureux du repentir de Son serviteur que l'un de vous qui retrouve son chameau après l'avoir perdu dans le désert. »",
+   "hadithSource": "Bukhari 6309",
+   "recite": "istighfar",
+   "act": {
+    "title": "Faire suivre la faute d'un bien",
+    "body": "Arrêtez la faute et faites tout de suite une bonne action, même petite : elle l'efface. Si vous avez fait du tort à quelqu'un, réparez-le ou demandez-lui pardon.",
+    "source": "Tirmidhi 1987 ; Bukhari 2449",
+    "image": "heart"
+   }
+  },
+  {
+   "id": "decouragement",
+   "title": "Découragement",
+   "sky": "dusk",
+   "word": "Vous n'avez pas à tout réussir aujourd'hui. Un petit pas suffit.",
+   "verse": "12:87",
+   "lead": "Yaʿqoub parle à ses fils, après des années de séparation :",
+   "hadith": "Le Prophète ﷺ a dit : « Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible, et il y a du bien dans les deux. »",
+   "hadithSource": "Muslim 2664",
+   "recite": "hawla",
+   "act": {
+    "title": "Un acte très petit",
+    "body": "Choisissez un acte si petit que vous êtes sûr de le faire, et refaites-le demain. L'acte le plus aimé d'Allah est le plus régulier, même s'il est petit.",
+    "source": "Bukhari 6464",
+    "image": "steps"
+   },
+   "care": true
+  },
+  {
+   "id": "deuil",
+   "title": "Deuil",
+   "sky": "stars",
+   "word": "Pleurer celui qu'on aime est une miséricorde. Prenez le temps qu'il faut.",
+   "verse": "2:155-157",
+   "hadith": "À la mort de son fils Ibrahim, le Prophète ﷺ a pleuré et a dit : « L'œil pleure, le cœur est triste, et nous ne disons que ce qui plaît à notre Seigneur. »",
+   "hadithSource": "Bukhari 1303",
+   "recite": "istirja",
+   "act": {
+    "title": "Un bien pour le défunt",
+    "body": "Invoquez pour la personne que vous avez perdue, ou donnez une aumône qui dure, comme un arbre ou de l'eau. Quand l'homme meurt, restent l'aumône qui continue, la science utile et l'enfant pieux qui invoque pour lui.",
+    "source": "Muslim 1631",
+    "image": "tree"
+   },
+   "care": true
+  },
+  {
+   "id": "maladie",
+   "title": "Maladie, douleur",
+   "sky": "drizzle",
+   "word": "Votre corps est fatigué, votre patience compte. Qu'Allah vous guérisse.",
+   "verse": "26:78-80",
+   "lead": "Ibrahim parle de son Seigneur :",
+   "hadith": "Le Prophète ﷺ a dit : « Aucune fatigue, maladie, souci, tristesse, mal ou peine ne touche le musulman, pas même une épine qui le pique, sans qu'Allah efface par cela une partie de ses fautes. »",
+   "hadithSource": "Bukhari 5641",
+   "recite": "douleur",
+   "act": {
+    "title": "Se soigner",
+    "body": "Invoquer et se soigner vont ensemble : Allah n'a pas fait descendre de maladie sans son remède. Si vous avez mal ou de la fièvre depuis longtemps, voyez un soignant aujourd'hui.",
+    "source": "Bukhari 5678",
+    "image": "medicine"
+   }
+  },
+  {
+   "id": "argent",
+   "title": "Soucis d'argent",
+   "sky": "dry",
+   "word": "La subsistance est entre les mains d'Allah. La démarche est entre les vôtres.",
+   "verse": "11:6",
+   "hadith": "Le Prophète ﷺ a dit : « Si vous vous en remettiez à Allah comme il se doit, Il vous nourrirait comme Il nourrit les oiseaux : ils partent le matin le ventre vide et reviennent le soir rassasiés. »",
+   "hadithSource": "Tirmidhi 2344",
+   "recite": "halal",
+   "act": {
+    "title": "Une démarche aujourd'hui",
+    "body": "L'oiseau quitte son nid pour chercher. Faites une seule démarche : un appel, une demande, un petit travail. Personne ne mange de meilleure nourriture que celle qu'il gagne de ses mains.",
+    "source": "Bukhari 2072",
+    "image": "tools"
+   }
+  },
+  {
+   "id": "eloigne",
+   "title": "Loin d'Allah",
+   "sky": "far",
+   "word": "Si cela vous pèse, c'est que votre cœur cherche déjà le chemin.",
+   "verse": "2:186",
+   "hadith": "Le Prophète ﷺ a dit : Allah dit : « S'il s'approche de Moi d'un empan, Je m'approche de lui d'une coudée. »",
+   "hadithSource": "Bukhari 7405",
+   "recite": "muqallib",
+   "act": {
+    "title": "Commencer par la prochaine prière",
+    "body": "Ne pensez pas à tout ce qui manque. Faites seulement la prochaine prière. Le Prophète ﷺ a comparé les cinq prières à une rivière devant la porte, où l'on se lave cinq fois par jour.",
+    "source": "Bukhari 528",
+    "image": "pour"
+   }
+  },
+  {
+   "id": "envie",
+   "title": "Jalousie, envie",
+   "sky": "cloud",
+   "word": "Ce sentiment vient sans qu'on le choisisse. On peut choisir ce qu'on en fait.",
+   "verse": "4:32",
+   "hadith": "Le Prophète ﷺ a dit : « Quand l'un de vous regarde celui qui a reçu plus que lui en biens et en apparence, qu'il regarde aussi celui qui a reçu moins. »",
+   "hadithSource": "Muslim 2963",
+   "recite": "q_ikhwan",
+   "act": {
+    "title": "Demander du bien pour cette personne",
+    "body": "Demandez à Allah du bien pour la personne que vous enviez, sans le lui dire. Un ange répond : « Et à toi pareillement. »",
+    "source": "Muslim 2732",
+    "image": "dua"
+   }
+  }
+ ]
+}

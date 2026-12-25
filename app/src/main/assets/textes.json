@@ -1091,5 +1091,35 @@
       [5, 5],
       [4, 5]
     ]
+  },
+  {
+    "id": "taawwudh",
+    "title": "Contre la colère",
+    "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+    "phonetic": "Aʿûdhu bi-llâhi mina sh-shaytâni r-rajîm.",
+    "meaning": "Je cherche la protection d'Allah contre le diable maudit.",
+    "source": "Bukhari 6115"
+  },
+  {
+    "id": "istirja",
+    "title": "Quand un malheur frappe",
+    "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي، وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+    "phonetic": "Innâ li-llâhi wa innâ ilayhi râjiʿûn, Allâhumma 'jurnî fî musîbatî, wa akhlif lî khayran minhâ.",
+    "meaning": "Nous appartenons à Allah et c'est vers Lui que nous retournons. Ô Allah, récompense-moi dans mon malheur et donne-moi mieux en échange.",
+    "source": "Muslim 918",
+    "parts": [
+      [5, 6],
+      [4, 4],
+      [4, 5]
+    ]
+  },
+  {
+    "id": "douleur",
+    "title": "Quand on a mal",
+    "arabic": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+    "phonetic": "Aʿûdhu bi-llâhi wa qudratihi min sharri mâ ajidu wa uhâdhir.",
+    "meaning": "Je cherche la protection d'Allah et de Sa puissance contre le mal que je ressens et que je crains.",
+    "note": "Posez la main là où vous avez mal, dites « Bismillâh » trois fois, puis cette invocation sept fois.",
+    "source": "Muslim 2202"
   }
 ]

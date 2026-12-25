@@ -197,6 +197,14 @@ Pratiques du jour dans `assets/pratiques.json` (28, une par jour). Points à vé
 
 Le bilan cite Coran 59:18 (texte et traduction de l'onglet Coran). À vérifier : le choix du verset, et l'objectif « Prier N prières à l'heure », présenté comme un palier avec le rappel que les cinq prières restent obligatoires.
 
+## Comment allez-vous ?
+
+Contenu dans `assets/coeur.json` : douze états, chacun avec un verset, un hadith, une invocation et un acte. Trois invocations sont nouvelles dans `textes.json` : `taawwudh`, `istirja`, `douleur`. Les hadiths sont traduits ou résumés par nous, d'après l'arabe. À vérifier :
+
+- Le lien entre chaque état et son verset est-il juste, sans sortir le verset de son sens ? Une phrase dit qui parle quand c'est nécessaire (93:3-5, 12:87, 26:78-80, 3:134).
+- Les invocations de « solitude », « éloigné » et « envie » sont rapportées ou coraniques, mais pas prescrites pour ces états précis. Faut-il le dire ?
+- Deux hadiths servent un sens voisin : l'acte utile (Muslim 2664) et la subsistance (Tirmidhi 2344). Conviennent-ils ?
+
 ## Widget
 
 Un verset par jour, parmi 28 versets courts dont la liste est dans `widget/WidgetVerse.kt`. Le texte de Tanzil et la traduction sont montrés en entier ou pas du tout. À vérifier : ces versets se comprennent-ils bien seuls, sans leur contexte ?

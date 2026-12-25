@@ -126,6 +126,7 @@ private fun Screens(model: MainViewModel) {
         // Leçon ouverte directement depuis le chemin du jour.
         var lesson by rememberSaveable { mutableStateOf<String?>(null) }
         var showPractice by rememberSaveable { mutableStateOf(false) }
+        var showMood by rememberSaveable { mutableStateOf(false) }
         var showGarden by rememberSaveable { mutableStateOf(false) }
         var showTasbih by rememberSaveable { mutableStateOf(false) }
         // Bilan de la semaine ouvert : son vendredi, en jours.
@@ -182,6 +183,7 @@ private fun Screens(model: MainViewModel) {
             showPractice = false
             showTasbih = false
             showGarden = false
+            showMood = false
             week = null
             showRamadan = act == Act.FAST_RAMADAN
             showInvocations = false
@@ -215,6 +217,10 @@ private fun Screens(model: MainViewModel) {
         }
         if (showPractice) {
             PracticeScreen(day, Act.PRACTICE in acts, { model.setAct(day, Act.PRACTICE, it) }, onBack = { showPractice = false })
+            return@Surface
+        }
+        if (showMood) {
+            MoodScreen({ model.deedDone() }, onBack = { showMood = false })
             return@Surface
         }
         if (showTasbih) {
@@ -322,6 +328,7 @@ private fun Screens(model: MainViewModel) {
                                 DayPathPanel(steps, acts, day, done, openStep)
                                 val current by model.currentWeek.collectAsStateWithLifecycle()
                                 WeekCard(day, current, openWeek)
+                                MoodCard { showMood = true }
                                 val gardens by model.gardens.collectAsStateWithLifecycle()
                                 gardens?.let { GardenCard(it, now, settings) { showGarden = true } }
                             },
