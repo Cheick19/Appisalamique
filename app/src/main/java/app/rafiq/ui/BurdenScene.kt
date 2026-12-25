@@ -24,24 +24,16 @@ import kotlin.random.Random
  * Une image pour encourager : rien n'est écrit sur le sac et aucun péché n'est compté, car nul ne sait ce qui est pardonné.
  */
 
-/** Une perle partie du fil. [t] de 0 à 1 : elle tombe jusqu'à [LANDING], puis touche le sac. */
-data class Drop(val id: Int, val t: Float)
-
-private const val LANDING = .5f
-
-private fun pass(x: Float, from: Float, to: Float): Float { val t = ((x - from) / (to - from)).coerceIn(0f, 1f); return t * t * (3 - 2 * t) }
-
 private operator fun Offset.plus(o: Pair<Float, Float>) = Offset(x + o.first, y + o.second)
 
 /** Ciel lourd au début, clair à la fin. [ground] : hauteur du sol. [time] en secondes, pour les nuages. */
-private fun DrawScope.clearingSky(progress: Float, end: Float, time: Float, top: Float, ground: Float) {
+private fun DrawScope.clearingSky(progress: Float, end: Float, time: Float, top: Float, ground: Float, dark: Boolean, grain: Brush) {
     fun mix(from: Long, to: Long) = lerp(Color(from), Color(to), pass(progress, 0f, 1f))
     drawRect(Brush.verticalGradient(listOf(mix(0xFF4B5672, 0xFF8CC0DE), mix(0xFF7E8299, 0xFFF3E2BF), mix(0xFFA49C9F, 0xFFFBD9A0)), endY = ground))
     // La lumière est devant lui, au bout du chemin.
     val sun = Offset(w * (.88f - .06f * end), ground - w * (.1f + .12f * progress + .22f * pass(end, .2f, 1f)))
     val glow = w * (.5f + .5f * progress + .5f * end)
     drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF3CF), Color(0x00FFF3CF)), sun, glow), glow, sun, alpha = .25f + .6f * progress)
-    if (end > 0) drawCircle(Brush.radialGradient(listOf(Color(0xFFFFFFF4), Color(0x00FFF9DC)), sun, w * .42f), w * .42f, sun, alpha = pass(end, .2f, 1f))
     drawCircle(Color(0xFFFFFBEB), w * .07f, sun, alpha = .2f + .8f * progress)
     val height = ground - top
     // Les nuages s'écartent et pâlissent.
@@ -51,14 +43,19 @@ private fun DrawScope.clearingSky(progress: Float, end: Float, time: Float, top:
         val shown = 1 - pass(progress, .15f + i * .12f, .5f + i * .12f)
         cloud(w * (x + away + .012f * sin(time * .35f + i * 1.7f)), top + height * y, w * r * .8f, mix(0xFF5C6480, 0xFFFFFFFF), shown)
     }
+    nightVeil(dark, progress, end)
+    drawRect(grain)
+    sunburst(sun, pass(end, .15f, .95f), time)
     val line = ground / h
-    hill(line - .09f, line - .05f, line - .11f, mix(0xFF73708A, 0xFFB9B98A), 1f)
-    hill(line - .03f, line - .06f, line - .025f, mix(0xFF686680, 0xFF9DAF78), 1f)
+    // Les collines sont devant la lumière.
+    fun land(from: Long, to: Long) = lerp(mix(from, to), Color(0xFF0A1030), if (dark) .4f * (1 - .9f * pass(end, .1f, .8f)) else 0f)
+    hill(line - .09f, line - .05f, line - .11f, land(0xFF73708A, 0xFFB9B98A), 1f)
+    hill(line - .03f, line - .06f, line - .025f, land(0xFF686680, 0xFF9DAF78), 1f)
 }
 
 /** Le chemin défile d'un pas par zikr. */
-private fun DrawScope.path(progress: Float, steps: Float, stride: Float, ground: Float) {
-    fun mix(from: Long, to: Long) = lerp(Color(from), Color(to), pass(progress, 0f, 1f))
+private fun DrawScope.path(progress: Float, steps: Float, stride: Float, ground: Float, veil: Float) {
+    fun mix(from: Long, to: Long) = lerp(lerp(Color(from), Color(to), pass(progress, 0f, 1f)), Color(0xFF0A1030), veil)
     drawRect(Brush.verticalGradient(listOf(mix(0xFF6C6478, 0xFFD9B27C), mix(0xFF4F495F, 0xFFB98A55)), startY = ground, endY = h), Offset(0f, ground - 1), Size(w, h - ground + 1))
     val random = Random(4)
     repeat(26) { i ->
@@ -82,19 +79,19 @@ fun DrawScope.burden(value: Float, size: Int, drops: List<Drop>, end: Float, tim
     val height = bottom - top
     val ground = top + height * .94f
     val l = minOf(height * .6f, w * .62f)
-    clearingSky(progress, end, time, top, ground)
+    clearingSky(progress, end, time, top, ground, dark, grain)
     lights(pass(end, .3f, 1f), time, Offset(w * .5f, ground), height)
-    path(progress, value, l * .3f, ground)
-    if (dark) drawRect(Color(0xFF0A1030), alpha = .5f - .12f * end)
-    drawRect(grain)
+    path(progress, value, l * .3f, ground, if (dark) .4f * (1 - .9f * pass(end, .1f, .8f)) else 0f)
 
     val up = pass(end, .12f, .55f)
     val dua = pass(end, .5f, .95f)
     // Un coup sur le sac le fait fléchir un instant.
-    val hit = drops.maxOfOrNull { if (it.t < LANDING) 0f else sin(((it.t - LANDING) / (1 - LANDING)).coerceIn(0f, 1f) * PI.toFloat()) } ?: 0f
+    val hit = drops.hit()
     val bend = lerp(lerp(1.02f, .5f, progress), .03f, up)
-    val body = Color(0xFF26304F)
-    val behind = Color(0xFF3C4870)
+    // En mode sombre, la silhouette reste lisible sur la nuit.
+    val night = if (dark) 1 - pass(end, .1f, .8f) else 0f
+    val body = lerp(Color(0xFF26304F), Color(0xFF131A33), night)
+    val behind = lerp(Color(0xFF3C4870), Color(0xFF2B355A), night)
 
     fun dir(angle: Float, length: Float) = sin(angle) * length to -cos(angle) * length
     // Jambes : un pas par zikr. Les genoux plient davantage sous la charge.
@@ -146,7 +143,13 @@ fun DrawScope.burden(value: Float, size: Int, drops: List<Drop>, end: Float, tim
     burlap(sack, r, hit, lerp(-bend * 32f, 0f, fall), progress)
     arm(body, 0f)
 
-    beadString(value, size, drops, top, sack.copy(y = sack.y - r), l)
+    val mouth = sack.copy(y = sack.y - r)
+    // À chaque perle, une petite pierre s'échappe et roule derrière.
+    drops.forEach { d ->
+        val s = d.landed.coerceAtMost(1f)
+        if (s >= 0) drawCircle(Color(0xFF4A3B33), l * .026f, mouth + Offset(-(1f + Random(d.id).nextFloat() * .4f) * l * .3f * s, -l * .12f * sin(s * PI.toFloat()) + l * .4f * s * s), alpha = 1 - s * s)
+    }
+    beadString(value, size, drops, top, mouth, l, w * .47f)
 }
 
 /** Le sac : une toile nouée, qui se vide. */
@@ -176,70 +179,4 @@ private fun DrawScope.burlap(center: Offset, r: Float, hit: Float, tilt: Float, 
         moveTo(knot.x, knot.y); lineTo(knot.x + side * r * .42f, knot.y - r * .34f); lineTo(knot.x + side * r * .1f, knot.y - r * .4f); close()
     }, Color(0xFFA47A4B))
     drawRoundRect(seam, knot - Offset(r * .3f, r * .08f), Size(r * .6f, r * .17f), CornerRadius(r * .08f))
-}
-
-/** Le chapelet tendu en haut : la dernière perle se détache, tombe, et se change en lumière sur le sac. */
-private fun DrawScope.beadString(value: Float, size: Int, drops: List<Drop>, top: Float, target: Offset, l: Float) {
-    val r = l * .042f
-    val tip = w * .47f
-    val left = size - value
-    fun y(x: Float): Float { val u = 1 - x / tip; return top + l * .13f - l * .1f * u * u }
-    fun x(i: Float) = tip - i * r * 2.08f
-    // Il reste [left] perles avant le pompon ; elles avancent pendant que la dernière tombe.
-    val slide = left - floor(left)
-    val shown = floor(left).toInt()
-    val head = x(left)
-    val from = maxOf(head, -r * 4)
-    drawPath(Path().apply { moveTo(-r, y(-r)); for (k in 0..12) { val at = -r + (tip + r) * k / 12; lineTo(at, y(at)) } }, Color(0xFF6B4A2E), style = Stroke(r * .2f))
-    fun bead(c: Offset, alpha: Float = 1f, light: Float = 0f) {
-        drawCircle(Color.Black, r * 1.02f, c + Offset(r * .14f, r * .26f), alpha = .18f * alpha)
-        drawCircle(Brush.radialGradient(0f to lerp(Color(0xFFFBD9A0), Color.White, light), .5f to lerp(Color(0xFFCB8742), Color(0xFFFFE3A1), light), 1f to lerp(Color(0xFF7A431C), Color(0xFFF2B95A), light), center = c - Offset(r * .35f, r * .4f), radius = r * 1.6f), r, c, alpha = alpha)
-        drawCircle(Color.White, r * .18f, c - Offset(r * .36f, r * .42f), alpha = .7f * alpha)
-    }
-    var i = 0
-    while (i < shown && x(i + slide) > -r) { val at = x(i + slide); bead(Offset(at, y(at))); i++ }
-    if (head > -r * 4) {
-        val c = Offset(from, y(from))
-        for (k in -2..2) drawLine(Color(0xFF1F6B57), c + Offset(k * r * .15f, r * 1.2f), c + Offset(k * r * .4f, r * 3.6f), r * .28f, StrokeCap.Round)
-        drawOval(Brush.verticalGradient(listOf(Color(0xFFFFF3D6), Color(0xFFD9B77E)), c.y - r * 1.4f, c.y + r * 1.4f), c - Offset(r * .85f, r * 1.4f), Size(r * 1.7f, r * 2.8f))
-    }
-    val start = Offset(tip, y(tip))
-    drops.forEach { d ->
-        val t = d.t / LANDING
-        if (t < 1) {
-            val at = Offset(lerp(start.x, target.x, t), lerp(start.y, target.y, t * t))
-            // Traînée de lumière.
-            for (k in 5 downTo 1) { val b = (t - k * .05f).coerceAtLeast(0f); drawCircle(Color(0xFFFFE3A1), r * (1 - k * .12f), Offset(lerp(start.x, target.x, b), lerp(start.y, target.y, b * b)), alpha = .1f) }
-            bead(at, light = t)
-        } else {
-            val s = ((d.t - LANDING) / (1 - LANDING)).coerceIn(0f, 1f)
-            drawCircle(Brush.radialGradient(listOf(Color(0xFFFFF3CF), Color(0x00FFF3CF)), target, r * (2 + 5 * s)), r * (2 + 5 * s), target, alpha = .9f * (1 - s))
-            val random = Random(d.id)
-            repeat(7) { k ->
-                val a = PI.toFloat() * (1.08f + .84f * (k + random.nextFloat() * .6f) / 7)
-                val far = l * (.1f + .12f * random.nextFloat()) * (1 - (1 - s) * (1 - s))
-                drawCircle(Color(0xFFFFEDB8), r * .3f * (1 - s * .6f), target + Offset(cos(a) * far, sin(a) * far + l * .1f * s * s), alpha = 1 - s)
-            }
-            // Une petite pierre s'échappe et roule derrière.
-            val side = -1f - random.nextFloat() * .4f
-            val stone = target + Offset(side * l * .3f * s, -l * .12f * sin(s * PI.toFloat()) + l * .4f * s * s)
-            drawCircle(Color(0xFF4A3B33), r * .62f, stone, alpha = 1 - s * s)
-        }
-    }
-}
-
-/** Lueurs qui montent à la fin. */
-internal fun DrawScope.lights(shown: Float, time: Float, from: Offset, height: Float) {
-    if (shown <= 0) return
-    val random = Random(21)
-    repeat(26) { i ->
-        val x = from.x + (random.nextFloat() - .5f) * w * .95f
-        val speed = .05f + random.nextFloat() * .06f
-        val rise = (random.nextFloat() + shown * .5f + time * speed) % 1f
-        val fade = sin(rise * PI.toFloat()) * shown
-        val at = Offset(x + sin(time + i) * w * .01f, from.y - height * rise)
-        val r = w * (.004f + .005f * random.nextFloat())
-        drawCircle(Color(0xFFFFE9A8), r * 2.6f, at, alpha = .25f * fade)
-        drawCircle(Color(0xFFFFFBEA), r, at, alpha = .95f * fade)
-    }
 }

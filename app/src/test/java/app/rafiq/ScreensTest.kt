@@ -268,7 +268,19 @@ class ScreensTest {
         ui.onNodeWithText("Recommencer").performClick()
         tap(1)
         ui.onNode(hasContentDescription("Demander pardon : 1 sur 100", substring = true)).assertExists()
+        ui.onNodeWithText("Mérite et réglages").performClick()
+        ui.onNodeWithText("Animations calmes").performScrollTo().performClick()
+        ui.onNodeWithText("Fermer").performClick()
         back()
+        for ((i, scene) in listOf(Triple("Cent fois", "Gloire et louange", 100), Triple("À tout moment", "Deux paroles légères", 33)).withIndex()) {
+            open(scene.first, scene.second)
+            tap(scene.third / 2)
+            shot("$theme-24${4 + 2 * i}-scene")
+            tap(scene.third - scene.third / 2)
+            waitFor("C'est complet", substring = true)
+            shot("$theme-24${5 + 2 * i}-scene")
+            back()
+        }
         // Mon wird : un zikr de la liste, un autre écrit à la main, repris au même endroit.
         ui.onNodeWithText("Mon wird").performScrollTo().performClick()
         ui.onNodeWithText("Choisir un zikr").performClick()

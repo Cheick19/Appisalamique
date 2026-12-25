@@ -219,6 +219,8 @@ Contenu dans `assets/tasbih.json`, textes dans `textes.json`. L'arabe a été co
 
 La demande de pardon a sa scène : une silhouette sans visage porte un sac qui s'allège, puis lève les mains. Rien n'est écrit sur le sac et une note dit qu'il ne compte pas les péchés (Tirmidhi 3540, traduit par nous). Cette image convient-elle ?
 
+Deux autres scènes suivent un hadith : l'écume de la mer qui se retire (Bukhari 6405) et une balance de marché qui penche sous des perles de lumière (Bukhari 6406). Une note dit que la balance ne représente pas celle du Jour dernier. Conviennent-elles, ou faut-il retirer la balance ?
+
 1. **Après la prière** : trois demandes de pardon et « Allâhumma anta s-salâm… » (Muslim 591), puis 33, 33, 33 et le tahlil (Muslim 597).
 2. **Demande de pardon** : le nombre cent vient de Muslim 2702, la formule de Bukhari 6307.
 3. **Nombre libre** : 33 est proposé au départ sans être présenté comme une sunna.

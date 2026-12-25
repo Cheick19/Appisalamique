@@ -87,6 +87,7 @@ import app.rafiq.R
 import app.rafiq.data.Dhikr
 import app.rafiq.data.DhikrStep
 import app.rafiq.data.SeriesPlace
+import app.rafiq.data.Story
 import app.rafiq.data.TasbihStore
 import app.rafiq.data.beads
 import app.rafiq.data.inRound
@@ -136,9 +137,10 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
     val dark = isSystemInDarkTheme()
     val first = remember(dhikr.id) { Math.floorMod(dhikr.id.hashCode(), SCENES) }
     fun sceneOf(key: Int) = (first + key) % SCENES
-    // Le ciel du sac est sombre au début, clair à la fin.
-    val darkTop = if (frame.step.lightens) frame.count * 2 < frame.size else isNightScene(sceneOf(frame.key))
-    StatusBarIcons(light = dark || darkTop, after = dark)
+    // Le ciel des scènes animées est sombre au début, clair à la fin, même en mode sombre.
+    val story = frame.step.story != null
+    val lightTop = if (story) (if (dark) frame.count == frame.size else frame.count * 2 >= frame.size) else !dark && !isNightScene(sceneOf(frame.key))
+    StatusBarIcons(light = !lightTop, after = dark)
     val grain = remember { paperGrain() }
     val paper = Paper(dark)
 
@@ -155,9 +157,9 @@ fun TasbihCounter(dhikr: Dhikr, day: LocalDate, store: TasbihStore, onDone: () -
             val moving = remember { Animatable((shown.count - 1).coerceAtLeast(0).toFloat()) }
             LaunchedEffect(shown.count) { moving.animateTo(shown.count.toFloat(), tween(420)) }
             val end = rememberEnd(shown.count == shown.size, calm)
-            val time = rememberTime(!calm && (shown.step.lightens || end.value > 0))
-            if (shown.step.lightens) {
-                Burden(shown, dhikr, moving.value, end.value, { time.floatValue }, calm, dark, grain, paper)
+            val time = rememberTime(!calm && (shown.step.story != null || end.value > 0))
+            shown.step.story?.let {
+                StoryScene(it, shown, dhikr, moving.value, end.value, { time.floatValue }, calm, dark, grain, paper)
                 return@Crossfade
             }
             Canvas(Modifier.fillMaxSize()) {
@@ -274,9 +276,9 @@ private fun rememberTime(running: Boolean): MutableFloatState {
     return time
 }
 
-/** La scène du sac : le texte en haut, le compte à droite, et les perles qui tombent. */
+/** Une scène animée : le texte en haut, le compte à droite, et les perles qui tombent. */
 @Composable
-private fun Burden(frame: Frame, dhikr: Dhikr, value: Float, end: Float, time: () -> Float, calm: Boolean, dark: Boolean, grain: Brush, paper: Paper) {
+private fun StoryScene(story: Story, frame: Frame, dhikr: Dhikr, value: Float, end: Float, time: () -> Float, calm: Boolean, dark: Boolean, grain: Brush, paper: Paper) {
     val scope = rememberCoroutineScope()
     val drops = remember { mutableStateListOf<Pair<Int, Animatable<Float, *>>>() }
     var before by remember { mutableIntStateOf(frame.count) }
@@ -293,11 +295,17 @@ private fun Burden(frame: Frame, dhikr: Dhikr, value: Float, end: Float, time: (
     var top by remember { mutableFloatStateOf(0f) }
     var bottom by remember { mutableFloatStateOf(0f) }
     Canvas(Modifier.fillMaxSize()) {
-        if (bottom > top) burden(value, frame.size, drops.map { Drop(it.first, it.second.value) }, end, time(), top, bottom, dark, grain)
+        if (bottom <= top) return@Canvas
+        val falling = drops.map { Drop(it.first, it.second.value) }
+        when (story) {
+            Story.BURDEN -> burden(value, frame.size, falling, end, time(), top, bottom, dark, grain)
+            Story.SEA -> clearSea(value, frame.size, falling, end, time(), top, bottom, dark, grain)
+            Story.BALANCE -> balance(value, frame.size, falling, end, time(), top, bottom, dark, grain)
+        }
     }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         BoxWithConstraints(Modifier.weight(1f)) {
-            val limit = maxHeight * .46f
+            val limit = maxHeight * .5f
             Column(Modifier.fillMaxSize()) {
                 DhikrPaper(frame, dhikr, paper, Modifier.padding(start = 16.dp, end = 16.dp, top = 56.dp).heightIn(max = limit))
                 Box(Modifier.weight(1f).fillMaxWidth().onGloballyPositioned { top = it.positionInRoot().y; bottom = top + it.size.height }) {
@@ -366,7 +374,13 @@ private fun Options(dhikr: Dhikr, target: Int, vibrate: Boolean, calm: Boolean, 
                 }
                 if (dhikr.merit != null) Small(stringResource(R.string.tasbih_free_note))
             }
-            if (dhikr.steps.any { it.lightens }) Small(stringResource(R.string.tasbih_burden_note))
+            dhikr.steps.mapNotNull { it.story }.distinct().forEach {
+                Small(stringResource(when (it) {
+                    Story.BURDEN -> R.string.tasbih_burden_note
+                    Story.SEA -> R.string.tasbih_sea_note
+                    Story.BALANCE -> R.string.tasbih_balance_note
+                }))
+            }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(vibrate, { onVibrate(!vibrate) }, { Text(stringResource(R.string.tasbih_vibrate)) })
                 FilterChip(calm, { onCalm(!calm) }, { Text(stringResource(R.string.tasbih_calm)) })

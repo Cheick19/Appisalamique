@@ -6,11 +6,19 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 
+/** Scènes animées du tasbih : le sac qui s'allège, la mer qui s'éclaircit, la balance qui penche. */
+enum class Story { BURDEN, SEA, BALANCE }
+
 /** [name] : zikr écrit par l'utilisateur, sans texte dans l'application. */
 data class DhikrStep(val text: Recitation?, val count: Int, val name: String? = null) {
     val title get() = text?.title ?: name.orEmpty()
-    /** Demander pardon : le sac qui s'allège. Trop peu de fois, on n'aurait pas le temps de le voir. */
-    val lightens get() = count >= 10 && text?.id in setOf("istighfar_court", "rabbi_ghfir", "istighfar", "astaghfirullah")
+    /** Scène liée au sens du texte. Trop peu de fois, on n'aurait pas le temps de la voir. */
+    val story get() = if (count < 10) null else when (text?.id) {
+        "istighfar_court", "rabbi_ghfir", "istighfar", "astaghfirullah" -> Story.BURDEN
+        "tasbih" -> Story.SEA
+        "deux_paroles" -> Story.BALANCE
+        else -> null
+    }
 }
 
 /**
