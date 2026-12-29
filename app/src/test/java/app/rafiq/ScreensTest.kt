@@ -281,6 +281,22 @@ class ScreensTest {
             shot("$theme-24${5 + 2 * i}-scene")
             back()
         }
+        // Les autres scènes, puis une série qui passe de l'une à l'autre.
+        val others = listOf(
+            Triple("À tout moment", "Prier sur le Prophète ﷺ", 33), Triple("Du Coran", "La prière, pour moi et mes enfants", 10), Triple("Dans l'épreuve", "Pour les dettes", 10),
+            Triple("Dans l'épreuve", "Allah nous suffit", 33), Triple("Du Coran", "Plus de science", 10), Triple("À tout moment", "Un trésor du Paradis", 33), Triple("À tout moment", "Les quatre paroles", 33),
+        )
+        for ((i, scene) in others.withIndex()) {
+            open(scene.first, scene.second)
+            tap(scene.third * 2 / 3)
+            shot("$theme-tasbih-$i")
+            if (i == 0) { ui.onNodeWithText("Mérite et réglages").performClick(); ui.onNodeWithText("Muslim 223", substring = true).assertExists(); ui.onNodeWithText("Fermer").performClick() }
+            back()
+        }
+        open("Séries et wird", "Avant de dormir")
+        tap(33 + 33 + 20)
+        shot("$theme-tasbih-7")
+        back()
         // Mon wird : un zikr de la liste, un autre écrit à la main, repris au même endroit.
         ui.onNodeWithText("Mon wird").performScrollTo().performClick()
         ui.onNodeWithText("Choisir un zikr").performClick()

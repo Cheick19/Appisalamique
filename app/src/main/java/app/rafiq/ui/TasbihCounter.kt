@@ -297,11 +297,7 @@ private fun StoryScene(story: Story, frame: Frame, dhikr: Dhikr, value: Float, e
     Canvas(Modifier.fillMaxSize()) {
         if (bottom <= top) return@Canvas
         val falling = drops.map { Drop(it.first, it.second.value) }
-        when (story) {
-            Story.BURDEN -> burden(value, frame.size, falling, end, time(), top, bottom, dark, grain)
-            Story.SEA -> clearSea(value, frame.size, falling, end, time(), top, bottom, dark, grain)
-            Story.BALANCE -> balance(value, frame.size, falling, end, time(), top, bottom, dark, grain)
-        }
+        story(story, Stage(value, frame.size, falling, end, time(), top, bottom, dark, grain))
     }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         BoxWithConstraints(Modifier.weight(1f)) {
@@ -379,6 +375,13 @@ private fun Options(dhikr: Dhikr, target: Int, vibrate: Boolean, calm: Boolean, 
                     Story.BURDEN -> R.string.tasbih_burden_note
                     Story.SEA -> R.string.tasbih_sea_note
                     Story.BALANCE -> R.string.tasbih_balance_note
+                    Story.SKY -> R.string.tasbih_sky_note
+                    Story.TREE -> R.string.tasbih_tree_note
+                    Story.RAIN -> R.string.tasbih_rain_note
+                    Story.STORM -> R.string.tasbih_storm_note
+                    Story.LANTERNS -> R.string.tasbih_lanterns_note
+                    Story.CLIMB -> R.string.tasbih_climb_note
+                    Story.SUNRISE -> R.string.tasbih_sunrise_note
                 }))
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

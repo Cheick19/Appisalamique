@@ -91,7 +91,7 @@ fun DrawScope.clearSea(value: Float, size: Int, drops: List<Drop>, end: Float, t
 }
 
 /** Une barque vide. Sa voile se gonfle avec [wind]. */
-private fun DrawScope.boat(at: Offset, s: Float, wind: Float, tilt: Float) = rotate(tilt, at) {
+internal fun DrawScope.boat(at: Offset, s: Float, wind: Float, tilt: Float) = rotate(tilt, at) {
     val wood = Color(0xFF6B4129)
     drawOval(Color(0xFF16394A), Offset(at.x - s * .46f, at.y + s * .02f), Size(s * .95f, s * .1f), alpha = .3f)
     drawLine(wood, Offset(at.x - s * .04f, at.y), Offset(at.x - s * .04f, at.y - s * .92f), s * .032f, StrokeCap.Round)

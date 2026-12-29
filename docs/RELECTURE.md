@@ -221,6 +221,20 @@ La demande de pardon a sa scène : une silhouette sans visage porte un sac qui s
 
 Deux autres scènes suivent un hadith : l'écume de la mer qui se retire (Bukhari 6405) et une balance de marché qui penche sous des perles de lumière (Bukhari 6406). Une note dit que la balance ne représente pas celle du Jour dernier. Conviennent-elles, ou faut-il retirer la balance ?
 
+Depuis la version 0.27.0, sept autres scènes couvrent tous les zikr dits au moins dix fois. Une note explique chaque image dans « Mérite et réglages ». À vérifier : le lien avec le texte, et le rangement de chaque zikr (liste `Story` dans `data/Tasbih.kt`).
+
+| Scène | Appui | Zikr |
+|---|---|---|
+| Ciel qui s'emplit de lumières | Muslim 223 | Subhâna llâh, prière sur le Prophète ﷺ |
+| Arbre qui pousse | Coran 14:24-25 | Lâ ilâha illa llâh, tahlil, prière, parents et enfants |
+| Pluie sur la terre sèche | Coran 42:28 | miséricorde, subsistance, bienfaits, repentir d'Adam |
+| Barque vide, tempête qui se calme | Coran 21:87-88 | détresse, protection |
+| Lanternes et livre ouvert | simple image | science, guidée, cœur |
+| Montagne gravie pas à pas | Bukhari 2993 et 6384 | Allâhu akbar, Lâ hawla, fermeté |
+| Lever du soleil | Muslim 2695 | quatre paroles, bien ici-bas et dans l'au-delà, « ouvre ma poitrine » |
+
+Points délicats : la barque ne raconte pas l'histoire de Younous ; l'arbre n'est pas un arbre du Paradis ; les lanternes ne représentent pas la lumière d'Allah ; le nombre de lumières n'est pas celui des récompenses. Les scènes avec une silhouette ne servent jamais aux paroles d'un prophète rapportées par le Coran, pour que personne ne croie le voir. Est-ce suffisant ?
+
 1. **Après la prière** : trois demandes de pardon et « Allâhumma anta s-salâm… » (Muslim 591), puis 33, 33, 33 et le tahlil (Muslim 597).
 2. **Demande de pardon** : le nombre cent vient de Muslim 2702, la formule de Bukhari 6307.
 3. **Nombre libre** : 33 est proposé au départ sans être présenté comme une sunna.

@@ -9,12 +9,13 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.test.core.app.ApplicationProvider
 import app.rafiq.data.Story
+import app.rafiq.data.Tasbih
 import app.rafiq.ui.Drop
 import app.rafiq.ui.SCENES
-import app.rafiq.ui.balance
-import app.rafiq.ui.burden
-import app.rafiq.ui.clearSea
+import app.rafiq.ui.Stage
+import app.rafiq.ui.story
 import app.rafiq.ui.misbaha
 import app.rafiq.ui.paperGrain
 import app.rafiq.ui.scene
@@ -47,15 +48,11 @@ class TasbihScenesTest {
         assertEquals(pictures.size, pictures.map { p -> IntArray(540) { x -> p.getPixel(x, 700) }.toList() }.toSet().size)
     }
 
-    private fun story(kind: Story, value: Float, end: Float = 0f, drops: List<Drop> = emptyList(), dark: Boolean = false): Bitmap {
+    private fun picture(kind: Story, value: Float, end: Float = 0f, drops: List<Drop> = emptyList(), dark: Boolean = false): Bitmap {
         val image = ImageBitmap(540, 1170)
         CanvasDrawScope().draw(Density(1.5f), LayoutDirection.Ltr, Canvas(image), Size(540f, 1170f)) {
             val grain = paperGrain()
-            when (kind) {
-                Story.BURDEN -> burden(value, 100, drops, end, 2f, 380f, 1050f, dark, grain)
-                Story.SEA -> clearSea(value, 100, drops, end, 2f, 380f, 1050f, dark, grain)
-                Story.BALANCE -> balance(value, 100, drops, end, 2f, 380f, 1050f, dark, grain)
-            }
+            story(kind, Stage(value, 100, drops, end, 2f, 380f, 1050f, dark, grain))
         }
         return image.asAndroidBitmap()
     }
@@ -69,16 +66,32 @@ class TasbihScenesTest {
         val folder = File("build/screens").apply { mkdirs() }
         Story.entries.forEach { kind ->
             val pictures = listOf(
-                "debut" to story(kind, 0f), "chute" to story(kind, 12.6f, drops = listOf(Drop(12, .3f))), "choc" to story(kind, 13f, drops = listOf(Drop(12, .7f))),
-                "milieu" to story(kind, 55.4f, drops = listOf(Drop(54, .85f), Drop(55, .25f))), "presque" to story(kind, 96f),
-                "mi-fin" to story(kind, 100f, .4f), "fin" to story(kind, 100f, 1f),
-                "nuit" to story(kind, 55.4f, dark = true), "nuit-100" to story(kind, 100f, dark = true), "nuit-fin" to story(kind, 100f, 1f, dark = true),
+                "debut" to picture(kind, 0f), "chute" to picture(kind, 12.6f, drops = listOf(Drop(12, .3f))), "choc" to picture(kind, 13f, drops = listOf(Drop(12, .7f))),
+                "milieu" to picture(kind, 55.4f, drops = listOf(Drop(54, .85f), Drop(55, .25f))), "presque" to picture(kind, 96f),
+                "mi-fin" to picture(kind, 100f, .4f), "fin" to picture(kind, 100f, 1f),
+                "nuit" to picture(kind, 55.4f, dark = true), "nuit-100" to picture(kind, 100f, dark = true), "nuit-fin" to picture(kind, 100f, 1f, dark = true),
             )
             pictures.forEach { (name, p) -> File(folder, "scene-$kind-$name.png").outputStream().use { p.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-            assertEquals(pictures.size, pictures.map { (_, p) -> pixels(p).toList() }.toSet().size)
+            // Une scène de nuit peut être la même dans les deux modes.
+            val byDay = pictures.filterNot { "nuit" in it.first }
+            assertEquals("$kind", byDay.size, byDay.map { (_, p) -> pixels(p).toList() }.toSet().size)
             val by = pictures.toMap()
             assertTrue("$kind", light(by.getValue("nuit-fin")) > light(by.getValue("nuit-100")) + 40)
             assertTrue("$kind", light(by.getValue("nuit-fin")) > .9 * light(by.getValue("fin")))
         }
+    }
+
+    @Test fun `every text of the tasbih has one scene`() {
+        val tasbih = Tasbih.load(ApplicationProvider.getApplicationContext())
+        val all = Story.entries.flatMap { it.texts }
+        assertEquals(all.size, all.toSet().size)
+        assertEquals(emptySet<String>(), all.toSet() - tasbih.texts.keys)
+        val steps = tasbih.groups.flatMap { it.items }.flatMap { it.steps }
+        // Adam, Ibrahim, Moussa, Zakariya, Ayyoub, Younous : aucune silhouette sur leurs paroles.
+        val prophets = setOf("q_zalamna", "q_taqabbal", "q_salat", "q_parents_pardon", "q_sadri", "q_faqir", "q_zakariya", "q_ayyub", "yunus")
+        assertEquals(emptySet<String>(), prophets - tasbih.texts.keys)
+        assertEquals(emptySet<String>(), prophets.intersect(Story.BURDEN.texts + Story.CLIMB.texts))
+        // Dits une ou trois fois, certains gardent un paysage simple.
+        assertEquals(emptyList<String>(), steps.filter { it.count >= 10 && it.story == null }.map { it.text?.id })
     }
 }

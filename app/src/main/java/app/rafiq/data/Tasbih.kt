@@ -6,19 +6,38 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 
-/** Scènes animées du tasbih : le sac qui s'allège, la mer qui s'éclaircit, la balance qui penche. */
-enum class Story { BURDEN, SEA, BALANCE }
+/** Scènes animées du tasbih, chacune pour une famille de textes de textes.json. Le lien est expliqué dans docs/RELECTURE.md.
+ * Jamais de silhouette ([BURDEN], [CLIMB]) pour les paroles d'un prophète : on croirait le voir. */
+enum class Story(vararg texts: String) {
+    /** Demander pardon : le sac qui s'allège. */
+    BURDEN("astaghfirullah", "istighfar_court", "rabbi_ghfir", "istighfar", "afuw", "q_amanna", "q_ikhwan"),
+    /** Gloire et louange : l'écume se retire. */
+    SEA("tasbih"),
+    /** Paroles qui pèsent : la balance penche. */
+    BALANCE("deux_paroles", "hamd", "adada"),
+    /** Gloire à Allah, prière sur le Prophète ﷺ : le ciel s'emplit de lumières. */
+    SKY("subhan", "salat_courte"),
+    /** La bonne parole, et ce que l'on transmet aux siens : l'arbre pousse. */
+    TREE("la_ilaha", "tahlil", "q_salat", "q_zakariya", "q_famille", "q_parents"),
+    /** Demander miséricorde et bienfaits : la pluie sur la terre sèche. */
+    RAIN("q_irham", "q_faqir", "q_ayyub", "halal", "ighfir_warham", "zawal", "hayy_qayyum", "rahmataka", "q_taqabbal", "q_zalamna", "q_parents_pardon"),
+    /** Peur, détresse, protection : la tempête se calme. */
+    STORM("yunus", "hamm", "karb", "hasbuna", "allahu_rabbi", "q_tawakkul", "q_kahf", "q_hamazat", "q_jahannam", "jannah"),
+    /** Science, guidée et cœur : les lanternes s'allument. */
+    LANTERNS("q_ilm", "ilm_nafi", "q_nur", "q_tuzigh", "muqallib", "huda", "taqwa", "ainni"),
+    /** Allah est le plus grand, force et fermeté : gravir la montagne. */
+    CLIMB("akbar", "hawla", "q_thabbit", "rida"),
+    /** Le jour qui vient : le soleil se lève. */
+    SUNRISE("quatre_paroles", "rabbana_atina", "aslih", "q_sadri");
+
+    val texts = texts.toSet()
+}
 
 /** [name] : zikr écrit par l'utilisateur, sans texte dans l'application. */
 data class DhikrStep(val text: Recitation?, val count: Int, val name: String? = null) {
     val title get() = text?.title ?: name.orEmpty()
     /** Scène liée au sens du texte. Trop peu de fois, on n'aurait pas le temps de la voir. */
-    val story get() = if (count < 10) null else when (text?.id) {
-        "istighfar_court", "rabbi_ghfir", "istighfar", "astaghfirullah" -> Story.BURDEN
-        "tasbih" -> Story.SEA
-        "deux_paroles" -> Story.BALANCE
-        else -> null
-    }
+    val story get() = if (count < 10) null else text?.let { t -> Story.entries.firstOrNull { t.id in it.texts } }
 }
 
 /**

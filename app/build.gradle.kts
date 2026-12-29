@@ -13,8 +13,8 @@ android {
         applicationId = "app.rafiq"
         minSdk = 26
         targetSdk = 36
-        versionCode = 26
-        versionName = "0.26.0"
+        versionCode = 27
+        versionName = "0.27.0"
     }
     buildTypes {
         release {
@@ -28,7 +28,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
-    testOptions { unitTests.isIncludeAndroidResources = true }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // Deux séries de tests à la fois.
+        unitTests.all { it.maxParallelForks = 2 }
+    }
 }
 
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }

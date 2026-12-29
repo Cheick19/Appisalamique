@@ -510,6 +510,13 @@
     <string name="tasbih_vibrate">Vibrer</string>
     <string name="tasbih_sea_note">L\'écume qui se retire est une image tirée du hadith, pour encourager. Elle ne mesure pas ce qui est pardonné : Allah seul le sait.</string>
     <string name="tasbih_balance_note">Cette balance est un simple dessin, pour se rappeler le hadith. Elle ne représente pas la Balance du Jour dernier et ne mesure pas la récompense, qu\'Allah seul connaît.</string>
+    <string name="tasbih_sky_note">Les lumières qui montent sont une image. « Gloire à Allah » et « Louange à Allah » emplissent ce qui est entre les cieux et la terre (Muslim 223). Leur nombre à l\'écran n\'est pas celui des récompenses, qu\'Allah seul connaît.</string>
+    <string name="tasbih_tree_note">Allah compare une bonne parole à un bel arbre aux racines fermes et aux branches hautes (Coran 14:24-25). L\'arbre à l\'écran est une image : ce n\'est pas un arbre du Paradis.</string>
+    <string name="tasbih_rain_note">Allah fait descendre la pluie après le désespoir et répand Sa miséricorde (Coran 42:28). La pluie à l\'écran est une image pour encourager. Elle ne dit pas quand ni comment Allah répondra.</string>
+    <string name="tasbih_storm_note">Younous a invoqué Allah dans les ténèbres, et Allah l\'a délivré de son angoisse (Coran 21:87-88). La barque à l\'écran est vide : c\'est une image, pas son histoire. Si votre peine dure, parlez-en aussi à un proche ou à un soignant.</string>
+    <string name="tasbih_lanterns_note">Les lanternes sont une simple image, pour demander la science et la guidée. Elles ne représentent pas la lumière d\'Allah.</string>
+    <string name="tasbih_climb_note">Quand ils montaient, les Compagnons disaient « Allâhu akbar » (Bukhari 2993), et c\'est pendant une montée que le Prophète ﷺ a conseillé « Lâ hawla wa lâ quwwata illâ bi-llâh » (Bukhari 6384). La montagne est une image de l\'effort : la force vient d\'Allah.</string>
+    <string name="tasbih_sunrise_note">Le Prophète ﷺ aimait les quatre paroles plus que tout ce sur quoi le soleil se lève (Muslim 2695). Ce lever de soleil est une image pour s\'en souvenir.</string>
     <string name="tasbih_calm">Animations calmes</string>
     <string name="tasbih_burden_note">Le sac qui s\'allège est une image pour encourager. Il ne compte pas les péchés : nul ne sait ce qui est pardonné, sauf Allah. « Ô fils d\'Adam, si tes péchés atteignaient les nuages du ciel, puis que tu Me demandais pardon, Je te pardonnerais. » (Tirmidhi 3540)</string>
     <string name="tasbih_endless">Sans fin</string>
