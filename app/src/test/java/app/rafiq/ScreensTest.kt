@@ -19,6 +19,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.test.filter
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.performScrollToNode
@@ -746,6 +747,26 @@ class ScreensTest {
         waitFor("Choisir une sourate")
         shot("$theme-131-liste")
         val list = ui.onNode(hasScrollToNodeAction())
+        // Sourate à télécharger : le verset seul, dès que le téléphone connaît ses limites.
+        list.performScrollToNode(hasText("Quraysh"))
+        ui.onNodeWithText("Quraysh").performClick()
+        waitFor("à télécharger une seule fois", substring = true)
+        ui.onAllNodesWithText("Écouter", substring = true).filter(hasClickAction()).assertCountEquals(0)
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Choisir une sourate")
+        val audio = ui.activity.getExternalFilesDir("coran")!!.resolve("106.ogg")
+        ui.activity.assets.open("coran/112.ogg").use { from -> audio.outputStream().use { from.copyTo(it) } }
+        ui.activity.filesDir.resolve("reperes").apply { mkdirs() }.resolve("106-${audio.length()}").writeText("7000 11300\n12100 20000\n21100 27200\n28500 41800")
+        list.performScrollToNode(hasText("Quraysh"))
+        ui.onNodeWithText("Quraysh").performClick()
+        waitFor("Écouter ce verset")
+        ui.onNodeWithText("Écouter ce verset").performScrollTo().performClick()
+        waitPlayer { playback.duration in 4250L..4350L }
+        shot("$theme-138-verset-seul")
+        ui.onNodeWithContentDescription("Retour").performClick()
+        waitFor("Choisir une sourate")
+        ui.waitUntil(10_000) { playback.current == null }
+        audio.delete()
         list.performScrollToNode(hasText("Al-Ikhlas"))
         ui.onNodeWithText("Al-Ikhlas").performClick()
         waitFor("Verset 1 sur 4")

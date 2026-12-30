@@ -354,7 +354,6 @@
     <string name="memo_next">Prochaine révision : %1$s</string>
     <string name="memo_choose">Choisir une sourate</string>
     <plurals name="verses"><item quantity="one">%1$d verset</item><item quantity="other">%1$d versets</item></plurals>
-    <string name="memo_with_clips">%1$s · écoute verset par verset</string>
     <string name="memo_review_card_d">Récitez-la de mémoire</string>
     <string name="memo_due_count">%1$d sourates vous attendent</string>
     <string name="memo_verse">Verset %1$d sur %2$d</string>
@@ -364,7 +363,7 @@
     <string name="memo_hidden_verse">Verset %1$d caché. Touchez pour le montrer</string>
     <string name="memo_listen">Écouter ce verset</string>
     <plurals name="times"><item quantity="one">%1$d fois</item><item quantity="other">%1$d fois</item></plurals>
-    <string name="memo_whole_audio">Pour cette sourate, l\'écoute se fait en entier.</string>
+    <string name="memo_whole_audio">Votre téléphone n\'a pas pu séparer les versets de cette récitation : elle s\'écoute en entier.</string>
     <string name="memo_steps">1. Écoutez en suivant le texte.\n2. Répétez à voix haute.\n3. Récitez au micro et reprenez les mots mal reconnus.\n4. Cachez les mots et récitez.</string>
     <string name="memo_know">Je le sais</string>
     <string name="memo_next_verse">Verset suivant</string>
@@ -385,6 +384,7 @@
     <string name="verse_mark">Marquer ce verset</string>
     <string name="verse_mark_hint">Touchez un verset pour marquer où vous en êtes. Pendant l\'écoute, l\'audio s\'y place aussi.</string>
     <string name="timing_searching">Préparation du suivi des versets…</string>
+    <string name="verse_near">Début et fin du verset calculés par votre téléphone. S\'il vous semble coupé, écoutez-le dans l\'onglet Coran.</string>
     <string name="timing_near">Suivi des versets approché, calculé par votre téléphone</string>
     <string name="path_title">Mon chemin du jour</string>
     <string name="path_intro">As-salâmou ʿalaykoum. Voici trois petites choses pour aujourd\'hui.</string>

@@ -453,7 +453,7 @@ fun ListenButtons(track: Track, title: String) {
 
 /** Un ou plusieurs versets, pris dans la récitation de leur sourate une fois celle-ci téléchargée. */
 @Composable
-fun ListenVerses(from: VersePlace, last: Int, times: Int = 1) {
+fun ListenVerses(from: VersePlace, last: Int, times: Int = 1, choices: @Composable () -> Unit = {}) {
     val quran = rememberQuran() ?: return
     val app = LocalContext.current.rafiq
     val surah = quran.surah(from.surah)
@@ -471,11 +471,15 @@ fun ListenVerses(from: VersePlace, last: Int, times: Int = 1) {
     }
     val known = timings
     if (known == null) {
-        if (searching) Small(stringResource(R.string.timing_searching)) else ListenButtons(ready.uri, surah.name)
+        if (searching) Small(stringResource(R.string.timing_searching)) else {
+            Small(stringResource(R.string.memo_whole_audio))
+            ListenButtons(ready.uri, surah.name)
+        }
         return
     }
-    if (!known.exact) Small(stringResource(R.string.timing_near))
     ClipButton(ready.uri, stringResource(R.string.plan_place, surah.name, from.verse), from.verse, known.verses[from.verse - 1].first..known.verses[last - 1].last, times)
+    choices()
+    if (!known.exact) Small(stringResource(R.string.verse_near))
 }
 
 /** Bouton d'écoute d'un seul passage de l'enregistrement [uri]. */

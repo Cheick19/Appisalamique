@@ -159,7 +159,7 @@ Textes dans `strings.xml` (`ramadan_…`, `fast…`, `zakat_…`), calculs dans 
 ## Mémorisation du Coran
 
 1. **Découpe audio** : `assets/coran/versets.json` donne le début et la fin de chaque verset pour les 7 sourates fournies avec l'application (1, 97, 103, 108, 110, 112, 113). Relevés d'après les silences et contrôlés par la durée de chaque verset ; à écouter en entier par une personne qui connaît ces sourates.
-2. **Autres sourates (78 à 114)** : écoute de la sourate entière, faute de repères vérifiés.
+2. **Autres sourates** (depuis 0.27.1) : l'écoute se limite aussi au verset à apprendre, avec les repères calculés par le téléphone, et l'écran le dit. Contrôle sur les vraies récitations des sourates 95, 102, 104, 106, 107, 111 et 114 : les 47 versets tombent chacun entre deux silences. À écouter, surtout dans les sourates longues, où un verset peut contenir des pauses.
 3. **Révisions** : 1, 3, 7, 14 puis 30 jours. C'est une aide pour la mémoire, présentée comme telle.
 4. **Hadiths cités** : Bukhari 5027, 5033 et 4937.
 

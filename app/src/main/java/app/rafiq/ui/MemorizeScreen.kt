@@ -69,6 +69,7 @@ import app.rafiq.R
 import app.rafiq.audio.AudioState
 import app.rafiq.audio.Recital
 import app.rafiq.audio.Voice.Step
+import app.rafiq.data.VersePlace
 import app.rafiq.data.Quran
 import app.rafiq.data.Surah
 import app.rafiq.domain.Memo
@@ -123,8 +124,7 @@ private fun MemoList(quran: Quran, memos: Memos, today: LocalDate, onOpen: (Int)
                 stringResource(R.string.memo_next, formatDate(memos.getValue(it.id).review!!))
             }
             section(R.string.memo_choose, rest, onOpen, quran) {
-                val verses = pluralStringResource(R.plurals.verses, it.verseCount, it.verseCount)
-                if (quran.clips(it.id) != null) stringResource(R.string.memo_with_clips, verses) else verses
+                pluralStringResource(R.plurals.verses, it.verseCount, it.verseCount)
             }
             item { Column(Modifier.padding(vertical = 16.dp)) { Notice(stringResource(R.string.memo_teacher)) } }
         }
@@ -261,28 +261,18 @@ private fun LearnVerse(quran: Quran, surah: Surah, verse: Int, modifier: Modifie
                 }
             }
         }
-        VerseListening(quran, surah, verse)
+        VerseListening(surah, verse)
         Practice(verses.list[verse - 1], visible = hide == Hide.NONE)
         Text(stringResource(R.string.memo_steps), color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
-/** Écoute du seul verset quand on connaît ses limites dans l'enregistrement, sinon de la sourate entière. */
-@OptIn(ExperimentalLayoutApi::class)
+/** Écoute du seul verset à apprendre, répété. */
 @Composable
-private fun VerseListening(quran: Quran, surah: Surah, verse: Int) {
-    val app = LocalContext.current.rafiq
-    val clip = quran.clips(surah.id)?.get(verse - 1)
-    val state = if (clip == null) null else remember(surah.id) { app.quranFiles.state(surah.track) } as? AudioState.Ready
-    if (clip == null || state == null) {
-        Small(stringResource(R.string.memo_whole_audio))
-        ListenButtons(surah.track, surah.name)
-        return
-    }
+private fun VerseListening(surah: Surah, verse: Int) {
     var times by rememberSaveable { mutableIntStateOf(3) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        ClipButton(state.uri, stringResource(R.string.plan_place, surah.name, verse), verse, clip, times)
-        TimesChips(times) { times = it }
+        ListenVerses(VersePlace(surah.id, verse), verse, times) { TimesChips(times) { times = it } }
     }
 }
 
